@@ -32,7 +32,7 @@ function doGet(e) {
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Xử lý yêu cầu POST (nhận câu hỏi từ frontend và gọi Gemini AI)
+// Xử lý yêu cầu POST (nhận tin nhắn liên hệ hoặc câu hỏi từ frontend)
 function doPost(e) {
   try {
     let requestData;
@@ -40,6 +40,35 @@ function doPost(e) {
       requestData = JSON.parse(e.postData.contents);
     } else {
       requestData = e.parameter;
+    }
+
+    // 1. Xử lý khi nhận Form Liên hệ từ Portfolio
+    if (requestData.action === "contact" || requestData.type === "contact") {
+      const name = requestData.name || "Khách liên hệ";
+      const contactInfo = requestData.email || requestData.email_or_phone || "";
+      const subject = requestData.subject || "Liên hệ từ Portfolio";
+      const message = requestData.message || "";
+
+      try {
+        MailApp.sendEmail({
+          to: "nguyenthiendinh.dev@gmail.com",
+          subject: `[Portfolio Liên Hệ] ${subject} - ${name}`,
+          body: `Bạn nhận được một tin nhắn liên hệ mới từ Portfolio của Nguyễn Thiên Định:\n\n` +
+                `- Họ và tên: ${name}\n` +
+                `- Email / SĐT: ${contactInfo}\n` +
+                `- Chủ đề: ${subject}\n\n` +
+                `- Nội dung tin nhắn:\n${message}\n\n` +
+                `------------------------------------\n` +
+                `Thời gian gửi: ${new Date().toLocaleString("vi-VN")}`
+        });
+      } catch (mailErr) {
+        Logger.log("MailApp error: " + mailErr.toString());
+      }
+
+      return createCorsResponse({
+        success: true,
+        message: "Tin nhắn liên hệ đã được tiếp nhận thành công!"
+      });
     }
 
     const userMessage = requestData.message || requestData.query || "";

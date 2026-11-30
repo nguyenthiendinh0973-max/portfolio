@@ -1,8 +1,10 @@
-# HƯỚNG DẪN DEPLOY CHATBOT PORTFOLIO VỚI GOOGLE APPS SCRIPT
+# HƯỚNG DẪN DEPLOY CHATBOT & FORM LIÊN HỆ GỬI MAIL VỀ GMAIL (GOOGLE APPS SCRIPT)
 
 Dự án Portfolio của bạn đã được thiết kế sẵn sàng với đầy đủ các file:
-- **`index.html`**: Trang Portfolio hiện đại với UI công nghệ tối ưu, hiển thị ma trận toàn bộ kỹ năng từ CV và widget Chatbot AI ở góc phải.
-- **`Code.gs`**: Mã nguồn Google Apps Script đóng vai trò backend webhook, tiếp nhận tin nhắn và gọi mô hình Gemini AI trả lời dựa trên file tri thức.
+- **`index.html`**: Trang Portfolio hiện đại với UI công nghệ tối ưu, form liên hệ và widget Chatbot AI ở góc phải.
+- **`Code.gs`**: Mã nguồn Google Apps Script đóng vai trò backend webhook:
+  - **Tự động gửi email thông báo về Gmail (`nguyenthiendinh.dev@gmail.com`)** khi có khách gửi tin nhắn từ Form liên hệ.
+  - Tiếp nhận câu hỏi và gọi Gemini AI giải đáp thắc mắc của khách truy cập.
 - **`knowledge_base.txt`**: File cơ sở dữ liệu tri thức được trích xuất và mở rộng từ CV của bạn.
 
 ---
@@ -49,7 +51,7 @@ Dự án Portfolio của bạn đã được thiết kế sẵn sàng với đ�
 
 ### BƯỚC 4: KẾT NỐI VÀO TRANG PORTFOLIO (index.html)
 1. Mở file `index.html`.
-2. Tìm đến dòng có biến `APPS_SCRIPT_URL` (khoảng dòng 400):
+2. Tìm đến dòng có biến `APPS_SCRIPT_URL` (khoảng dòng 3070 trong file `index.html`):
    ```javascript
    const APPS_SCRIPT_URL = "DÁN_URL_WEB_APP_TỪ_BƯỚC_3_VÀO_ĐÂY";
    ```

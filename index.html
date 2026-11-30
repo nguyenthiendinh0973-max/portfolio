@@ -89,9 +89,11 @@
       z-index: 99999 !important;
     }
     body.slide-deck-mode #chatToggleBtn,
-    body.slide-deck-mode #chatModal,
     body.slide-deck-mode #backToTop {
       display: none !important;
+    }
+    body.slide-deck-mode #chatModal {
+      z-index: 100001 !important;
     }
     
     /* Animation khi chuyển slide mượt mà */
@@ -430,6 +432,12 @@
           <i data-lucide="presentation" class="w-4 h-4 text-indigo-400"></i>
           <span data-i18n="slide_mode">Slide Show</span>
         </button>
+
+        <!-- Direct Contact Nav Link for Mobile & Tablet -->
+        <a href="#contact" class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/[0.08] transition-all">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span data-i18n="nav_contact">Liên hệ</span>
+        </a>
 
         <!-- Primary CTA: Direct Connect -->
         <button onclick="toggleChat()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/25 transition-all hover:scale-105 active:scale-95">
@@ -1844,15 +1852,27 @@ EXEC sp_GetOptimizedOrdersSummary
             </h4>
 
             <div class="space-y-4 text-sm">
-              <a href="tel:0854243828" class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-800/40 hover:bg-slate-800/80 border border-slate-700/50 text-slate-200 transition-all hover:translate-x-1 group">
-                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
-                  <i data-lucide="phone" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <div class="text-[11px] text-slate-400 font-mono" data-i18n="contact_phone_lbl">Điện thoại / Zalo</div>
-                  <div class="font-bold text-white">0854 243 828</div>
-                </div>
-              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="tel:0854243828" class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/40 hover:bg-slate-800/80 border border-slate-700/50 text-slate-200 transition-all hover:translate-x-1 group">
+                  <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform flex-shrink-0">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-slate-400 font-mono" data-i18n="contact_phone_lbl">Điện thoại</div>
+                    <div class="font-bold text-white text-xs sm:text-sm">0854 243 828</div>
+                  </div>
+                </a>
+
+                <a href="https://zalo.me/0854243828" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-blue-950/30 hover:bg-blue-900/40 border border-blue-700/40 text-slate-200 transition-all hover:translate-x-1 group">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform flex-shrink-0">
+                    <span class="font-mono font-black text-xs text-blue-400">Zalo</span>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-blue-300 font-mono">Chat Zalo trực tiếp</div>
+                    <div class="font-bold text-blue-400 text-xs sm:text-sm">0854 243 828</div>
+                  </div>
+                </a>
+              </div>
 
               <a href="mailto:nguyenthiendinh.dev@gmail.com" class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-800/40 hover:bg-slate-800/80 border border-slate-700/50 text-slate-200 transition-all hover:translate-x-1 group">
                 <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
@@ -2484,6 +2504,10 @@ EXEC sp_GetOptimizedOrdersSummary
               <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
               0854 243 828
             </a>
+            <a href="https://zalo.me/0854243828" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-blue-600/30 transition-all hover:scale-105">
+              <span class="font-bold text-xs font-mono">Zalo</span>
+              Chat Zalo
+            </a>
             <a href="mailto:nguyenthiendinh.dev@gmail.com" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-indigo-600/30 transition-all hover:scale-105">
               <i data-lucide="mail" class="w-4 h-4"></i>
               nguyenthiendinh.dev@gmail.com
@@ -3045,7 +3069,7 @@ EXEC sp_GetOptimizedOrdersSummary
     // =========================================================================
     // AI CHATBOT LOGIC & GEMINI INTEGRATION & OFFLINE PRO ENGINE
     // =========================================================================
-    const APPS_SCRIPT_URL = ""; 
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWIoDF0WK1qksK5OyBI7GndrfUYum7I3mXdwtHhlxT2XAPr9kp2x3XGMJ2DxJnYbFh/exec"; 
     let DIRECT_GEMINI_KEY = localStorage.getItem("DINH_GEMINI_API_KEY") || "AQ.Ab8RN6JBt6p_HNbjuU7XhfpAfhD0VrhR3FApxLg0LWpaqDZg9Q";
 
     let chatHistory = [];
@@ -3396,9 +3420,9 @@ Phong cách: Thân thiện, chân thành, tự tin, chuyên nghiệp, giải th�
     }
 
     // =========================================================================
-    // CONTACT FORM HANDLER
+    // CONTACT FORM HANDLER (REAL SUBMISSION WITH FALLBACKS)
     // =========================================================================
-    function handleContactFormSubmit(e) {
+    async function handleContactFormSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('contactName').value.trim();
       const email = document.getElementById('contactEmail').value.trim();
@@ -3407,14 +3431,89 @@ Phong cách: Thân thiện, chân thành, tự tin, chuyên nghiệp, giải th�
       const statusEl = document.getElementById('contactFormStatus');
       const submitBtn = document.getElementById('contactSubmitBtn');
 
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-white border-t-transparent animate-spin mr-1"></span> Đang gửi...';
+      if (!name || !email || !message) {
+        statusEl.className = "p-3 rounded-xl text-xs font-mono bg-rose-950/80 text-rose-300 border border-rose-800/80 block";
+        statusEl.innerHTML = "⚠️ Vui lòng điền đầy đủ họ tên, thông tin liên hệ và nội dung tin nhắn.";
+        return;
+      }
 
-      setTimeout(() => {
-        statusEl.className = "p-3 rounded-xl text-xs font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 block";
-        statusEl.innerHTML = `✓ Cảm ơn <strong>${escapeHtml(name)}</strong>! Tin nhắn về "${escapeHtml(subject)}" đã được ghi nhận. Định sẽ phản hồi sớm nhất qua <strong>${escapeHtml(email)}</strong>.`;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-white border-t-transparent animate-spin mr-1"></span> Đang gửi tin nhắn...';
+      statusEl.className = "p-3 rounded-xl text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700 block";
+      statusEl.innerHTML = '<span class="inline-block w-3 h-3 rounded-full border-2 border-indigo-400 border-t-transparent animate-spin mr-1"></span> Đang gửi thông tin đến Nguyễn Thiên Định...';
+
+      let isSuccess = false;
+
+      // 1. Nếu có APPS_SCRIPT_URL (Google Apps Script), ưu tiên gửi trực tiếp qua Google
+      if (typeof APPS_SCRIPT_URL !== 'undefined' && APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim() !== "") {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          const gasRes = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "contact",
+              name: name,
+              email: email,
+              subject: subject,
+              message: message
+            }),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (gasRes.ok) {
+            try {
+              const resData = await gasRes.json();
+              if (resData.success) isSuccess = true;
+            } catch(e) {
+              isSuccess = true;
+            }
+          }
+        } catch (gasErr) {
+          console.warn("Apps Script contact send error:", gasErr);
+        }
+      }
+
+      // 2. Gửi qua FormSubmit AJAX đến email nguyenthiendinh.dev@gmail.com
+      if (!isSuccess) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4000);
+          const payload = {
+            name: name,
+            contact: email,
+            subject: subject,
+            message: message,
+            _subject: `[Portfolio Liên Hệ] ${name} - ${subject}`,
+            _template: "table",
+            _captcha: "false"
+          };
+
+          const res = await fetch("https://formsubmit.co/ajax/nguyenthiendinh.dev@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+
+          if (res.ok) {
+            isSuccess = true;
+          }
+        } catch (err) {
+          console.warn("FormSubmit send error:", err);
+        }
+      }
+
+      // 3. Hiển thị kết quả tương tác
+      if (isSuccess) {
+        statusEl.className = "p-3.5 rounded-xl text-xs font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 block leading-relaxed";
+        statusEl.innerHTML = `✓ Cảm ơn <strong>${escapeHtml(name)}</strong>! Tin nhắn về "${escapeHtml(subject)}" đã được gửi thành công đến hộp thư của Định (<strong>nguyenthiendinh.dev@gmail.com</strong>). Định sẽ phản hồi sớm nhất qua <strong>${escapeHtml(email)}</strong>.`;
         
-        // Reset form
         document.getElementById('portfolioContactForm').reset();
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Đã gửi thành công!';
@@ -3423,8 +3522,37 @@ Phong cách: Thân thiện, chân thành, tự tin, chuyên nghiệp, giải th�
         setTimeout(() => {
           submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> <span>Gửi tin nhắn</span>';
           lucide.createIcons();
-        }, 3000);
-      }, 700);
+        }, 4000);
+      } else {
+        // Dự phòng khi chưa có backend hoặc mạng chặn cổng: mở thẳng ứng dụng Email gửi về nguyenthiendinh.dev@gmail.com
+        const mailSubject = encodeURIComponent(`[Portfolio Liên Hệ] ${subject} - ${name}`);
+        const mailBody = encodeURIComponent(`Họ và tên: ${name}\nThông tin liên hệ: ${email}\nChủ đề: ${subject}\n\nNội dung tin nhắn:\n${message}`);
+        const mailtoLink = `mailto:nguyenthiendinh.dev@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+        const zaloLink = "https://zalo.me/0854243828";
+
+        // Tự động mở ứng dụng gửi mail
+        try {
+          window.location.href = mailtoLink;
+        } catch (e) {
+          console.warn("Mailto redirect error:", e);
+        }
+
+        statusEl.className = "p-3.5 rounded-xl text-xs font-mono bg-indigo-950/80 text-indigo-200 border border-indigo-800/80 block space-y-2";
+        statusEl.innerHTML = `
+          <div>✉️ Đã khởi chạy ứng dụng Email với nội dung điền sẵn gửi đến <strong>nguyenthiendinh.dev@gmail.com</strong>. Bạn chỉ cần nhấn nút <strong>Send (Gửi)</strong> trong ứng dụng mail.</div>
+          <div class="flex flex-wrap gap-2 pt-1 font-sans">
+            <a href="${mailtoLink}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mở lại ứng dụng Email
+            </a>
+            <a href="${zaloLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors">
+              <span class="font-bold font-mono">Zalo</span> Nhắn tin qua Zalo
+            </a>
+          </div>
+        `;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> <span>Gửi tin nhắn</span>';
+        lucide.createIcons();
+      }
     }
 
     // =========================================================================
