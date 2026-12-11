@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Nguyễn Thiên Định - Lập Trình Viên E-Commerce (Full-Stack)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --primary: #0f172a;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --bg-sidebar: #f8fafc;
+      --border-light: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      font-size: 10.3px;
+      line-height: 1.4;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 4.5mm 5.5mm;
+    }
+
+    .cv-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 10px 16px 9px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .candidate-name {
+      font-size: 20.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .header-tagline {
+      font-size: 9.2px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .role-badge {
+      background: rgba(79, 70, 229, 0.28);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      color: #e0e7ff;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .contact-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5px 14px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 9.4px;
+      color: #cbd5e1;
+    }
+
+    .contact-item a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    /* BODY LAYOUT */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 8px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 8px 9px;
+    }
+
+    .main-content {
+      padding-right: 1px;
+    }
+
+    /* SECTION TITLES */
+    .section-title-side {
+      font-size: 9.6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: #0f172a;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 4.5px;
+    }
+
+    .section-title-main {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      border-bottom: 2px solid #c7d2fe;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* OBJECTIVE */
+    .objective-text {
+      font-size: 9.1px;
+      line-height: 1.42;
+      color: #334155;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 5px 6.5px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 6.5px;
+    }
+
+    /* SKILL GROUPS */
+    .skill-group {
+      margin-bottom: 6px;
+    }
+
+    .skill-group-title {
+      font-size: 8.9px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      margin-bottom: 2.5px;
+    }
+
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5px;
+    }
+
+    .tag {
+      font-size: 8.5px;
+      padding: 1.2px 4.5px;
+      border-radius: 3px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .tag-primary {
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+      border: 1px solid rgba(79, 70, 229, 0.25);
+    }
+
+    .tag-ecom {
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .tag-neutral {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* SIDEBAR BOXES */
+    .side-box {
+      margin-bottom: 6px;
+    }
+
+    .side-box-h1 {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .side-box-h2 {
+      font-size: 8.9px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .side-box-p {
+      font-size: 8.7px;
+      color: var(--text-sub);
+      line-height: 1.36;
+    }
+
+    /* EXPERIENCE SECTION */
+    .exp-item {
+      margin-bottom: 7px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-size: 10.3px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .exp-period {
+      font-size: 8.4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 1.5px 6px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: 9.3px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 3px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 4.5px 7px;
+      margin-bottom: 3.5px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 1.5px;
+    }
+
+    .project-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .badge-ecom {
+      font-size: 7.9px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      white-space: nowrap;
+    }
+
+    .badge-web {
+      font-size: 7.9px;
+      font-weight: 700;
+      color: #3730a3;
+      background: #e0e7ff;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      border: 1px solid rgba(79, 70, 229, 0.25);
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 9px;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .bullet-list {
+      list-style-type: disc;
+      padding-left: 13px;
+      margin-top: 1.5px;
+    }
+
+    .bullet-list li {
+      font-size: 9px;
+      color: #334155;
+      margin-bottom: 2px;
+      line-height: 1.35;
+    }
+
+    /* PROJECT TABLE */
+    .table-container {
+      width: 100%;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .proj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.8px;
+    }
+
+    .proj-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 8.2px;
+      letter-spacing: 0.4px;
+      padding: 4.5px 6px;
+      text-align: left;
+    }
+
+    .proj-table td {
+      padding: 4.3px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+
+    .proj-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .proj-table tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    .col-name {
+      font-weight: 700;
+      color: #0f172a;
+      width: 27%;
+    }
+
+    .col-tech {
+      width: 22%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.2px;
+      color: #475569;
+    }
+
+    .col-desc {
+      width: 37%;
+      color: #334155;
+    }
+
+    .col-res {
+      width: 14%;
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .res-prod {
+      color: #059669;
+      background: #ecfdf5;
+      padding: 1px 4px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .res-speed {
+      color: #b45309;
+      background: #fef3c7;
+      padding: 1px 4px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cv-container">
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1 class="candidate-name">NGUYỄN THIÊN ĐỊNH</h1>
+        <div class="header-tagline">▪ Kỹ Sư Kỹ Thuật Phần Mềm ▪ Làm chủ dự án Full-Cycle (A–Z) ▪ Sẵn sàng On-site / Remote ngay</div>
+      </div>
+      <span class="role-badge">LẬP TRÌNH VIÊN E-COMMERCE (FULL-STACK)</span>
+    </div>
+
+    <div class="contact-bar">
+      <div class="contact-item"><strong>Điện thoại / Zalo:</strong> 0854 243 828</div>
+      <div class="contact-item"><strong>Email:</strong> nguyenthiendinh.dev@gmail.com</div>
+      <div class="contact-item"><strong>Địa chỉ:</strong> Ninh Kiều, TP. Cần Thơ (On-site / Remote)</div>
+      <div class="contact-item"><strong>Portfolio:</strong> <a href="https://nguyenthiendinh0973-max.github.io/portfolio/" target="_blank">nguyenthiendinh0973-max.github.io/portfolio</a></div>
+    </div>
+  </header>
+
+  <!-- ================= CV BODY ================= -->
+  <div class="cv-body">
+
+    <!-- ========= LEFT SIDEBAR ========= -->
+    <aside class="sidebar">
+
+      <!-- MỤC TIÊU NGHỀ NGHIỆP -->
+      <div class="section-title-side">MỤC TIÊU NGHỀ NGHIỆP</div>
+      <div class="objective-text">
+        Kỹ sư Kỹ thuật Phần mềm với <strong>gần 2 năm kinh nghiệm thực chiến</strong> phát triển Web Full-Stack (<strong>PHP Laravel, WordPress, Node.js, ReactJS</strong>), tích hợp cổng thanh toán trực tuyến <strong>VNPay / Stripe qua Webhook</strong>, tối ưu CSDL MySQL/SQL Server (<strong>+25% tốc độ truy vấn</strong>) và <strong>Technical / On-page SEO</strong>. Mong muốn xây dựng và tối ưu các hệ thống Website Bán Hàng / E-Commerce ổn định, chuyển đổi cao và mở rộng bền vững.
+      </div>
+
+      <!-- KỸ NĂNG CHUYÊN MÔN -->
+      <div class="section-title-side">KỸ NĂNG CHUYÊN MÔN</div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Backend, CMS &amp; Thanh Toán</div>
+        <div class="tags-container">
+          <span class="tag tag-primary">PHP / Laravel</span>
+          <span class="tag tag-primary">WordPress (CMS)</span>
+          <span class="tag tag-primary">Node.js (Express)</span>
+          <span class="tag tag-ecom">VNPay / Stripe Webhook</span>
+          <span class="tag tag-primary">RESTful API</span>
+          <span class="tag tag-neutral">SSO / RBAC / JWT</span>
+          <span class="tag tag-neutral">WebSockets</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend, UI/UX &amp; SEO Web</div>
+        <div class="tags-container">
+          <span class="tag tag-primary">ReactJS (Hooks, Redux)</span>
+          <span class="tag tag-primary">JavaScript ES6+</span>
+          <span class="tag tag-neutral">jQuery &amp; AJAX</span>
+          <span class="tag tag-neutral">Tailwind CSS</span>
+          <span class="tag tag-neutral">Bootstrap 5</span>
+          <span class="tag tag-neutral">HTML5 / CSS3</span>
+          <span class="tag tag-ecom">Technical &amp; On-page SEO</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">CSDL &amp; Tối Ưu Hiệu Năng</div>
+        <div class="tags-container">
+          <span class="tag tag-neutral">MySQL</span>
+          <span class="tag tag-neutral">SQL Server</span>
+          <span class="tag tag-ecom">Query Optimization (+25%)</span>
+          <span class="tag tag-neutral">Stored Procedures</span>
+          <span class="tag tag-neutral">Index Tuning</span>
+          <span class="tag tag-neutral">Data Migration</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Tự Động Hóa, App &amp; Hạ Tầng</div>
+        <div class="tags-container">
+          <span class="tag tag-ecom">Google Apps Script</span>
+          <span class="tag tag-neutral">Flutter / Dart</span>
+          <span class="tag tag-neutral">C# .NET</span>
+          <span class="tag tag-neutral">ESP32 / MQTT (In Bill)</span>
+          <span class="tag tag-neutral">VPS Linux / Nginx SSL</span>
+          <span class="tag tag-neutral">Docker / Git / CI-CD</span>
+        </div>
+      </div>
+
+      <!-- HỌC VẤN -->
+      <div class="section-title-side" style="margin-top: 5px;">HỌC VẤN</div>
+      <div class="side-box">
+        <div class="side-box-h1">ĐH Kỹ Thuật – Công Nghệ Cần Thơ</div>
+        <div class="side-box-h2">Kỹ Sư Kỹ Thuật Phần Mềm (2019 – 2024)</div>
+        <div class="side-box-p">
+          • Xếp loại tốt nghiệp: <strong>Khá</strong><br>
+          • Độc lập làm chủ vòng đời dự án phần mềm từ A–Z (phân tích, lập trình, deploy server &amp; bảo trì).
+        </div>
+      </div>
+
+      <!-- CHỨNG CHỈ -->
+      <div class="section-title-side" style="margin-top: 5px;">NGOẠI NGỮ</div>
+      <div class="side-box">
+        <div class="side-box-h1">TOEIC 745 / 990 (IIG Vietnam)</div>
+        <div class="side-box-p">Đọc hiểu trôi chảy tài liệu kỹ thuật, tài liệu API cổng thanh toán quốc tế (Stripe) và giao tiếp tốt.</div>
+      </div>
+
+      <!-- THẾ MẠNH E-COMMERCE -->
+      <div class="section-title-side" style="margin-top: 5px;">NĂNG LỰC THỰC CHIẾN</div>
+      <div class="side-box-p">
+        • <strong>Thanh toán &amp; Đơn hàng:</strong> Tích hợp VNPay/Stripe Webhook, tự động hóa đồng bộ đơn hàng &amp; in hóa đơn.<br>
+        • <strong>Tốc độ &amp; SEO:</strong> Tối ưu SQL (+25% tốc độ), tối ưu tốc độ tải trang, cấu hình VPS/Nginx SSL &amp; Technical SEO.<br>
+        • <strong>Tác phong:</strong> Kỷ luật QA/QC, Git PR chuẩn mực, hỗ trợ team tốt.
+      </div>
+
+    </aside>
+
+    <!-- ========= RIGHT MAIN CONTENT ========= -->
+    <main class="main-content">
+
+      <!-- ================= KINH NGHIỆM LÀM VIỆC ================= -->
+      <div class="section-title-main">
+        <span>KINH NGHIỆM LÀM VIỆC THỰC TẾ</span>
+      </div>
+
+      <!-- CTY 1: GENIUS OPENWIDE GLOBAL -->
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-role">Lập Trình Viên (Full-Stack &amp; IoT)</span>
+            <div class="exp-company">CÔNG TY CP ĐẦU TƯ GIÁO DỤC GENIUS OPENWIDE GLOBAL (Full-time)</div>
+          </div>
+          <span class="exp-period">01/2025 – 04/2026</span>
+        </div>
+
+        <!-- SUB-PROJECT 2 (Ưu tiên đưa lên đầu vì sát E-commerce & Thanh toán nhất) -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">1. Hệ Thống Học Liệu Số &amp; Tích Hợp Thanh Toán / Phần Cứng (11/2025 – 01/2026)</span>
+            <span class="badge-ecom">PAYMENT &amp; WEBHOOK</span>
+          </div>
+          <p class="project-desc">
+            Xây dựng <strong>Backend đa vai trò</strong>, tích hợp cổng thanh toán trực tuyến <strong>VNPay và Stripe qua Webhook bảo mật</strong> để xác thực giao dịch và kích hoạt quyền truy cập tức thì. Kết nối vi điều khiển <strong>ESP32 qua giao thức MQTT</strong> để tự động in hóa đơn giao dịch; cấu hình máy chủ VPS Linux / Nginx SSL và thiết lập quy trình CI/CD với Codemagic.
+          </p>
+        </div>
+
+        <!-- SUB-PROJECT 1 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">2. EduPortal Enterprise Workspace System (01/2025 – 10/2025)</span>
+            <span class="badge-web">FULL-STACK &amp; SSO</span>
+          </div>
+          <p class="project-desc">
+            Phát triển cổng giáo dục &amp; điều hành nội bộ (Flutter, Express, MySQL) tích hợp cơ chế đăng nhập <strong>SSO (Single Sign-On) + phân quyền RBAC</strong>, hỗ trợ <strong>Chat/Helpdesk real-time</strong> qua WebSockets, đóng gói Windows Installer và trực tiếp triển khai hạ tầng server production.
+          </p>
+        </div>
+
+        <!-- SUB-PROJECT 3 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">3. Hệ Thống Thi Tiếng Anh Đa Nền Tảng (01/2026 – 04/2026)</span>
+            <span class="badge-web">WEB ADMIN &amp; PC</span>
+          </div>
+          <p class="project-desc">
+            Phát triển ứng dụng PC + <strong>Web Admin Dashboard</strong> chấm thi nói, tích hợp bộ xử lý âm thanh Audio DSP + SpeechAce AI, quản lý kho đề thi và xuất báo cáo Excel tự động — giúp <strong>tiết kiệm 80% thời gian tổng hợp kết quả</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTY 2: TRUNG TÂM CHIẾN THẮNG -->
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-role">Lập Trình Viên Module &amp; Tối Ưu CSDL</span>
+            <div class="exp-company">TRUNG TÂM GDNN ĐÀO TẠO &amp; SÁT HẠCH LÁI XE CHIẾN THẮNG (On-site)</div>
+          </div>
+          <span class="exp-period">06/2024 – 10/2024</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Phát triển các module chức năng quản lý cốt lõi: hồ sơ học viên, lịch biểu sát hạch và hệ thống trích xuất báo cáo kiểm định.</li>
+          <li>Tối ưu hóa cơ sở dữ liệu <strong>MySQL</strong>, tái cấu trúc (refactor) các câu query phức tạp giúp giảm thời gian phản hồi và cải thiện hiệu năng hệ thống.</li>
+          <li>Thực hiện quy trình <strong>QA/QC</strong>: kiểm thử chức năng, tái hiện lỗi, lập log tracking và trực tiếp sửa lỗi (bug fixing); quản lý mã nguồn theo chuẩn Git (branching strategy, Pull Request, xử lý merge conflict).</li>
+        </ul>
+      </div>
+
+      <!-- CTY 3: FREELANCE -->
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-role">Kỹ Sư Phần Mềm Tự Do (Web Dashboard, Hạ Tầng &amp; Tự Động Hóa)</span>
+            <div class="exp-company">LÀM VIỆC TỰ DO / DỰ ÁN KỸ THUẬT &amp; THIẾT BỊ NGOẠI VI</div>
+          </div>
+          <span class="exp-period">06/2023 – Hiện nay</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Phát triển <strong>Web Dashboard &amp; Website</strong> bằng <strong>PHP/Laravel, Node.js, ReactJS, WordPress</strong> và Mobile App quản trị từ xa; lập trình ứng dụng Desktop C# .NET (WinForms/WPF) kết nối cảm biến, ESP32/Arduino, PLC qua MQTT, WebSockets, Modbus.</li>
+          <li>Hạ tầng &amp; hiệu năng Web: cấu hình quản trị máy chủ <strong>VPS Linux, chứng chỉ SSL/Nginx</strong>, <strong>tối ưu hóa tốc độ tải trang web</strong> và xử lý sự cố mạng nội bộ.</li>
+        </ul>
+      </div>
+
+      <!-- ================= DỰ ÁN TIÊU BIỂU BÁM SÁT PORTFOLIO ================= -->
+      <div class="section-title-main" style="margin-top: 4px;">
+        <span>DỰ ÁN &amp; SẢN PHẨM THỰC TẾ (TRÊN PORTFOLIO)</span>
+      </div>
+
+      <div class="table-container">
+        <table class="proj-table">
+          <thead>
+            <tr>
+              <th class="col-name">Dự Án / Sản Phẩm</th>
+              <th class="col-tech">Công Nghệ Chính</th>
+              <th class="col-desc">Giải Pháp &amp; Nghiệp Vụ Liên Quan E-Commerce</th>
+              <th class="col-res">Kết Quả</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-name">1. Học Liệu &amp; Thanh Toán</td>
+              <td class="col-tech">VNPay, Stripe, MQTT, Docker</td>
+              <td class="col-desc">Backend đa vai trò, cổng thanh toán VNPay/Stripe qua Webhook, tự động in hóa đơn ESP32, Nginx SSL.</td>
+              <td class="col-res"><span class="res-prod">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">2. GAS Automation Suite</td>
+              <td class="col-tech">Apps Script, REST API, MySQL</td>
+              <td class="col-desc">Tự động hóa đồng bộ Google Sheets ↔ Database, <strong>quản lý đơn hàng</strong>, tạo báo cáo &amp; gửi thông báo tự động.</td>
+              <td class="col-res"><span class="res-prod">Production</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">3. Data Migration &amp; Tuning</td>
+              <td class="col-tech">SQL Server, MySQL, Index</td>
+              <td class="col-desc">Di chuyển đồng bộ dữ liệu SQL Server ↔ MySQL, tối ưu Stored Procedure &amp; Index cho truy vấn dữ liệu lớn.</td>
+              <td class="col-res"><span class="res-speed">+25% Speedup</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">4. EduPortal Workspace</td>
+              <td class="col-tech">Flutter, Express, MySQL, SSO</td>
+              <td class="col-desc">Cổng điều hành tích hợp đăng nhập SSO + phân quyền RBAC, Chat/CSKH (Helpdesk) real-time qua WebSockets.</td>
+              <td class="col-res"><span class="res-prod">Production</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">5. Portfolio &amp; E-Com Demo</td>
+              <td class="col-tech">HTML5, Tailwind, JS, SEO</td>
+              <td class="col-desc">Website hồ sơ chuẩn Technical SEO (JSON-LD, OG, Sitemap) &amp; Live Demo giỏ hàng, lọc SP, voucher, thanh toán.</td>
+              <td class="col-res"><span class="res-prod">Live Online</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">6. SafeVault Security App</td>
+              <td class="col-tech">Flutter, SQLite, AES-256-GCM</td>
+              <td class="col-desc">App di động bảo mật ngoại tuyến Zero-Cloud: Argon2id, AES-256-GCM, sinh trắc học, sao lưu mã hóa cục bộ.</td>
+              <td class="col-res"><span class="res-prod">Hoàn thành</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
+
+</body>
+</html>

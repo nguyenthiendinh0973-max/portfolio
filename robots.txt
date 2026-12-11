@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nguyenthiendinh0973-max.github.io/portfolio/sitemap.xml
