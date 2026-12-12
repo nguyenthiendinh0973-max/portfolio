@@ -31,7 +31,7 @@ CV mặc định (PDF): cv/CV_NguyenThienDinh_Software_Engineer.pdf
 
 [KINH NGHIỆM LÀM VIỆC THỰC TẾ]
 1. Software Engineer (Full-Stack, Cross-Platform & IoT) — CÔNG TY CP ĐẦU TƯ GIÁO DỤC GENIUS OPENWIDE GLOBAL (01/2025 – 04/2026 • Full-time)
-   - EduPortal Enterprise Workspace (01/2025 – 10/2025): Flutter client + Node.js Express + MySQL, xác thực SSO + RBAC, Chat/Helpdesk real-time qua WebSockets, đóng gói Windows Installer, triển khai server production.
+   - EduPortal Enterprise Workspace (01/2025 – 10/2025): Ứng dụng đa nền tảng Web, Windows App & Mobile App (Flutter) + Node.js Express + MySQL, xác thực SSO + RBAC, Chat/Helpdesk real-time qua WebSockets, đóng gói Windows Installer, triển khai server production.
    - Học Liệu Số & Tích Hợp Thanh Toán / Phần Cứng (11/2025 – 01/2026): Backend đa vai trò, VNPay/Stripe Webhook, kết nối ESP32 qua MQTT tự động in hóa đơn, Linux VPS / Nginx SSL, Codemagic CI/CD.
    - Hệ Thống Thi Tiếng Anh Đa Nền Tảng (01/2026 – 04/2026): App PC Flutter Desktop + Web Admin Dashboard, Audio DSP + SpeechAce AI chấm phát âm, xuất báo cáo Excel (tiết kiệm 80% thời gian tổng hợp).
 

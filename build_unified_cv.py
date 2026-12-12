@@ -253,7 +253,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         </div>
         <div class="entry-org">Genius Openwide Global Education Investment JSC • Full-time</div>
         <ul>
-          <li><strong>EduPortal Enterprise Workspace (01/2025 – 10/2025):</strong> Built cross-platform Flutter client and Node.js Express + MySQL backend featuring SSO + RBAC authorization, real-time WebSocket Chat/Helpdesk, Windows Installer packaging, and production server deployment.</li>
+          <li><strong>EduPortal Enterprise Workspace (01/2025 – 10/2025):</strong> Built cross-platform Flutter apps (Web, Windows App, and Mobile App) and Node.js Express + MySQL backend featuring SSO + RBAC authorization, real-time WebSocket Chat/Helpdesk, Windows Installer packaging, and production server deployment.</li>
           <li><strong>Digital Learning &amp; Payment / Hardware Integration (11/2025 – 01/2026):</strong> Implemented multi-role backend APIs, VNPay and Stripe webhook verification, automated receipt printing via ESP32 &amp; MQTT, Linux VPS / Nginx SSL configuration, and Codemagic CI/CD pipelines.</li>
           <li><strong>Cross-Platform English Speaking Exam System (01/2026 – 04/2026):</strong> Built Flutter Desktop exam app and Web Admin dashboard integrating Audio DSP, SpeechAce AI pronunciation scoring, exam banks, and Excel export—reducing result aggregation time by 80%.</li>
         </ul>
@@ -296,8 +296,8 @@ HTML_CONTENT = """<!DOCTYPE html>
 
       <div class="proj-item">
         <div class="proj-head">2. EduPortal Enterprise Workspace <span class="proj-cat">[Full-stack &amp; Cross-Platform]</span></div>
-        <div class="proj-desc">Enterprise education and operations workspace integrating SSO, RBAC, real-time WebSocket Chat/Helpdesk, Windows Installer packaging, and production server deployment.</div>
-        <div class="tech-line"><strong>Tech:</strong> Flutter, Node.js / Express, MySQL, WebSockets, SSO / RBAC</div>
+        <div class="proj-desc">Cross-platform enterprise education and operations workspace (Web, Windows App, Mobile App) integrating SSO, RBAC, real-time WebSocket Chat/Helpdesk, Windows Installer packaging, and production server deployment.</div>
+        <div class="tech-line"><strong>Tech:</strong> Flutter (Web / Windows / Mobile), Node.js / Express, MySQL, WebSockets, SSO / RBAC</div>
       </div>
 
       <div class="proj-item">
