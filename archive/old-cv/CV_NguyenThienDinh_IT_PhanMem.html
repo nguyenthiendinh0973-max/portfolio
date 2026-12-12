@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Nguyễn Thiên Định - Nhân Viên IT Phần Mềm</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --primary: #0f172a;        /* Deep Slate */
+      --navy: #1e293b;
+      --blue: #0284c7;           /* Tech Blue */
+      --blue-dark: #0369a1;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --bg-sidebar: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --tag-blue-bg: #e0f2fe;
+      --tag-blue-txt: #0369a1;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      font-size: 10.6px;
+      line-height: 1.44;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 4.5mm 6mm;
+    }
+
+    .cv-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #1e293b 100%);
+      color: #ffffff;
+      padding: 10px 18px 9px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .candidate-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .role-badge {
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+      padding: 2.5px 11px;
+      border-radius: 12px;
+      font-size: 10.3px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-tagline {
+      font-size: 9.3px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .contact-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5px 14px;
+      padding-top: 4.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 9.8px;
+      color: #cbd5e1;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact-item a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    /* BODY LAYOUT */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      gap: 8.5px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 9px 9px 8px;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      padding-right: 1px;
+    }
+
+    /* SECTION TITLES */
+    .section-title-side {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #0f172a;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 4.5px;
+    }
+
+    .section-title-main {
+      font-size: 10.9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--blue-dark);
+      border-bottom: 2px solid #bae6fd;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* OBJECTIVE */
+    .objective-text {
+      font-size: 9.6px;
+      line-height: 1.42;
+      color: #334155;
+      background: #f0f9ff;
+      border-left: 3px solid #0284c7;
+      padding: 5.5px 6.5px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 7px;
+    }
+
+    /* SKILL GROUPS */
+    .skill-group {
+      margin-bottom: 5.5px;
+    }
+
+    .skill-group-title {
+      font-size: 9.3px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.2px;
+    }
+
+    .tag {
+      font-size: 8.9px;
+      padding: 1.2px 4.5px;
+      border-radius: 3px;
+      font-weight: 500;
+      line-height: 1.28;
+    }
+
+    .tag-blue {
+      background: var(--tag-blue-bg);
+      color: var(--tag-blue-txt);
+      font-weight: 700;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+    }
+
+    .tag-neutral {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* EDU & CERTS */
+    .side-box {
+      margin-bottom: 5.5px;
+    }
+
+    .side-box-h1 {
+      font-size: 9.9px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .side-box-h2 {
+      font-size: 9.3px;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    .side-box-p {
+      font-size: 9.1px;
+      color: var(--text-sub);
+      line-height: 1.36;
+    }
+
+    /* EXPERIENCE SECTION */
+    .exp-item {
+      margin-bottom: 6.5px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5px;
+    }
+
+    .exp-role {
+      font-size: 10.7px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .exp-period {
+      font-size: 8.6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 1px 5.5px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: 9.7px;
+      font-weight: 700;
+      color: #0284c7;
+      margin-bottom: 2.5px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 4.5px 6.5px;
+      margin-bottom: 3.5px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5px;
+    }
+
+    .project-title {
+      font-size: 9.9px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .badge-blue {
+      font-size: 8.2px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+    }
+
+    .project-desc {
+      font-size: 9.4px;
+      color: #334155;
+      line-height: 1.36;
+    }
+
+    .bullet-list {
+      list-style-type: disc;
+      padding-left: 13px;
+      margin-top: 1.5px;
+    }
+
+    .bullet-list li {
+      font-size: 9.5px;
+      color: #334155;
+      margin-bottom: 2.5px;
+      line-height: 1.38;
+    }
+
+    /* PROJECT TABLE */
+    .table-container {
+      width: 100%;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .proj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2px;
+    }
+
+    .proj-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 8.6px;
+      letter-spacing: 0.4px;
+      padding: 4px 5.5px;
+      text-align: left;
+    }
+
+    .proj-table td {
+      padding: 4.5px 5.5px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      line-height: 1.33;
+    }
+
+    .proj-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .proj-table tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    .col-name {
+      font-weight: 700;
+      color: #0f172a;
+      width: 27%;
+    }
+
+    .col-tech {
+      width: 22%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      color: #475569;
+    }
+
+    .col-desc {
+      width: 37%;
+      color: #334155;
+    }
+
+    .col-res {
+      width: 14%;
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .res-prod {
+      color: #059669;
+      background: #ecfdf5;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .res-speed {
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cv-container">
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1 class="candidate-name">NGUYỄN THIÊN ĐỊNH</h1>
+        <div class="header-tagline">▪ Độc lập làm chủ giải pháp A–Z ▪ Gần 2 năm kinh nghiệm thực chiến ▪ Sẵn sàng Onboard ngay</div>
+      </div>
+      <div class="title-row">
+        <span class="role-badge">🚀 NHÂN VIÊN IT PHẦN MỀM</span>
+      </div>
+    </div>
+
+    <div class="contact-bar">
+      <div class="contact-item">📱 <strong>Điện thoại / Zalo:</strong> 0854 243 828</div>
+      <div class="contact-item">✉️ <strong>Email:</strong> nguyenthiendinh.dev@gmail.com</div>
+      <div class="contact-item">📍 <strong>Địa chỉ:</strong> Ninh Kiều, TP. Cần Thơ (Làm việc On-site / Linh hoạt)</div>
+      <div class="contact-item">🌐 <strong>Portfolio:</strong> <a href="https://nguyenthiendinh0973-max.github.io/portfolio/" target="_blank">nguyenthiendinh0973-max.github.io/portfolio</a></div>
+    </div>
+  </header>
+
+  <!-- ================= CV BODY ================= -->
+  <div class="cv-body">
+
+    <!-- ========= LEFT SIDEBAR ========= -->
+    <aside class="sidebar">
+
+      <!-- MỤC TIÊU NGHỀ NGHIỆP -->
+      <div class="section-title-side">MỤC TIÊU NGHỀ NGHIỆP</div>
+      <div class="objective-text">
+        Kỹ sư Kỹ thuật Phần mềm với <strong>gần 2 năm kinh nghiệm thực chiến</strong> trong quản trị website, phát triển ứng dụng nội bộ và tối ưu hóa CSDL SQL. Định hướng ứng tuyển <strong>Nhân Viên IT Phần Mềm</strong> tại <strong>Công Ty CP Đầu Tư Công Nghệ Phương Tùng</strong>, vận hành hệ thống website bán hàng hoạt động bảo mật, ổn định 24/7, đồng bộ dữ liệu CRM/ERP và phối hợp hiệu quả cùng bộ phận Marketing &amp; Kinh doanh.
+      </div>
+
+      <!-- KỸ NĂNG CHUYÊN MÔN -->
+      <div class="section-title-side">KỸ NĂNG CHUYÊN MÔN</div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🌐 Quản Trị Website &amp; Frontend</div>
+        <div class="tags-container">
+          <span class="tag tag-blue">WordPress (Admin/Setup)</span>
+          <span class="tag tag-blue">HTML5 / CSS3</span>
+          <span class="tag tag-blue">JavaScript (ES6+)</span>
+          <span class="tag tag-neutral">PHP / MySQL cơ bản</span>
+          <span class="tag tag-neutral">Bootstrap 5</span>
+          <span class="tag tag-neutral">Tailwind CSS</span>
+          <span class="tag tag-neutral">On-page SEO</span>
+          <span class="tag tag-neutral">Tối ưu PageSpeed</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🗄️ CSDL, ERP &amp; Tích Hợp API</div>
+        <div class="tags-container">
+          <span class="tag tag-neutral">MySQL</span>
+          <span class="tag tag-neutral">SQL Server</span>
+          <span class="tag tag-neutral">PostgreSQL</span>
+          <span class="tag tag-neutral">Tối ưu Query (+25%)</span>
+          <span class="tag tag-neutral">Data Migration</span>
+          <span class="tag tag-neutral">RESTful API</span>
+          <span class="tag tag-neutral">Google Apps Script</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">📊 Tracking &amp; Công Cụ Tiếp Thị</div>
+        <div class="tags-container">
+          <span class="tag tag-neutral">Google Analytics (GA4)</span>
+          <span class="tag tag-neutral">Google Search Console</span>
+          <span class="tag tag-neutral">Facebook Pixel</span>
+          <span class="tag tag-neutral">Zalo OA Webhook</span>
+          <span class="tag tag-neutral">Tích hợp CRM</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🎨 Thiết Kế &amp; Hạ Tầng IT</div>
+        <div class="tags-container">
+          <span class="tag tag-neutral">Photoshop</span>
+          <span class="tag tag-neutral">Canva</span>
+          <span class="tag tag-neutral">Figma to HTML</span>
+          <span class="tag tag-neutral">VPS Linux (Ubuntu)</span>
+          <span class="tag tag-neutral">Nginx SSL Proxy</span>
+          <span class="tag tag-neutral">Mạng LAN / IT Support</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🤝 Phẩm Chất &amp; Kỹ Năng Mềm</div>
+        <div class="tags-container">
+          <span class="tag tag-neutral">Cẩn thận &amp; Trách nhiệm</span>
+          <span class="tag tag-neutral">Tư duy logic &amp; Xử lý sự cố</span>
+          <span class="tag tag-neutral">Phối hợp liên phòng ban</span>
+          <span class="tag tag-neutral">Làm việc nhóm &amp; độc lập</span>
+        </div>
+      </div>
+
+      <!-- HỌC VẤN -->
+      <div class="section-title-side" style="margin-top: 5px;">HỌC VẤN &amp; BẰNG CẤP</div>
+      <div class="side-box">
+        <div class="side-box-h1">ĐH Kỹ Thuật – Công Nghệ Cần Thơ</div>
+        <div class="side-box-h2">Kỹ Sư Kỹ Thuật Phần Mềm (2019 – 2024)</div>
+        <div class="side-box-p">• Xếp loại tốt nghiệp: <strong>Khá</strong><br>• Điểm Đồ án Tốt nghiệp: <strong style="color:var(--blue-dark);">9.0 / 10</strong></div>
+      </div>
+
+      <!-- CHỨNG CHỈ -->
+      <div class="section-title-side" style="margin-top: 5px;">CHỨNG CHỈ QUỐC TẾ</div>
+      <div class="side-box">
+        <div class="side-box-h1">Chứng Chỉ TOEIC 745 (IIG Vietnam)</div>
+        <div class="side-box-p">Đọc hiểu tài liệu kỹ thuật chuyên sâu, tra cứu tài liệu công nghệ và giao tiếp tốt.</div>
+      </div>
+
+      <!-- ĐIỂM NỔI BẬT -->
+      <div class="section-title-side" style="margin-top: 5px;">ĐIỂM MẠNH NỔI BẬT</div>
+      <div class="side-box-p">
+        • <strong>Vận hành thực tế:</strong> Quản trị website bán hàng, đồng bộ CSDL ERP/CRM và tối ưu query.<br>
+        • <strong>Đa năng:</strong> Thành thạo code web, thiết kế banner và hỗ trợ xử lý sự cố IT.<br>
+        • <strong>Địa điểm thuận lợi:</strong> Thường trú tại Ninh Kiều, Cần Thơ, gắn bó lâu dài.
+      </div>
+
+    </aside>
+
+    <!-- ========= RIGHT MAIN CONTENT ========= -->
+    <main class="main-content">
+
+      <!-- ================= KINH NGHIỆM LÀM VIỆC ================= -->
+      <div class="section-title-main">
+        <span>💼 KINH NGHIỆM LÀM VIỆC THỰC CHIẾN (GẦN 2 NĂM)</span>
+      </div>
+
+      <!-- CTY 1: GENIUSKIDS -->
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-role">Lập Trình Viên (Full-Stack, Web &amp; IoT Ngoại Vi)</span>
+            <div class="exp-company">🏢 CÔNG TY CP ĐẦU TƯ GIÁO DỤC GENIUS OPENWIDE GLOBAL (GENIUSKIDS)</div>
+          </div>
+          <span class="exp-period">01/2025 – 04/2026</span>
+        </div>
+
+        <!-- DỰ ÁN 1: EDUPORTAL -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">1. EduPortal Enterprise Workspace System (01/2025 – 10/2025)</span>
+            <span class="badge-blue">WEB &amp; RESTFUL API</span>
+          </div>
+          <p class="project-desc">
+            Xây dựng trọn gói hệ thống Web Backend và RESTful API chuẩn hóa, phân quyền vai trò (RBAC đa cấp), bảo mật SSO. Tùy chỉnh các Modules, Themes quản trị dữ liệu vận hành; Chat/Helpdesk real-time qua WebSockets. Tối ưu truy vấn MySQL và caching giúp website vận hành ổn định 24/7. Triển khai máy chủ VPS Linux (Ubuntu) + Nginx SSL.
+          </p>
+        </div>
+
+        <!-- DỰ ÁN 2: THANH TOÁN & IN HÓA ĐƠN -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">2. Cổng Thanh Toán Số &amp; In Hóa Đơn Tự Động (11/2025 – 01/2026)</span>
+            <span class="badge-blue">API &amp; IOT NGOẠI VI</span>
+          </div>
+          <p class="project-desc">
+            Xây dựng Backend đa vai trò, tích hợp cổng thanh toán trực tuyến VNPay / Stripe qua Webhook bảo mật, xác thực chữ ký điện tử. Kết nối vi điều khiển ESP32 qua giao thức MQTT để tự động điều khiển máy in nhiệt in biên lai giao dịch học phí tức thì tại các chi nhánh. Cấu hình CI/CD tự động hóa quy trình triển khai.
+          </p>
+        </div>
+
+        <!-- DỰ ÁN 3: APP THI PC & AI -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">3. Hệ Thống Khảo Thí Đa Nền Tảng SpeechAce AI (01/2026 – 04/2026)</span>
+            <span class="badge-blue">DESKTOP APP &amp; AI</span>
+          </div>
+          <p class="project-desc">
+            Phát triển phần mềm khảo thí trên máy tính (Windows) tích hợp bộ xử lý âm thanh Audio DSP + SpeechAce AI tự động chấm phát âm; kết hợp Web Admin Dashboard quản lý đề thi và tự động xuất báo cáo Excel (giúp giáo viên <strong>tiết kiệm 80% thời gian tổng hợp kết quả</strong>).
+          </p>
+        </div>
+      </div>
+
+      <!-- CTY 2: CHIEN THANG -->
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-role">Lập Trình Viên Module &amp; Tối Ưu CSDL</span>
+            <div class="exp-company">🏢 TRUNG TÂM GDNN ĐÀO TẠO &amp; SÁT HẠCH LÁI XE CHIẾN THẮNG</div>
+          </div>
+          <span class="exp-period">06/2024 – 10/2024</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Phát triển các module chức năng quản lý cốt lõi: hồ sơ học viên, điều phối lịch sát hạch và hệ thống trích xuất báo cáo kiểm định theo chuẩn của cơ quan quản lý.</li>
+          <li>Tối ưu hóa CSDL MySQL/SQL: tái cấu trúc truy vấn phức tạp, bổ sung Index và viết Stored Procedures giúp <strong>giảm hơn 30% thời gian phản hồi</strong> của hệ thống.</li>
+          <li>Thực hiện quy trình QA/QC: kiểm thử chức năng website, tái hiện lỗi, lập log tracking và trực tiếp sửa lỗi (bug fixing). Quản lý mã nguồn qua Git branching và Pull Request, tích cực hỗ trợ các thành viên trong team.</li>
+        </ul>
+      </div>
+
+      <!-- CTY 3: FREELANCE & DỰ ÁN KỸ THUẬT -->
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-role">Kỹ Sư Phần Mềm &amp; Quản Trị Website (Freelance / Dự Án Độc Lập)</span>
+            <div class="exp-company">🛠️ LÀM VIỆC TỰ DO / DỰ ÁN KỸ THUẬT &amp; THIẾT BỊ NGOẠI VI</div>
+          </div>
+          <span class="exp-period">06/2023 – Hiện tại</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Quản trị và phát triển website bán hàng trên nền tảng WordPress / PHP: cập nhật sản phẩm, giá bán, tối ưu giao diện đặt hàng online, cài đặt chứng chỉ SSL/Nginx và tăng tốc độ tải trang (PageSpeed).</li>
+          <li>Cấu hình công cụ tracking marketing: Google Analytics (GA4), Google Search Console, Facebook Pixel và chuẩn hóa On-page SEO cho các trang sự kiện / CTKM. Thiết kế banner sự kiện bằng Photoshop &amp; Canva.</li>
+          <li>Phát triển ứng dụng Desktop PC (C# .NET WinForms) kết nối thiết bị ngoại vi và Web Dashboard giám sát vận hành từ xa qua WebSockets; hỗ trợ xử lý sự cố hạ tầng IT cho các khách hàng dự án.</li>
+        </ul>
+      </div>
+
+      <!-- ================= BẢNG DỰ ÁN TIÊU BIỂU ================= -->
+      <div class="section-title-main" style="margin-top: 4px;">
+        <span>🎓 DỰ ÁN TIÊU BIỂU &amp; SẢN PHẨM BÀN GIAO</span>
+      </div>
+
+      <div class="table-container">
+        <table class="proj-table">
+          <thead>
+            <tr>
+              <th class="col-name">Sản Phẩm / Dự Án</th>
+              <th class="col-tech">Công Nghệ Sử Dụng</th>
+              <th class="col-desc">Mô Tả Giải Pháp &amp; Kết Quả</th>
+              <th class="col-res">Hiện Trạng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-name">1. EduPortal Workspace</td>
+              <td class="col-tech">Node/PHP, MySQL, SSO, WebSockets</td>
+              <td class="col-desc">Cổng giáo dục tích hợp RBAC đa cấp, Chat real-time WebSockets, triển khai VPS Nginx.</td>
+              <td class="col-res"><span class="res-prod">Production</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">2. Cổng Thanh Toán &amp; In Bill Tự Động</td>
+              <td class="col-tech">RESTful API, VNPay, Stripe, MQTT</td>
+              <td class="col-desc">Backend webhook thanh toán bảo mật, điều khiển vi điều khiển ESP32 kích hoạt máy in tự động.</td>
+              <td class="col-res"><span class="res-prod">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">3. Website Bán Hàng &amp; Đặt Hàng Online</td>
+              <td class="col-tech">WordPress, PHP/MySQL, HTML/CSS, SEO</td>
+              <td class="col-desc">Vận hành web TMĐT, tối ưu hóa giao diện đặt hàng, banner CTKM, chuẩn On-page SEO.</td>
+              <td class="col-res"><span class="res-prod">Vận hành tốt</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">4. Sát Hạch Lái Xe &amp; Tối Ưu CSDL (ĐATN)</td>
+              <td class="col-tech">SQL Server, Stored Procedures, RBAC</td>
+              <td class="col-desc">Quản lý đào tạo thi cử, phân quyền RBAC, tối ưu CSDL giảm hơn 30% thời gian phản hồi.</td>
+              <td class="col-res"><span class="res-speed">ĐATN 9.0/10</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">5. Hệ Thống Khảo Thí SpeechAce AI</td>
+              <td class="col-tech">Desktop PC, Audio DSP, SpeechAce AI</td>
+              <td class="col-desc">App PC + Web Admin thi nói tiếng Anh, chấm phát âm qua AI, trích xuất bảng điểm Excel tự động.</td>
+              <td class="col-res"><span class="res-speed">Tiết kiệm 80%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
+
+</body>
+</html>

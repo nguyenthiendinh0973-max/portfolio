@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV – Nguyễn Thiên Định | Lập Trình Viên PHP Laravel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #e63946;
+      --primary-dark: #c1121f;
+      --primary-light: #fce4e6;
+      --accent: #457b9d;
+      --text-dark: #1d1d1d;
+      --text-mid: #374151;
+      --text-light: #6b7280;
+      --border: #e5e7eb;
+      --bg-light: #f8f9fa;
+      --bg-card: #ffffff;
+      --tag-bg: #f3f4f6;
+      --tag-primary: #fce4e6;
+      --tag-primary-text: #c1121f;
+      --section-gap: 20px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #eef2f7;
+      color: var(--text-dark);
+      font-size: 13px;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ===== PAGE WRAPPER ===== */
+    .page {
+      max-width: 820px;
+      margin: 24px auto;
+      background: white;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #1d1d1d 0%, #2d2d2d 50%, #1a1a2e 100%);
+      color: white;
+      padding: 32px 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: rgba(230, 57, 70, 0.15);
+      border-radius: 50%;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 200px;
+      width: 150px; height: 150px;
+      background: rgba(69, 123, 157, 0.1);
+      border-radius: 50%;
+    }
+    .header-inner {
+      position: relative; z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .avatar-box {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 800; color: white;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 20px rgba(230,57,70,0.4);
+    }
+    .header-info { flex: 1; }
+    .header-name {
+      font-size: 26px; font-weight: 800;
+      letter-spacing: -0.5px;
+      color: white;
+      line-height: 1.1;
+    }
+    .header-role {
+      font-size: 13px; font-weight: 600;
+      color: var(--primary);
+      background: rgba(230,57,70,0.15);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-top: 6px;
+      border: 1px solid rgba(230,57,70,0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 14px;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; color: rgba(255,255,255,0.75);
+    }
+    .contact-item .icon { font-size: 13px; }
+    .contact-item a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .contact-item a:hover { color: white; }
+
+    /* ===== MAIN BODY ===== */
+    .body-wrap {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 0;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      background: #f8f9fa;
+      border-right: 1px solid var(--border);
+      padding: 24px 20px;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      padding: 24px 28px;
+    }
+
+    /* ===== SECTION ===== */
+    .section { margin-bottom: var(--section-gap); }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+    .section-title-dark {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-mid);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+
+    /* ===== OBJECTIVE ===== */
+    .objective-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #fff9f9 100%);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 6px 6px 0;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ===== EXPERIENCE ===== */
+    .exp-item { margin-bottom: 16px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .exp-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .exp-period {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      color: white;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .exp-company {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .exp-bullets {
+      margin-top: 7px;
+      padding-left: 0;
+      list-style: none;
+    }
+    .exp-bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12px;
+      color: var(--text-mid);
+      margin-bottom: 4px;
+      line-height: 1.55;
+    }
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--primary);
+      font-size: 10px;
+      top: 1px;
+    }
+    .exp-tech {
+      margin-top: 7px;
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    .tech-tag {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      background: var(--tag-bg);
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .tech-tag.primary {
+      background: var(--tag-primary);
+      color: var(--tag-primary-text);
+      border-color: rgba(193,18,31,0.2);
+      font-weight: 700;
+    }
+
+    .exp-divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 14px 0;
+    }
+
+    /* ===== PROJECTS (SIDEBAR) ===== */
+    .proj-item { margin-bottom: 12px; }
+    .proj-item:last-child { margin-bottom: 0; }
+    .proj-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .proj-name .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      background: var(--primary);
+      color: white;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .proj-desc {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+    .proj-tech {
+      display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px;
+    }
+    .proj-tech span {
+      font-size: 9.5px;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--tag-bg);
+      color: var(--text-light);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    .proj-tech span.hl {
+      background: var(--tag-primary);
+      color: var(--tag-primary-text);
+      border-color: rgba(193,18,31,0.2);
+      font-weight: 700;
+    }
+
+    /* ===== SKILLS (SIDEBAR) ===== */
+    .skill-group { margin-bottom: 10px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+    .skill-tags {
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    .skill-tag {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      background: white;
+    }
+    .skill-tag.star {
+      background: var(--tag-primary);
+      color: var(--tag-primary-text);
+      border-color: rgba(193,18,31,0.25);
+      font-weight: 700;
+    }
+
+    /* ===== EDUCATION ===== */
+    .edu-item { margin-bottom: 10px; }
+    .edu-school {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .edu-degree {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .edu-detail {
+      font-size: 10.5px;
+      color: var(--text-light);
+    }
+
+    /* ===== CERT ===== */
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .cert-icon {
+      font-size: 14px;
+    }
+    .cert-info { flex: 1; }
+    .cert-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .cert-detail {
+      font-size: 10px;
+      color: var(--text-light);
+    }
+
+    /* ===== SOFT SKILLS ===== */
+    .soft-skill-row {
+      display: flex; flex-wrap: wrap; gap: 5px;
+    }
+    .soft-skill {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      background: white;
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      body { background: white; font-size: 11.5px; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+      .header { -webkit-print-color-adjust: exact; }
+    }
+
+    @page {
+      margin: 10mm;
+      size: A4;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="avatar-box">NTĐ</div>
+      <div class="header-info">
+        <div class="header-name">NGUYỄN THIÊN ĐỊNH</div>
+        <div class="header-role">🚀 Lập Trình Viên PHP Laravel</div>
+        <div class="header-contacts">
+          <div class="contact-item"><span class="icon">📱</span> 0854 243 828</div>
+          <div class="contact-item"><span class="icon">✉️</span> nguyenthiendinh.dev@gmail.com</div>
+          <div class="contact-item"><span class="icon">📍</span> Ninh Kiều, TP. Cần Thơ</div>
+          <div class="contact-item"><span class="icon">🌐</span>
+            <a href="https://nguyenthiendinh0973-max.github.io/portfolio/" target="_blank">Portfolio Online</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BODY ===== -->
+  <div class="body-wrap">
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+
+      <!-- MỤC TIÊU -->
+      <div class="section">
+        <div class="section-title-dark">Mục Tiêu</div>
+        <p style="font-size:11.5px; color:#374151; line-height:1.6;">
+          Lập trình viên PHP/Laravel với <strong>gần 2 năm kinh nghiệm</strong> thực chiến xây dựng web backend, RESTful API và tối ưu hóa hiệu năng. Mong muốn đóng góp vào đội ngũ phát triển sản phẩm chất lượng cao tại <strong>Ommani Group</strong>.
+        </p>
+      </div>
+
+      <!-- KỸ NĂNG -->
+      <div class="section">
+        <div class="section-title-dark">Kỹ Năng Chuyên Môn</div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">⭐ Chính (Core Stack)</div>
+          <div class="skill-tags">
+            <span class="skill-tag star">PHP</span>
+            <span class="skill-tag star">Laravel</span>
+            <span class="skill-tag star">Eloquent ORM</span>
+            <span class="skill-tag star">RESTful API</span>
+            <span class="skill-tag star">MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5 / CSS3</span>
+            <span class="skill-tag">JavaScript ES6+</span>
+            <span class="skill-tag">jQuery / AJAX</span>
+            <span class="skill-tag">Bootstrap 5</span>
+            <span class="skill-tag">Blade Template</span>
+            <span class="skill-tag">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Backend & DB nâng cao</div>
+          <div class="skill-tags">
+            <span class="skill-tag">JWT Auth</span>
+            <span class="skill-tag">Laravel Sanctum</span>
+            <span class="skill-tag">Webhook</span>
+            <span class="skill-tag">VNPay / Stripe</span>
+            <span class="skill-tag">Query Optimization</span>
+            <span class="skill-tag">Stored Procedure</span>
+            <span class="skill-tag">Migration</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Công cụ & DevOps</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Docker cơ bản</span>
+            <span class="skill-tag">Linux CLI</span>
+            <span class="skill-tag">Nginx / VPS</span>
+            <span class="skill-tag">CI/CD</span>
+            <span class="skill-tag">Figma (đọc thiết kế)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Khác</div>
+          <div class="skill-tags">
+            <span class="skill-tag">SEO On-page</span>
+            <span class="skill-tag">WordPress</span>
+            <span class="skill-tag">Google Apps Script</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HỌC VẤN -->
+      <div class="section">
+        <div class="section-title-dark">Học Vấn</div>
+        <div class="edu-item">
+          <div class="edu-school">ĐH Kỹ Thuật – CN Cần Thơ</div>
+          <div class="edu-degree">Kỹ Sư Kỹ Thuật Phần Mềm</div>
+          <div class="edu-detail">2019 – 2024 &nbsp;|&nbsp; Tốt nghiệp loại Khá</div>
+          <div class="edu-detail" style="margin-top:3px;">ĐA Tốt nghiệp: <strong style="color:#c1121f;">9.0 điểm</strong></div>
+        </div>
+      </div>
+
+      <!-- CHỨNG CHỈ -->
+      <div class="section">
+        <div class="section-title-dark">Chứng Chỉ</div>
+        <div class="cert-item">
+          <span class="cert-icon">🌐</span>
+          <div class="cert-info">
+            <div class="cert-name">TOEIC 745</div>
+            <div class="cert-detail">IIG Vietnam – Đọc hiểu tài liệu kỹ thuật</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KỸ NĂNG MỀM -->
+      <div class="section">
+        <div class="section-title-dark">Kỹ Năng Mềm</div>
+        <div class="soft-skill-row">
+          <span class="soft-skill">Làm việc nhóm</span>
+          <span class="soft-skill">Tự học nhanh</span>
+          <span class="soft-skill">Giải quyết vấn đề</span>
+          <span class="soft-skill">Độc lập & chủ động</span>
+          <span class="soft-skill">Giao tiếp rõ ràng</span>
+        </div>
+      </div>
+
+    </div><!-- end sidebar -->
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+      <!-- MỤC TIÊU NGHỀ NGHIỆP (rộng hơn) -->
+      <div class="section">
+        <div class="section-title">Mục Tiêu Nghề Nghiệp</div>
+        <div class="objective-box">
+          Lập trình viên PHP/Laravel với <strong>gần 2 năm kinh nghiệm thực chiến</strong> phát triển web backend tại doanh nghiệp. Thành thạo xây dựng RESTful API, thiết kế CSDL MySQL, tối ưu hiệu năng và triển khai hệ thống trên VPS/Linux. Mong muốn ứng dụng thế mạnh về <strong>PHP Laravel, HTML/CSS, MySQL và SEO</strong> để phát triển website chất lượng, bền vững cho khách hàng tại <strong>Công ty Ommani Group</strong>.
+        </div>
+      </div>
+
+      <!-- KINH NGHIỆM LÀM VIỆC -->
+      <div class="section">
+        <div class="section-title">Kinh Nghiệm Làm Việc</div>
+
+        <!-- Job 1: GeniusKids -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Lập Trình Viên PHP Laravel &amp; Full-Stack</div>
+              <div class="exp-company">🏢 CÔNG TY CỔ PHẦN ĐẦU TƯ GIÁO DỤC GENIUS OPENWIDE GLOBAL (GeniusKids)</div>
+            </div>
+            <div class="exp-period">01/2025 – 04/2026</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Phát triển <strong>EduPortal Enterprise Workspace</strong> — cổng giáo dục nội bộ quy mô lớn bằng <strong>Laravel (backend chính)</strong>: quản lý học viên, lịch học, phân quyền RBAC, tích hợp SSO (Single Sign-On) và Chat/Helpdesk real-time (WebSockets). Đóng gói &amp; triển khai lên server production VPS/Nginx SSL.</li>
+            <li>Xây dựng hệ thống <strong>Học Liệu Số &amp; Thanh Toán Online</strong> với Laravel: backend đa vai trò, tích hợp cổng thanh toán <strong>VNPay / Stripe qua Webhook bảo mật</strong>, kết nối ESP32/MQTT in hóa đơn tự động, cấu hình CI/CD với Codemagic.</li>
+            <li>Phát triển <strong>Hệ Thống Thi Tiếng Anh Đa Nền Tảng</strong>: Laravel backend cho Web Admin Dashboard chấm thi nói, quản lý ngân hàng đề thi, tích hợp SpeechAce AI và xuất báo cáo Excel tự động — <strong>tiết kiệm 80% thời gian tổng hợp kết quả</strong>.</li>
+            <li>Thiết kế &amp; tối ưu CSDL MySQL phức tạp: Stored Procedures, Query Optimization, Migration cho các module nghiệp vụ giáo dục đa người dùng đồng thời.</li>
+            <li>Viết tài liệu API chuẩn RESTful, hỗ trợ team tích hợp frontend (Flutter/Mobile) qua JWT authentication.</li>
+          </ul>
+          <div class="exp-tech">
+            <span class="tech-tag primary">PHP Laravel</span>
+            <span class="tech-tag primary">MySQL</span>
+            <span class="tech-tag primary">RESTful API</span>
+            <span class="tech-tag primary">JWT / Sanctum</span>
+            <span class="tech-tag">HTML/CSS/JS</span>
+            <span class="tech-tag">Blade Template</span>
+            <span class="tech-tag">WebSockets / SSO</span>
+            <span class="tech-tag">VNPay / Stripe Webhook</span>
+            <span class="tech-tag">Nginx / VPS</span>
+            <span class="tech-tag">Docker / CI/CD</span>
+            <span class="tech-tag">Git / GitHub</span>
+          </div>
+        </div>
+
+        <hr class="exp-divider">
+
+        <!-- Job 2: Chiến Thắng -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Lập Trình Viên Module &amp; Tối Ưu CSDL</div>
+              <div class="exp-company">🏢 TRUNG TÂM ĐÀO TẠO &amp; SÁT HẠCH LÁI XE CHIẾN THẮNG</div>
+            </div>
+            <div class="exp-period">06/2024 – 10/2024</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Phát triển các module quản lý nghiệp vụ bằng <strong>PHP Laravel</strong>: hồ sơ học viên, lịch biểu sát hạch, hệ thống trích xuất báo cáo kiểm định.</li>
+            <li>Tối ưu hóa CSDL MySQL: refactor query phức tạp, bổ sung Index và Stored Procedure → <strong>giảm đáng kể thời gian phản hồi</strong> của hệ thống nội bộ.</li>
+            <li>Thực hiện QA/QC: kiểm thử chức năng, bug tracking, bug fixing toàn hệ thống web Laravel.</li>
+            <li>Quản lý mã nguồn theo Git chuyên nghiệp: branching strategy, Pull Request, resolve merge conflict.</li>
+          </ul>
+          <div class="exp-tech">
+            <span class="tech-tag primary">PHP Laravel</span>
+            <span class="tech-tag primary">MySQL</span>
+            <span class="tech-tag">HTML / CSS</span>
+            <span class="tech-tag">Query Tuning</span>
+            <span class="tech-tag">Git / GitHub PRs</span>
+            <span class="tech-tag">QA/QC Testing</span>
+            <span class="tech-tag">Bug Tracking</span>
+          </div>
+        </div>
+
+        <hr class="exp-divider">
+
+        <!-- Job 3: Freelance -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Kỹ Sư Phần Mềm Tự Do (Freelance)</div>
+              <div class="exp-company">🌐 DỰ ÁN ĐỘC LẬP / KHÁCH HÀNG CÁ NHÂN &amp; DOANH NGHIỆP</div>
+            </div>
+            <div class="exp-period">06/2023 – Nay</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Phát triển các website &amp; web app bằng <strong>PHP Laravel</strong> cho khách hàng: landing page, hệ thống quản lý nội bộ, tích hợp RESTful API, tối ưu tốc độ &amp; SEO On-page.</li>
+            <li>Tích hợp Google Apps Script tự động hóa đồng bộ dữ liệu Google Sheets ↔ MySQL, phục vụ báo cáo &amp; quản lý đơn hàng.</li>
+            <li>Quản trị website WordPress, tối ưu tốc độ, cấu hình server Nginx/Apache, bảo mật hạ tầng IT cho khách hàng.</li>
+          </ul>
+          <div class="exp-tech">
+            <span class="tech-tag primary">PHP Laravel</span>
+            <span class="tech-tag primary">MySQL</span>
+            <span class="tech-tag">HTML / CSS / JS</span>
+            <span class="tech-tag">SEO On-page</span>
+            <span class="tech-tag">WordPress</span>
+            <span class="tech-tag">Google Apps Script</span>
+            <span class="tech-tag">REST API</span>
+          </div>
+        </div>
+
+      </div><!-- end section experience -->
+
+      <!-- ĐỒ ÁN & THỰC TẬP -->
+      <div class="section">
+        <div class="section-title">Đồ Án Học Thuật &amp; Thực Tập Tốt Nghiệp</div>
+
+        <!-- DA1 -->
+        <div class="proj-item">
+          <div class="proj-name">
+            Hệ Thống Quản Lý Học Viên &amp; Lịch Học (Đồ Án 1)
+            <span class="badge">Laravel</span>
+          </div>
+          <div class="proj-desc">Web app quản lý học viên, khoá học, lịch biểu — phân quyền RBAC Admin/Giáo viên/Học viên. CRUD đầy đủ, tìm kiếm nâng cao, xuất báo cáo PDF/Excel.</div>
+          <div class="proj-tech">
+            <span class="hl">Laravel</span><span>MySQL</span><span>Blade Template</span><span>Bootstrap</span><span>RESTful API</span>
+          </div>
+        </div>
+
+        <!-- DA2 -->
+        <div class="proj-item">
+          <div class="proj-name">
+            Website Thương Mại Điện Tử (Đồ Án 2)
+            <span class="badge">Laravel</span>
+          </div>
+          <div class="proj-desc">Nền tảng e-commerce đầy đủ: quản lý sản phẩm/danh mục, giỏ hàng, đặt hàng, tích hợp thanh toán VNPay. Chuẩn SEO On-page và tối ưu tốc độ tải trang.</div>
+          <div class="proj-tech">
+            <span class="hl">Laravel</span><span>MySQL</span><span>VNPay API</span><span>HTML/CSS/JS</span><span>SEO</span>
+          </div>
+        </div>
+
+        <!-- DA3 -->
+        <div class="proj-item">
+          <div class="proj-name">
+            Hệ Thống Đặt Lịch &amp; Quản Lý Dịch Vụ (Đồ Án 3)
+            <span class="badge">Laravel</span>
+          </div>
+          <div class="proj-desc">Ứng dụng web đặt lịch dịch vụ trực tuyến: quản lý đặt lịch real-time, thông báo email tự động (Laravel Mail), dashboard thống kê doanh thu, RESTful API cho mobile.</div>
+          <div class="proj-tech">
+            <span class="hl">Laravel</span><span>MySQL</span><span>Laravel Mail</span><span>REST API</span><span>JWT</span>
+          </div>
+        </div>
+
+        <!-- DA4 -->
+        <div class="proj-item">
+          <div class="proj-name">
+            Cổng Quản Lý Nội Bộ Doanh Nghiệp (Đồ Án 4)
+            <span class="badge">Laravel</span>
+          </div>
+          <div class="proj-desc">Hệ thống ERP nội bộ: quản lý nhân sự, kho hàng, hóa đơn, báo cáo tài chính. Tích hợp RESTful API, phân quyền động (Spatie Permission), tối ưu Query với Eloquent ORM.</div>
+          <div class="proj-tech">
+            <span class="hl">Laravel</span><span>Eloquent ORM</span><span>Spatie Permission</span><span>MySQL</span><span>REST API</span><span>Bootstrap</span>
+          </div>
+        </div>
+
+        <!-- TTTN -->
+        <div class="proj-item">
+          <div class="proj-name">
+            Hệ Thống Quản Lý Sát Hạch Lái Xe – Thực Tập Tốt Nghiệp
+            <span class="badge">Laravel · 9.0đ</span>
+          </div>
+          <div class="proj-desc">Triển khai toàn bộ hệ thống quản lý học viên, lịch sát hạch, kết quả thi &amp; báo cáo kiểm định cho trung tâm thực tế. Độc lập hoàn thành full-cycle: phân tích yêu cầu → thiết kế DB → lập trình → triển khai → bàn giao. <strong style="color:#c1121f;">Đạt 9.0 điểm.</strong></div>
+          <div class="proj-tech">
+            <span class="hl">Laravel (Backend chính)</span><span>MySQL</span><span>HTML/CSS/JS</span><span>Blade</span><span>Bootstrap</span><span>Query Optimization</span><span>Git</span>
+          </div>
+        </div>
+
+      </div><!-- end section projects -->
+
+    </div><!-- end main content -->
+
+  </div><!-- end body wrap -->
+
+</div><!-- end page -->
+
+<div style="text-align:center; padding: 12px; font-size:11px; color:#9ca3af; font-family: 'JetBrains Mono', monospace;">
+  Nhấn Ctrl+P để in / xuất PDF &nbsp;|&nbsp; Portfolio: <a href="https://nguyenthiendinh0973-max.github.io/portfolio/" style="color:#e63946;">nguyenthiendinh0973-max.github.io/portfolio</a>
+</div>
+
+</body>
+</html>
