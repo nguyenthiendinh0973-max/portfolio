@@ -1521,60 +1521,50 @@ EXEC sp_GetOptimizedOrdersSummary
           </div>
         </div>
 
-        <!-- 8. Audio DSP & SpeechAce Speaking Scorer Lab -->
+        <!-- 8. Real-Time Web Audio DSP & Speech Recognition Lab -->
         <div id="content-audio" class="lab-content hidden">
           <div class="mb-6 pb-4 border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-bold text-white flex items-center gap-2">
                 <i data-lucide="mic" class="w-4 h-4 text-fuchsia-400"></i>
-                <span data-i18n="lab8_title">Audio DSP &amp; SpeechAce Speaking Scorer Lab</span>
+                <span data-i18n="lab8_title">Real-Time Web Audio DSP &amp; Speech Recognition Lab</span>
               </h3>
-              <p class="text-xs text-slate-400 mt-1" data-i18n="lab8_desc">Mô phỏng pipeline xử lý âm thanh &amp; chấm điểm phát âm tiếng Anh của dự án English Speaking Exam: vẽ sóng âm Audio DSP thời gian thực, lọc nhiễu/cắt khoảng lặng, phân tích từng âm vị (Phoneme) và xuất file CSV báo cáo chuẩn Excel.</p>
+              <p class="text-xs text-slate-400 mt-1" data-i18n="lab8_desc">Chạy trực tiếp trên trình duyệt bằng Web Audio API (AnalyserNode) và Web Speech API: thu âm từ Micro thật hoặc tải file .wav/.mp3 để đo dBFS, tần số đỉnh (Hz), nhận dạng giọng nói thật và xuất báo cáo .CSV.</p>
             </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shrink-0 self-start">Audio DSP / SpeechAce / CSV</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shrink-0 self-start">Web Audio API / SpeechRecognition</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Left: Waveform & DSP Pipeline -->
+            <!-- Left: Real Mic / File Audio DSP -->
             <div class="lg:col-span-6 space-y-4">
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <label class="text-[11px] font-mono text-slate-400" data-i18n="lab8_prompt_label">Target Speaking Prompt:</label>
                   <select id="audioPromptSelect" onchange="resetAudioLabSample()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-fuchsia-500">
-                    <option value="0">"Software architecture requires clean modular boundaries."</option>
-                    <option value="1">"Microcontrollers communicate over MQTT brokers reliably."</option>
-                    <option value="2">"Automated integration tests prevent production regressions."</option>
+                    <option value="0">Software architecture requires clean modular boundaries</option>
+                    <option value="1">Microcontrollers communicate over MQTT brokers reliably</option>
+                    <option value="2">Automated integration tests prevent production regressions</option>
                   </select>
                 </div>
 
                 <div class="bg-black/80 rounded-xl p-3 border border-slate-800">
                   <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5">
-                    <span id="audioDspStatus">DSP: 16kHz PCM Mono • Idle</span>
-                    <span id="audioSnrBadge" class="text-fuchsia-400">SNR: 24.8 dB</span>
+                    <span id="audioDspStatus">Web Audio: Idle (Click Start Mic or Upload Audio)</span>
+                    <span id="audioSnrBadge" class="text-fuchsia-400">RMS: -∞ dBFS • 0 Hz</span>
                   </div>
                   <canvas id="audioWaveformCanvas" height="110" class="w-full h-[110px] block rounded-lg"></canvas>
                 </div>
 
-                <div class="flex flex-wrap gap-3 text-[11px] text-slate-300">
-                  <label class="flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" id="dspNoiseGate" checked class="accent-fuchsia-500">
-                    <span data-i18n="lab8_opt_noise">Noise Gate (-45 dB)</span>
-                  </label>
-                  <label class="flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" id="dspSilenceTrim" checked class="accent-fuchsia-500">
-                    <span data-i18n="lab8_opt_trim">Silence Trim</span>
-                  </label>
-                  <label class="flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" id="dspNormalize" checked class="accent-fuchsia-500">
-                    <span data-i18n="lab8_opt_norm">16kHz Normalize</span>
-                  </label>
-                </div>
-
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="runAudioDspSimulation()" id="btnAudioRecordSim" class="flex-1 min-w-[140px] px-3.5 py-2 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="lab8_btn_analyze">Capture &amp; Score Speech</span>
+                  <button type="button" onclick="toggleLiveAudioDsp()" id="btnAudioRecordSim" class="flex-1 min-w-[145px] px-3.5 py-2 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                    <span id="btnAudioMicLabel" data-i18n="lab8_btn_analyze">Start Live Mic DSP</span>
                   </button>
+                  <label class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-400"></i>
+                    <span data-i18n="lab8_btn_upload">Analyze Audio File</span>
+                    <input type="file" id="audioFileInput" accept="audio/*" onchange="analyzeUploadedAudioFile(event)" class="hidden">
+                  </label>
                   <button type="button" onclick="downloadAudioCsvReport()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5">
                     <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
                     <span data-i18n="lab8_btn_csv">Export .CSV</span>
@@ -1583,32 +1573,32 @@ EXEC sp_GetOptimizedOrdersSummary
               </div>
             </div>
 
-            <!-- Right: SpeechAce Rubric & Phoneme Breakdown -->
+            <!-- Right: Real Speech Recognition & Word Match -->
             <div class="lg:col-span-6 space-y-4">
               <div class="grid grid-cols-3 gap-2.5">
                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
-                  <div class="text-[10px] font-mono text-slate-400">Pronunciation</div>
-                  <div id="audioScorePron" class="text-xl font-bold text-emerald-400 mt-0.5">86</div>
+                  <div class="text-[10px] font-mono text-slate-400">Word Match</div>
+                  <div id="audioScorePron" class="text-xl font-bold text-emerald-400 mt-0.5">—</div>
                 </div>
                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
-                  <div class="text-[10px] font-mono text-slate-400">Fluency</div>
-                  <div id="audioScoreFluency" class="text-xl font-bold text-sky-400 mt-0.5">82</div>
+                  <div class="text-[10px] font-mono text-slate-400">Peak Freq</div>
+                  <div id="audioScoreFluency" class="text-xl font-bold text-sky-400 mt-0.5">0 Hz</div>
                 </div>
                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
-                  <div class="text-[10px] font-mono text-slate-400">IELTS Est.</div>
-                  <div id="audioScoreIelts" class="text-xl font-bold text-fuchsia-400 mt-0.5">7.5</div>
+                  <div class="text-[10px] font-mono text-slate-400">Sample Rate</div>
+                  <div id="audioScoreIelts" class="text-xl font-bold text-fuchsia-400 mt-0.5">—</div>
                 </div>
               </div>
 
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="flex items-center justify-between text-xs font-semibold text-white">
-                  <span data-i18n="lab8_phoneme_title">Word &amp; Phoneme Confidence Breakdown</span>
-                  <span class="text-[10px] font-mono text-slate-400">SpeechAce JSON</span>
+                  <span data-i18n="lab8_phoneme_title">Live Transcript &amp; Word Match</span>
+                  <span class="text-[10px] font-mono text-slate-400">Real Browser API</span>
                 </div>
                 <div id="audioPhonemeContainer" class="flex flex-wrap gap-2 py-1">
                   <!-- Rendered by JS -->
                 </div>
-                <div id="audioPipelineLog" class="bg-black/80 rounded-lg p-2.5 border border-slate-800 font-mono text-[10px] text-slate-400 whitespace-pre-wrap leading-relaxed">// Ready. Click "Capture &amp; Score Speech" to run DSP + SpeechAce pipeline.</div>
+                <div id="audioPipelineLog" class="bg-black/80 rounded-lg p-2.5 border border-slate-800 font-mono text-[10px] text-slate-400 whitespace-pre-wrap leading-relaxed">// Ready. Click "Start Live Mic DSP" (requires mic permission) or upload an audio file.</div>
               </div>
             </div>
           </div>
@@ -3732,36 +3722,53 @@ EXEC sp_GetOptimizedOrdersSummary
     }
 
     // =========================================================================
-    // 8. LOGIC INTERACTIVE LAB: AUDIO DSP & SPEECHACE SCORER
+    // 8. LOGIC INTERACTIVE LAB: REAL-TIME WEB AUDIO DSP & SPEECH RECOGNITION
     // =========================================================================
-    const AUDIO_LAB_SAMPLES = [
-      {
-        prompt: 'Software architecture requires clean modular boundaries.',
-        pron: 86, fluency: 82, ielts: '7.5',
-        words: [
-          { w: 'Software', s: 94 }, { w: 'architecture', s: 78 }, { w: 'requires', s: 88 },
-          { w: 'clean', s: 92 }, { w: 'modular', s: 84 }, { w: 'boundaries', s: 79 }
-        ]
-      },
-      {
-        prompt: 'Microcontrollers communicate over MQTT brokers reliably.',
-        pron: 89, fluency: 85, ielts: '8.0',
-        words: [
-          { w: 'Microcontrollers', s: 83 }, { w: 'communicate', s: 91 }, { w: 'over', s: 95 },
-          { w: 'MQTT', s: 90 }, { w: 'brokers', s: 88 }, { w: 'reliably', s: 86 }
-        ]
-      },
-      {
-        prompt: 'Automated integration tests prevent production regressions.',
-        pron: 84, fluency: 80, ielts: '7.0',
-        words: [
-          { w: 'Automated', s: 88 }, { w: 'integration', s: 82 }, { w: 'tests', s: 76 },
-          { w: 'prevent', s: 91 }, { w: 'production', s: 87 }, { w: 'regressions', s: 79 }
-        ]
-      }
+    const AUDIO_PROMPTS = [
+      'Software architecture requires clean modular boundaries',
+      'Microcontrollers communicate over MQTT brokers reliably',
+      'Automated integration tests prevent production regressions'
     ];
+    let liveAudioCtx = null;
+    let liveAudioStream = null;
+    let liveAnalyser = null;
+    let liveRafId = null;
+    let liveSpeechRec = null;
+    let isMicRunning = false;
+    let lastAudioReport = { prompt: AUDIO_PROMPTS[0], transcript: '', matchPct: 0, peakHz: 0, sampleRate: 0, words: [] };
 
-    function drawAudioWaveform(phase, active) {
+    function renderAudioPromptWords(transcript) {
+      const idx = parseInt(document.getElementById('audioPromptSelect')?.value || '0', 10);
+      const target = AUDIO_PROMPTS[idx] || AUDIO_PROMPTS[0];
+      const targetWords = target.split(/\s+/);
+      const spokenSet = new Set((transcript || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean));
+      let matched = 0;
+      const wordResults = targetWords.map(w => {
+        const clean = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const ok = spokenSet.has(clean);
+        if (ok) matched++;
+        return { w, ok };
+      });
+      const pct = targetWords.length ? Math.round((matched / targetWords.length) * 100) : 0;
+      lastAudioReport.prompt = target;
+      lastAudioReport.transcript = transcript || '';
+      lastAudioReport.matchPct = pct;
+      lastAudioReport.words = wordResults;
+
+      const box = document.getElementById('audioPhonemeContainer');
+      if (box) {
+        box.innerHTML = wordResults.map(item => {
+          const cls = !transcript
+            ? 'bg-slate-800/80 border-slate-700 text-slate-300'
+            : (item.ok ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-rose-500/15 border-rose-500/40 text-rose-300');
+          return `<span class="px-2.5 py-1 rounded-lg border text-xs font-mono ${cls}">${item.w}</span>`;
+        }).join('');
+      }
+      const pEl = document.getElementById('audioScorePron');
+      if (pEl) pEl.textContent = transcript ? pct + '%' : '—';
+    }
+
+    function drawStaticAudioBars(samples) {
       const canvas = document.getElementById('audioWaveformCanvas');
       if (!canvas) return;
       const dpr = window.devicePixelRatio || 1;
@@ -3773,84 +3780,204 @@ EXEC sp_GetOptimizedOrdersSummary
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const bars = 48;
+      const bars = samples ? samples.length : 48;
       const barW = (w - 16) / bars;
       for (let i = 0; i < bars; i++) {
-        const amp = active
-          ? (0.2 + 0.75 * Math.abs(Math.sin(phase + i * 0.35) * Math.cos(phase * 0.5 + i * 0.17)))
-          : (0.12 + 0.35 * Math.abs(Math.sin(i * 0.45)));
-        const bh = Math.max(6, amp * (h - 20));
+        const amp = samples ? samples[i] : 0.08;
+        const bh = Math.max(4, amp * (h - 18));
         const x = 8 + i * barW;
         const y = (h - bh) / 2;
-        ctx.fillStyle = active ? '#e879f9' : '#64748b';
+        ctx.fillStyle = samples ? '#e879f9' : '#475569';
         ctx.fillRect(x, y, Math.max(2, barW - 2), bh);
       }
     }
 
-    function renderAudioPhonemes(sample) {
-      const box = document.getElementById('audioPhonemeContainer');
-      if (!box) return;
-      box.innerHTML = sample.words.map(item => {
-        const cls = item.s >= 88
-          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-          : (item.s >= 80 ? 'bg-amber-500/15 border-amber-500/40 text-amber-300' : 'bg-rose-500/15 border-rose-500/40 text-rose-300');
-        return `<span class="px-2.5 py-1 rounded-lg border text-xs font-mono ${cls}">${item.w} <strong class="ml-1">${item.s}%</strong></span>`;
-      }).join('');
-      const pEl = document.getElementById('audioScorePron');
-      const fEl = document.getElementById('audioScoreFluency');
-      const iEl = document.getElementById('audioScoreIelts');
-      if (pEl) pEl.textContent = sample.pron;
-      if (fEl) fEl.textContent = sample.fluency;
-      if (iEl) iEl.textContent = sample.ielts;
-    }
-
     function resetAudioLabSample() {
-      const idx = parseInt(document.getElementById('audioPromptSelect')?.value || '0', 10);
-      const sample = AUDIO_LAB_SAMPLES[idx] || AUDIO_LAB_SAMPLES[0];
-      renderAudioPhonemes(sample);
-      drawAudioWaveform(0, false);
+      renderAudioPromptWords('');
+      if (!isMicRunning) drawStaticAudioBars(null);
     }
 
-    function runAudioDspSimulation() {
-      const idx = parseInt(document.getElementById('audioPromptSelect')?.value || '0', 10);
-      const sample = AUDIO_LAB_SAMPLES[idx] || AUDIO_LAB_SAMPLES[0];
+    function stopLiveAudioDsp() {
+      isMicRunning = false;
+      if (liveRafId) { cancelAnimationFrame(liveRafId); liveRafId = null; }
+      if (liveSpeechRec) { try { liveSpeechRec.stop(); } catch (e) {} liveSpeechRec = null; }
+      if (liveAudioStream) { liveAudioStream.getTracks().forEach(t => t.stop()); liveAudioStream = null; }
+      if (liveAudioCtx) { liveAudioCtx.close().catch(() => {}); liveAudioCtx = null; }
+      const lbl = document.getElementById('btnAudioMicLabel');
+      const statusEl = document.getElementById('audioDspStatus');
+      if (lbl) lbl.textContent = 'Start Live Mic DSP';
+      if (statusEl) statusEl.textContent = 'Web Audio: Stopped';
+    }
+
+    async function toggleLiveAudioDsp() {
+      if (isMicRunning) { stopLiveAudioDsp(); return; }
       const statusEl = document.getElementById('audioDspStatus');
       const logEl = document.getElementById('audioPipelineLog');
-      const btn = document.getElementById('btnAudioRecordSim');
-      if (btn) btn.disabled = true;
-      if (statusEl) statusEl.textContent = 'DSP: Capturing 16kHz PCM Mono...';
-      let tick = 0;
-      const anim = setInterval(() => {
-        tick += 0.4;
-        drawAudioWaveform(tick, true);
-        if (tick > 4.2) {
-          clearInterval(anim);
-          drawAudioWaveform(0, false);
-          renderAudioPhonemes(sample);
-          if (statusEl) statusEl.textContent = 'DSP: Scored via SpeechAce API (200 OK)';
-          const ng = document.getElementById('dspNoiseGate')?.checked ? 'ON' : 'OFF';
-          const st = document.getElementById('dspSilenceTrim')?.checked ? 'ON' : 'OFF';
-          const nm = document.getElementById('dspNormalize')?.checked ? 'ON' : 'OFF';
-          if (logEl) {
-            logEl.textContent = `[1] Audio DSP: NoiseGate=${ng}, SilenceTrim=${st}, Normalize16k=${nm}\n[2] SpeechAce API: Pronunciation=${sample.pron}/100, Fluency=${sample.fluency}/100, IELTS=${sample.ielts}\n[3] Ready for Excel-compatible .CSV export.`;
+      const lbl = document.getElementById('btnAudioMicLabel');
+      const srEl = document.getElementById('audioScoreIelts');
+      const freqEl = document.getElementById('audioScoreFluency');
+      const badgeEl = document.getElementById('audioSnrBadge');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (logEl) logEl.textContent = '[ERROR] getUserMedia() is not supported in this browser/context.';
+        return;
+      }
+
+      try {
+        liveAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        liveAudioCtx = new AudioCtx();
+        const source = liveAudioCtx.createMediaStreamSource(liveAudioStream);
+        liveAnalyser = liveAudioCtx.createAnalyser();
+        liveAnalyser.fftSize = 1024;
+        source.connect(liveAnalyser);
+
+        isMicRunning = true;
+        if (lbl) lbl.textContent = 'Stop Live Mic';
+        if (statusEl) statusEl.textContent = `Web Audio: Live Mic (${liveAudioCtx.sampleRate} Hz)`;
+        if (srEl) srEl.textContent = (liveAudioCtx.sampleRate / 1000).toFixed(1) + ' kHz';
+        lastAudioReport.sampleRate = liveAudioCtx.sampleRate;
+
+        const timeData = new Uint8Array(liveAnalyser.fftSize);
+        const freqData = new Uint8Array(liveAnalyser.frequencyBinCount);
+
+        const renderFrame = () => {
+          if (!isMicRunning || !liveAnalyser) return;
+          liveAnalyser.getByteTimeDomainData(timeData);
+          liveAnalyser.getByteFrequencyData(freqData);
+
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const v = (timeData[i] - 128) / 128;
+            sumSq += v * v;
           }
-          if (btn) btn.disabled = false;
+          const rms = Math.sqrt(sumSq / timeData.length);
+          const dbfs = rms > 0.0001 ? (20 * Math.log10(rms)).toFixed(1) : '-80.0';
+
+          let maxBin = 0, maxVal = 0;
+          for (let i = 1; i < freqData.length; i++) {
+            if (freqData[i] > maxVal) { maxVal = freqData[i]; maxBin = i; }
+          }
+          const peakHz = Math.round(maxBin * liveAudioCtx.sampleRate / liveAnalyser.fftSize);
+          lastAudioReport.peakHz = peakHz;
+          if (freqEl) freqEl.textContent = peakHz + ' Hz';
+          if (badgeEl) badgeEl.textContent = `RMS: ${dbfs} dBFS • ${peakHz} Hz`;
+
+          const canvas = document.getElementById('audioWaveformCanvas');
+          if (canvas) {
+            const dpr = window.devicePixelRatio || 1;
+            const w = canvas.clientWidth || 460;
+            const h = 110;
+            if (canvas.width !== w * dpr) canvas.width = w * dpr;
+            if (canvas.height !== h * dpr) canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = '#e879f9';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const step = Math.max(1, Math.floor(timeData.length / w));
+            for (let x = 0; x < w; x++) {
+              const v = timeData[Math.min(timeData.length - 1, x * step)] / 128.0;
+              const y = (v * h) / 2;
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          liveRafId = requestAnimationFrame(renderFrame);
+        };
+        renderFrame();
+
+        // Real Web Speech API recognition
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          liveSpeechRec = new SpeechRec();
+          liveSpeechRec.lang = 'en-US';
+          liveSpeechRec.continuous = true;
+          liveSpeechRec.interimResults = true;
+          liveSpeechRec.onresult = (ev) => {
+            let transcript = '';
+            for (let i = 0; i < ev.results.length; i++) {
+              transcript += ev.results[i][0].transcript + ' ';
+            }
+            renderAudioPromptWords(transcript.trim());
+            if (logEl) logEl.textContent = `[SpeechRecognition] "${transcript.trim()}"\n[Match] ${lastAudioReport.matchPct}% of target prompt words.`;
+          };
+          liveSpeechRec.onerror = (ev) => {
+            if (logEl) logEl.textContent = `[SpeechRecognition] ${ev.error} (Audio DSP waveform is still live).`;
+          };
+          liveSpeechRec.start();
+        } else if (logEl) {
+          logEl.textContent = '[Web Audio] Live Mic DSP active. (Web SpeechRecognition API not supported in this browser).';
         }
-      }, 90);
+      } catch (err) {
+        if (logEl) logEl.textContent = `[Mic Permission / Hardware Error] ${err.message}. You can still upload a .wav/.mp3 file to analyze real audio!`;
+      }
+    }
+
+    async function analyzeUploadedAudioFile(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      stopLiveAudioDsp();
+      const statusEl = document.getElementById('audioDspStatus');
+      const logEl = document.getElementById('audioPipelineLog');
+      const srEl = document.getElementById('audioScoreIelts');
+      const freqEl = document.getElementById('audioScoreFluency');
+      const badgeEl = document.getElementById('audioSnrBadge');
+
+      try {
+        const buf = await file.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const decoded = await ctx.decodeAudioData(buf);
+        const chan = decoded.getChannelData(0);
+
+        // Compute real RMS dBFS & downsampled waveform bars
+        let sumSq = 0;
+        for (let i = 0; i < chan.length; i++) sumSq += chan[i] * chan[i];
+        const rms = Math.sqrt(sumSq / Math.max(1, chan.length));
+        const dbfs = rms > 0.0001 ? (20 * Math.log10(rms)).toFixed(1) : '-80.0';
+
+        const barCount = 56;
+        const blockSize = Math.max(1, Math.floor(chan.length / barCount));
+        const bars = [];
+        for (let b = 0; b < barCount; b++) {
+          let peak = 0;
+          const start = b * blockSize;
+          for (let j = 0; j < blockSize && start + j < chan.length; j++) {
+            const abs = Math.abs(chan[start + j]);
+            if (abs > peak) peak = abs;
+          }
+          bars.push(peak);
+        }
+        drawStaticAudioBars(bars);
+
+        lastAudioReport.sampleRate = decoded.sampleRate;
+        if (srEl) srEl.textContent = (decoded.sampleRate / 1000).toFixed(1) + ' kHz';
+        if (freqEl) freqEl.textContent = decoded.numberOfChannels + ' ch';
+        if (badgeEl) badgeEl.textContent = `RMS: ${dbfs} dBFS • ${decoded.duration.toFixed(2)}s`;
+        if (statusEl) statusEl.textContent = `Decoded: ${file.name}`;
+        if (logEl) logEl.textContent = `[AudioContext.decodeAudioData] File: ${file.name}\nDuration: ${decoded.duration.toFixed(2)}s | SampleRate: ${decoded.sampleRate} Hz | Channels: ${decoded.numberOfChannels} | RMS: ${dbfs} dBFS`;
+        ctx.close().catch(() => {});
+      } catch (err) {
+        if (logEl) logEl.textContent = `[Decode Error] Could not decode "${file.name}": ${err.message}`;
+      }
     }
 
     function downloadAudioCsvReport() {
-      const idx = parseInt(document.getElementById('audioPromptSelect')?.value || '0', 10);
-      const sample = AUDIO_LAB_SAMPLES[idx] || AUDIO_LAB_SAMPLES[0];
-      const rows = ['Word,Score_Percent', ...sample.words.map(w => `"${w.w}",${w.s}`)];
-      rows.push(`"OVERALL_PRONUNCIATION",${sample.pron}`);
-      rows.push(`"FLUENCY",${sample.fluency}`);
-      rows.push(`"IELTS_EST",${sample.ielts}`);
+      const rows = ['Word,Matched'];
+      if (lastAudioReport.words.length) {
+        lastAudioReport.words.forEach(w => rows.push(`"${w.w}",${w.ok ? 'YES' : 'NO'}`));
+      }
+      rows.push(`"PROMPT","${lastAudioReport.prompt}"`);
+      rows.push(`"TRANSCRIPT","${lastAudioReport.transcript}"`);
+      rows.push(`"WORD_MATCH_PCT",${lastAudioReport.matchPct}`);
+      rows.push(`"SAMPLE_RATE_HZ",${lastAudioReport.sampleRate}`);
       const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'speaking_exam_report.csv';
+      a.download = 'web_audio_dsp_report.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -5552,15 +5679,13 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         lab7_decrypt_title: "Kiểm thử Giải mã & Xác thực Toàn vẹn (MAC)",
         lab7_btn_decrypt_ok: "Giải mã với Mật khẩu hiện tại",
         lab7_btn_decrypt_fail: "Thử sai Mật khẩu (Lỗi MAC)",
-        lab8_title: "Audio DSP & SpeechAce Speaking Scorer Lab",
-        lab8_desc: "Mô phỏng pipeline xử lý âm thanh & chấm điểm phát âm tiếng Anh của dự án English Speaking Exam: vẽ sóng âm Audio DSP, lọc nhiễu/cắt khoảng lặng, phân tích từng âm vị (Phoneme) và xuất file CSV báo cáo chuẩn Excel.",
+        lab8_title: "Real-Time Web Audio DSP & Speech Recognition Lab",
+        lab8_desc: "Chạy trực tiếp trên trình duyệt bằng Web Audio API (AnalyserNode) và Web Speech API: thu âm từ Micro thật hoặc tải file .wav/.mp3 để đo dBFS, tần số đỉnh (Hz), nhận dạng giọng nói thật và xuất báo cáo .CSV.",
         lab8_prompt_label: "Câu mẫu kiểm tra phát âm:",
-        lab8_opt_noise: "Lọc nhiễu (-45 dB)",
-        lab8_opt_trim: "Cắt khoảng lặng",
-        lab8_opt_norm: "Chuẩn hóa 16kHz",
-        lab8_btn_analyze: "Thu âm & Chấm điểm AI",
+        lab8_btn_analyze: "Bắt đầu Micro DSP",
+        lab8_btn_upload: "Phân tích File Audio",
         lab8_btn_csv: "Xuất .CSV",
-        lab8_phoneme_title: "Phân tích Độ chính xác từng Từ & Âm vị",
+        lab8_phoneme_title: "Nhận dạng Giọng nói & Khớp từng Từ",
         lab9_title: "Codemagic CI/CD & Payment-to-ESP32 Webhook Bridge",
         lab9_desc: "Hai luồng kỹ thuật thực tế: (A) Pipeline Codemagic CI/CD build APK Flutter & deploy Docker/Nginx SSL (có giả lập fail test chặn deploy lỗi); (B) Webhook thanh toán qua Node.js HMAC → MQTT → máy in nhiệt ESP32.",
         lab9_cicd_title: "A. Pipeline Codemagic & Triển khai VPS",
@@ -5833,15 +5958,13 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         lab7_decrypt_title: "Zero-Trust Decryption & Tamper Check",
         lab7_btn_decrypt_ok: "Decrypt with Current Password",
         lab7_btn_decrypt_fail: "Test Wrong Password (MAC Fail)",
-        lab8_title: "Audio DSP & SpeechAce Speaking Scorer Lab",
-        lab8_desc: "Simulates the English Speaking Exam audio & AI scoring pipeline: real-time Audio DSP waveform rendering, noise gate/silence trimming, word-level pronunciation scoring, and Excel-ready .CSV export.",
+        lab8_title: "Real-Time Web Audio DSP & Speech Recognition Lab",
+        lab8_desc: "Runs live in your browser via Web Audio API (AnalyserNode) & Web Speech API: capture real Microphone input or upload .wav/.mp3 to measure dBFS, peak frequency (Hz), live speech-to-text word matching, and export .CSV.",
         lab8_prompt_label: "Target Speaking Prompt:",
-        lab8_opt_noise: "Noise Gate (-45 dB)",
-        lab8_opt_trim: "Silence Trim",
-        lab8_opt_norm: "16kHz Normalize",
-        lab8_btn_analyze: "Capture & Score Speech",
+        lab8_btn_analyze: "Start Live Mic DSP",
+        lab8_btn_upload: "Analyze Audio File",
         lab8_btn_csv: "Export .CSV",
-        lab8_phoneme_title: "Word & Phoneme Confidence Breakdown",
+        lab8_phoneme_title: "Live Transcript & Word Match",
         lab9_title: "Codemagic CI/CD & Payment-to-ESP32 Webhook Bridge",
         lab9_desc: "Two production workflows: (A) Codemagic CI/CD pipeline building Flutter APK & deploying Docker/Nginx SSL (with test-failure gate simulation); (B) Payment IPN Webhook via Node.js HMAC → MQTT → ESP32 thermal printer.",
         lab9_cicd_title: "A. Codemagic & VPS Deployment Pipeline",
