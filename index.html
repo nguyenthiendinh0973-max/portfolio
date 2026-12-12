@@ -1523,82 +1523,82 @@ EXEC sp_GetOptimizedOrdersSummary
 
         <!-- 8. Real-Time Web Audio DSP & Speech Recognition Lab -->
         <div id="content-audio" class="lab-content hidden">
-          <div class="mb-6 pb-4 border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="mb-5 pb-4 border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-bold text-white flex items-center gap-2">
                 <i data-lucide="mic" class="w-4 h-4 text-fuchsia-400"></i>
-                <span data-i18n="lab8_title">Real-Time Web Audio DSP &amp; Speech Recognition Lab</span>
+                <span data-i18n="lab8_title">Kiểm Tra Phát Âm Tiếng Anh Trực Tiếp</span>
               </h3>
-              <p class="text-xs text-slate-400 mt-1" data-i18n="lab8_desc">Chạy trực tiếp trên trình duyệt bằng Web Audio API (AnalyserNode) và Web Speech API: thu âm từ Micro thật hoặc tải file .wav/.mp3 để đo dBFS, tần số đỉnh (Hz), nhận dạng giọng nói thật và xuất báo cáo .CSV.</p>
+              <p class="text-xs text-slate-400 mt-1" data-i18n="lab8_desc">Chọn câu mẫu bên dưới, bấm "Bắt đầu nói" và đọc to bằng Micro (hoặc tải file ghi âm) để kiểm tra độ chính xác từng từ theo thời gian thực.</p>
             </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shrink-0 self-start">Web Audio API / SpeechRecognition</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shrink-0 self-start">Web Audio + Speech API</span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Left: Real Mic / File Audio DSP -->
-            <div class="lg:col-span-6 space-y-4">
-              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label class="text-[11px] font-mono text-slate-400" data-i18n="lab8_prompt_label">Target Speaking Prompt:</label>
-                  <select id="audioPromptSelect" onchange="resetAudioLabSample()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-fuchsia-500">
-                    <option value="0">Software architecture requires clean modular boundaries</option>
-                    <option value="1">Microcontrollers communicate over MQTT brokers reliably</option>
-                    <option value="2">Automated integration tests prevent production regressions</option>
-                  </select>
-                </div>
-
-                <div class="bg-black/80 rounded-xl p-3 border border-slate-800">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5">
-                    <span id="audioDspStatus">Web Audio: Idle (Click Start Mic or Upload Audio)</span>
-                    <span id="audioSnrBadge" class="text-fuchsia-400">RMS: -∞ dBFS • 0 Hz</span>
-                  </div>
-                  <canvas id="audioWaveformCanvas" height="110" class="w-full h-[110px] block rounded-lg"></canvas>
-                </div>
-
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="toggleLiveAudioDsp()" id="btnAudioRecordSim" class="flex-1 min-w-[145px] px-3.5 py-2 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                    <span id="btnAudioMicLabel" data-i18n="lab8_btn_analyze">Start Live Mic DSP</span>
-                  </button>
-                  <label class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
-                    <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-400"></i>
-                    <span data-i18n="lab8_btn_upload">Analyze Audio File</span>
-                    <input type="file" id="audioFileInput" accept="audio/*" onchange="analyzeUploadedAudioFile(event)" class="hidden">
-                  </label>
-                  <button type="button" onclick="downloadAudioCsvReport()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5">
-                    <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
-                    <span data-i18n="lab8_btn_csv">Export .CSV</span>
-                  </button>
-                </div>
+          <div class="space-y-4">
+            <!-- Step 1: Select & Read Sentence -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-fuchsia-300" data-i18n="lab8_prompt_label">Bước 1: Chọn câu mẫu để đọc</span>
+                <select id="audioPromptSelect" onchange="resetAudioLabSample()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-fuchsia-500">
+                  <option value="0">Software architecture requires clean modular boundaries</option>
+                  <option value="1">Microcontrollers communicate over MQTT brokers reliably</option>
+                  <option value="2">Automated integration tests prevent production regressions</option>
+                </select>
+              </div>
+              <div id="audioPhonemeContainer" class="flex flex-wrap gap-2 pt-1">
+                <!-- Target words rendered by JS -->
               </div>
             </div>
 
-            <!-- Right: Real Speech Recognition & Word Match -->
-            <div class="lg:col-span-6 space-y-4">
-              <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
-                  <div class="text-[10px] font-mono text-slate-400">Word Match</div>
-                  <div id="audioScorePron" class="text-xl font-bold text-emerald-400 mt-0.5">—</div>
-                </div>
-                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
-                  <div class="text-[10px] font-mono text-slate-400">Peak Freq</div>
-                  <div id="audioScoreFluency" class="text-xl font-bold text-sky-400 mt-0.5">0 Hz</div>
-                </div>
-                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
-                  <div class="text-[10px] font-mono text-slate-400">Sample Rate</div>
-                  <div id="audioScoreIelts" class="text-xl font-bold text-fuchsia-400 mt-0.5">—</div>
+            <!-- Step 2: Mic Controls & Waveform -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-fuchsia-300" data-i18n="lab8_step2_label">Bước 2: Thu âm từ Micro hoặc tải file Audio</span>
+                <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+                  <span id="audioDspStatus">Sẵn sàng</span>
+                  <span id="audioSnrBadge" class="text-fuchsia-400 hidden">0 Hz</span>
                 </div>
               </div>
 
-              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-xs font-semibold text-white">
-                  <span data-i18n="lab8_phoneme_title">Live Transcript &amp; Word Match</span>
-                  <span class="text-[10px] font-mono text-slate-400">Real Browser API</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="toggleLiveAudioDsp()" id="btnAudioRecordSim" class="px-4 py-2.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold transition-all flex items-center gap-2">
+                  <i data-lucide="mic" class="w-4 h-4"></i>
+                  <span id="btnAudioMicLabel" data-i18n="lab8_btn_analyze">Bắt đầu nói (Micro)</span>
+                </button>
+                <label class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-400"></i>
+                  <span data-i18n="lab8_btn_upload">Tải file ghi âm</span>
+                  <input type="file" id="audioFileInput" accept="audio/*" onchange="analyzeUploadedAudioFile(event)" class="hidden">
+                </label>
+                <button type="button" onclick="downloadAudioCsvReport()" class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-all flex items-center gap-1.5 ml-auto">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span data-i18n="lab8_btn_csv">Xuất CSV</span>
+                </button>
+              </div>
+
+              <div class="bg-black/80 rounded-lg p-2.5 border border-slate-800">
+                <canvas id="audioWaveformCanvas" height="80" class="w-full h-[80px] block rounded"></canvas>
+              </div>
+            </div>
+
+            <!-- Step 3: Clear Result -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex-1 space-y-1">
+                <div class="text-xs font-semibold text-fuchsia-300" data-i18n="lab8_phoneme_title">Bước 3: Kết quả nhận dạng giọng nói</div>
+                <div id="audioPipelineLog" class="text-xs font-mono text-slate-300 whitespace-pre-wrap leading-relaxed">Chưa có dữ liệu — hãy bấm "Bắt đầu nói (Micro)" và đọc câu mẫu ở trên.</div>
+              </div>
+              <div class="flex items-center gap-4 shrink-0 border-t sm:border-t-0 sm:border-l border-slate-800 pt-3 sm:pt-0 sm:pl-5">
+                <div class="text-center">
+                  <div class="text-[10px] font-mono text-slate-400">Độ khớp</div>
+                  <div id="audioScorePron" class="text-2xl font-bold text-emerald-400">—</div>
                 </div>
-                <div id="audioPhonemeContainer" class="flex flex-wrap gap-2 py-1">
-                  <!-- Rendered by JS -->
+                <div class="text-center">
+                  <div class="text-[10px] font-mono text-slate-400">Tần số</div>
+                  <div id="audioScoreFluency" class="text-sm font-bold text-sky-400 mt-1">0 Hz</div>
                 </div>
-                <div id="audioPipelineLog" class="bg-black/80 rounded-lg p-2.5 border border-slate-800 font-mono text-[10px] text-slate-400 whitespace-pre-wrap leading-relaxed">// Ready. Click "Start Live Mic DSP" (requires mic permission) or upload an audio file.</div>
+                <div class="text-center hidden">
+                  <div id="audioScoreIelts">—</div>
+                </div>
               </div>
             </div>
           </div>
