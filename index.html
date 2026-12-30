@@ -900,19 +900,31 @@
           Công Cụ Thực Chiến
         </h2>
         <p class="text-slate-400 text-sm sm:text-base">
-          Chạy thử trực tiếp trên trình duyệt — tối ưu dữ liệu, phân tích truy vấn và kiểm tra lỗi hệ thống.
+          5 công cụ chạy trực tiếp trên trình duyệt — chứng minh năng lực tối ưu dữ liệu, SQL, bảo mật API/Webhook và IoT.
         </p>
       </div>
 
-      <!-- 2 Focused Live Tools -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
-        <button onclick="switchLabTab('data-opt')" id="tab-data-opt" class="interactive-tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+      <!-- 5 Focused Live Tools -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button onclick="switchLabTab('data-opt')" id="tab-data-opt" class="interactive-tab-btn active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
-          <span>1. JSON Payload Optimizer</span>
+          <span>1. JSON Optimizer</span>
         </button>
-        <button onclick="switchLabTab('sql-analyzer')" id="tab-sql-analyzer" class="interactive-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+        <button onclick="switchLabTab('sql-analyzer')" id="tab-sql-analyzer" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="gauge" class="w-4 h-4 text-sky-400"></i>
-          <span>2. SQL Index &amp; Bottleneck Analyzer</span>
+          <span>2. SQL Index Analyzer</span>
+        </button>
+        <button onclick="switchLabTab('jwt-rbac')" id="tab-jwt-rbac" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4 text-indigo-400"></i>
+          <span>3. JWT &amp; RBAC Inspector</span>
+        </button>
+        <button onclick="switchLabTab('webhook-hmac')" id="tab-webhook-hmac" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-rose-400"></i>
+          <span>4. Webhook HMAC-SHA256</span>
+        </button>
+        <button onclick="switchLabTab('mqtt-matcher')" id="tab-mqtt-matcher" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
+          <span>5. IoT MQTT &amp; Alert Engine</span>
         </button>
       </div>
 
@@ -975,8 +987,76 @@
 
           <textarea id="sql-input" rows="4" oninput="analyzeSqlQuery()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-500" placeholder="SELECT ... FROM ... WHERE ... ORDER BY ..."></textarea>
 
-          <div id="sql-analysis-output" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Populated live by JS -->
+          <div id="sql-analysis-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB 3: JWT & RBAC TOKEN INSPECTOR -->
+        <div id="lab-panel-jwt-rbac" class="lab-panel hidden space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">JWT &amp; RBAC Permission Inspector</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Giải mã JWT trực tiếp và kiểm tra ma trận phân quyền RBAC trên các API endpoint.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="loadSampleJwt('admin')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">Token Admin</button>
+              <button onclick="loadSampleJwt('staff')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Token Staff</button>
+            </div>
+          </div>
+
+          <textarea id="jwt-input" rows="3" oninput="inspectJwt()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500" placeholder="Dán JWT (header.payload.signature)..."></textarea>
+
+          <div id="jwt-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB 4: WEBHOOK HMAC-SHA256 SIGNER & VERIFIER -->
+        <div id="lab-panel-webhook-hmac" class="lab-panel hidden space-y-5">
+          <div class="border-b border-slate-800 pb-4">
+            <h3 class="text-lg font-bold text-white">Webhook HMAC-SHA256 Signer &amp; Verifier</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code class="text-slate-300">crypto.subtle</code>).</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <label class="block text-xs font-mono text-slate-400">Webhook Payload (JSON)</label>
+              <textarea id="hmac-payload" rows="5" oninput="computeHmac()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500"></textarea>
+              <label class="block text-xs font-mono text-slate-400">Secret Key</label>
+              <input id="hmac-secret" type="text" oninput="computeHmac()" value="whsec_live_9f8a7b6c5d4e3f2a1b" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-rose-500">
+            </div>
+            <div class="space-y-3">
+              <label class="block text-xs font-mono text-slate-400">Generated Signature (X-Webhook-Signature)</label>
+              <div id="hmac-signature" class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs font-mono text-emerald-400 break-all min-h-[60px]"></div>
+              <label class="block text-xs font-mono text-slate-400">Verify Incoming Signature</label>
+              <input id="hmac-verify-input" type="text" oninput="verifyHmac()" placeholder="Dán chữ ký cần kiểm tra..." class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500">
+              <div id="hmac-verify-result" class="text-xs font-mono px-3 py-2 rounded-lg border border-slate-800 bg-slate-900/60"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: IOT MQTT TOPIC & ALERT RULE ENGINE -->
+        <div id="lab-panel-mqtt-matcher" class="lab-panel hidden space-y-5">
+          <div class="border-b border-slate-800 pb-4">
+            <h3 class="text-lg font-bold text-white">IoT MQTT Topic Matcher &amp; Alert Engine</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Kiểm tra khớp wildcard MQTT (<code class="text-slate-300">+</code>, <code class="text-slate-300">#</code>) và đánh giá ngưỡng cảnh báo phần cứng theo thời gian thực.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <label class="block text-xs font-mono text-slate-400">Subscription Pattern</label>
+              <input id="mqtt-pattern" type="text" oninput="evaluateMqtt()" value="factory/+/esp32/#" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-amber-500">
+              <label class="block text-xs font-mono text-slate-400">Incoming Topic</label>
+              <input id="mqtt-topic" type="text" oninput="evaluateMqtt()" value="factory/zone-a/esp32/temp" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-sky-300 focus:outline-none focus:border-amber-500">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-mono text-slate-400 mb-1">Nhiệt độ (°C)</label>
+                  <input id="mqtt-temp" type="number" oninput="evaluateMqtt()" value="42.5" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200">
+                </div>
+                <div>
+                  <label class="block text-xs font-mono text-slate-400 mb-1">Ngưỡng cảnh báo (°C)</label>
+                  <input id="mqtt-threshold" type="number" oninput="evaluateMqtt()" value="38" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200">
+                </div>
+              </div>
+            </div>
+            <div id="mqtt-output" class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3"></div>
           </div>
         </div>
 
@@ -3392,12 +3472,12 @@
     // =========================================================================
     function switchLabTab(tabName) {
       const legacyMap = {
-        database: 'sql-analyzer', gas: 'data-opt', iot: 'data-opt',
-        frontend: 'data-opt', api: 'data-opt', devops: 'sql-analyzer',
-        ecommerce: 'sql-analyzer', crypto: 'data-opt', audio: 'data-opt'
+        database: 'sql-analyzer', gas: 'data-opt', iot: 'mqtt-matcher',
+        frontend: 'data-opt', api: 'jwt-rbac', devops: 'webhook-hmac',
+        ecommerce: 'webhook-hmac', crypto: 'jwt-rbac', audio: 'data-opt'
       };
       const target = legacyMap[tabName] || tabName;
-      const tabs = ['data-opt', 'sql-analyzer'];
+      const tabs = ['data-opt', 'sql-analyzer', 'jwt-rbac', 'webhook-hmac', 'mqtt-matcher'];
       tabs.forEach(t => {
         const btn = document.getElementById('tab-' + t);
         const panel = document.getElementById('lab-panel-' + t);
@@ -3542,9 +3622,151 @@
       `;
     }
 
+    function b64UrlEncode(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+    }
+
+    function b64UrlDecode(str) {
+      const pad = str.length % 4 ? '='.repeat(4 - (str.length % 4)) : '';
+      return JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad))));
+    }
+
+    function loadSampleJwt(role) {
+      const el = document.getElementById('jwt-input');
+      if (!el) return;
+      const header = { alg: 'HS256', typ: 'JWT' };
+      const payload = {
+        sub: role === 'admin' ? 'usr_001' : 'usr_204',
+        name: 'Nguyen Thien Dinh',
+        role: role,
+        iat: Math.floor(Date.now() / 1000),
+        exp: Math.floor(Date.now() / 1000) + 3600
+      };
+      el.value = `${b64UrlEncode(header)}.${b64UrlEncode(payload)}.demo_sig_${role}`;
+      inspectJwt();
+    }
+
+    function inspectJwt() {
+      const el = document.getElementById('jwt-input');
+      const out = document.getElementById('jwt-output');
+      if (!el || !out) return;
+      const parts = el.value.trim().split('.');
+      if (parts.length < 2) {
+        out.innerHTML = '<div class="text-xs font-mono text-rose-400">JWT không đúng định dạng 3 phần.</div>';
+        return;
+      }
+      try {
+        const header = b64UrlDecode(parts[0]);
+        const payload = b64UrlDecode(parts[1]);
+        const role = payload.role || 'guest';
+        const routes = [
+          { method: 'GET', path: '/api/v1/orders', allow: ['admin', 'staff'] },
+          { method: 'POST', path: '/api/v1/orders', allow: ['admin', 'staff'] },
+          { method: 'DELETE', path: '/api/v1/users/:id', allow: ['admin'] },
+          { method: 'PUT', path: '/api/v1/system/config', allow: ['admin'] }
+        ];
+        out.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+            <div class="text-xs font-mono text-indigo-400 font-bold">Decoded Payload</div>
+            <pre class="text-xs font-mono text-slate-200 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${JSON.stringify({ header, payload }, null, 2)}</pre>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+            <div class="text-xs font-mono text-emerald-400 font-bold">RBAC Check (role: ${role})</div>
+            <div class="space-y-1.5">
+              ${routes.map(r => {
+                const ok = r.allow.includes(role);
+                return `<div class="flex items-center justify-between text-xs font-mono px-2.5 py-1.5 rounded bg-slate-950 border border-slate-800">
+                  <span class="text-slate-300">${r.method} ${r.path}</span>
+                  <span class="${ok ? 'text-emerald-400' : 'text-rose-400'} font-bold">${ok ? '200 ALLOW' : '403 DENY'}</span>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        out.innerHTML = `<div class="text-xs font-mono text-rose-400">Lỗi giải mã JWT: ${e.message}</div>`;
+      }
+    }
+
+    let lastGeneratedSig = '';
+    async function computeHmac() {
+      const payloadEl = document.getElementById('hmac-payload');
+      const secretEl = document.getElementById('hmac-secret');
+      const sigEl = document.getElementById('hmac-signature');
+      const verifyInput = document.getElementById('hmac-verify-input');
+      if (!payloadEl || !secretEl || !sigEl) return;
+
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        'raw', enc.encode(secretEl.value), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+      );
+      const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(payloadEl.value));
+      lastGeneratedSig = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      sigEl.textContent = lastGeneratedSig;
+      if (verifyInput && !verifyInput.value) verifyInput.value = lastGeneratedSig;
+      verifyHmac();
+    }
+
+    function verifyHmac() {
+      const verifyInput = document.getElementById('hmac-verify-input');
+      const resEl = document.getElementById('hmac-verify-result');
+      if (!verifyInput || !resEl) return;
+      const incoming = verifyInput.value.trim();
+      const match = incoming.length > 0 && incoming === lastGeneratedSig;
+      resEl.className = `text-xs font-mono px-3 py-2 rounded-lg border ${match ? 'border-emerald-700/60 bg-emerald-950/50 text-emerald-300' : 'border-rose-700/60 bg-rose-950/50 text-rose-300'}`;
+      resEl.textContent = match ? 'VALID: Chữ ký hợp lệ, payload toàn vẹn.' : 'INVALID: Chữ ký không khớp hoặc payload đã bị sửa!';
+    }
+
+    function matchMqttTopic(pattern, topic) {
+      const pParts = pattern.split('/');
+      const tParts = topic.split('/');
+      for (let i = 0; i < pParts.length; i++) {
+        if (pParts[i] === '#') return true;
+        if (i >= tParts.length) return false;
+        if (pParts[i] !== '+' && pParts[i] !== tParts[i]) return false;
+      }
+      return pParts.length === tParts.length;
+    }
+
+    function evaluateMqtt() {
+      const pattern = (document.getElementById('mqtt-pattern')?.value || '').trim();
+      const topic = (document.getElementById('mqtt-topic')?.value || '').trim();
+      const temp = parseFloat(document.getElementById('mqtt-temp')?.value || '0');
+      const threshold = parseFloat(document.getElementById('mqtt-threshold')?.value || '0');
+      const out = document.getElementById('mqtt-output');
+      if (!out) return;
+
+      const matched = matchMqttTopic(pattern, topic);
+      const alertTriggered = temp >= threshold;
+      out.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-mono p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+          <span class="text-slate-400">Topic Wildcard Match:</span>
+          <span class="${matched ? 'text-emerald-400' : 'text-rose-400'} font-bold">${matched ? 'MATCHED' : 'NO MATCH'}</span>
+        </div>
+        <div class="flex items-center justify-between text-xs font-mono p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+          <span class="text-slate-400">Alert Rule (${temp}°C vs ${threshold}°C):</span>
+          <span class="${alertTriggered ? 'text-rose-400' : 'text-emerald-400'} font-bold">${alertTriggered ? 'TRIGGER ALERT' : 'NORMAL'}</span>
+        </div>
+        <div class="text-xs font-mono text-slate-300 bg-slate-950 p-3 rounded-lg border border-slate-800">
+          ${matched && alertTriggered
+            ? `-> Dispatching webhook &amp; relay cutoff for <strong>${topic}</strong> (${temp}°C)`
+            : matched
+              ? `-> Telemetry logged for <strong>${topic}</strong> (${temp}°C)`
+              : '-> Topic ignored by broker subscription.'}
+        </div>
+      `;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       loadSampleJson('iot');
       loadSampleSql('orders');
+      loadSampleJwt('admin');
+      const hmacPayload = document.getElementById('hmac-payload');
+      if (hmacPayload) {
+        hmacPayload.value = JSON.stringify({ event: 'payment.succeeded', order_id: 'ORD-2026-8891', amount: 1500000 }, null, 2);
+        computeHmac();
+      }
+      evaluateMqtt();
     });
 
     // =========================================================================
