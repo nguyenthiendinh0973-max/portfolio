@@ -891,105 +891,67 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-950/70 text-emerald-400 border border-emerald-800/80">
-          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-          Engineering Judgment &amp; Live Tools
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          Live Engineering Tools
         </div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Thực Chiến AI, Tối Ưu Dữ Liệu &amp; Debug Chuyên Sâu
+          Công Cụ Thực Chiến
         </h2>
         <p class="text-slate-400 text-sm sm:text-base">
-          Thay vì các mô phỏng hình thức, đây là cách tôi kết hợp tốc độ nghiên cứu công nghệ, dùng AI đúng chỗ, tối ưu dữ liệu và xử lý những lỗi mà AI thường bó tay.
+          Chạy thử trực tiếp trên trình duyệt — tối ưu dữ liệu, phân tích truy vấn và kiểm tra lỗi hệ thống.
         </p>
       </div>
 
-      <!-- 3 Focused Tabs -->
+      <!-- 2 Focused Live Tools -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
-        <button onclick="switchLabTab('ai-matrix')" id="tab-ai-matrix" class="interactive-tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
-          <i data-lucide="scale" class="w-4 h-4 text-sky-400"></i>
-          <span>1. Khi nào dùng AI, khi nào KHÔNG?</span>
-        </button>
-        <button onclick="switchLabTab('data-opt')" id="tab-data-opt" class="interactive-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+        <button onclick="switchLabTab('data-opt')" id="tab-data-opt" class="interactive-tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
-          <span>2. Công Cụ Tối Ưu Dữ Liệu (Live)</span>
+          <span>1. JSON Payload Optimizer</span>
         </button>
-        <button onclick="switchLabTab('debug-ai')" id="tab-debug-ai" class="interactive-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
-          <i data-lucide="wrench" class="w-4 h-4 text-rose-400"></i>
-          <span>3. Sửa Lỗi Khi AI Bó Tay</span>
+        <button onclick="switchLabTab('sql-analyzer')" id="tab-sql-analyzer" class="interactive-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <i data-lucide="gauge" class="w-4 h-4 text-sky-400"></i>
+          <span>2. SQL Index &amp; Bottleneck Analyzer</span>
         </button>
       </div>
 
       <!-- TAB CONTAINER -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 sm:p-8 shadow-2xl">
 
-        <!-- TAB 1: AI DECISION MATRIX -->
-        <div id="lab-panel-ai-matrix" class="lab-panel space-y-6">
+        <!-- TAB 1: LIVE JSON / DATA OPTIMIZER -->
+        <div id="lab-panel-data-opt" class="lab-panel space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
-              <h3 class="text-lg font-bold text-white">Ma Trận Quyết Định: Dùng AI Hay Tự Làm?</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Chọn một tình huống thực tế để xem đánh giá ranh giới giữa AI và Kỹ sư:</p>
-            </div>
-            <span class="text-xs font-mono px-3 py-1 rounded-lg bg-indigo-950/60 text-indigo-300 border border-indigo-800/60 self-start">AI-Augmented, Human-Verified</span>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-5 flex flex-col gap-2" id="ai-scenario-list">
-              <button onclick="selectAiScenario(0)" class="ai-sc-btn text-left p-3.5 rounded-xl border border-indigo-500/50 bg-indigo-950/30 text-white text-xs sm:text-sm font-medium transition-all">
-                1. Nghiên cứu công nghệ / SDK mới trong 1-2 ngày
-              </button>
-              <button onclick="selectAiScenario(1)" class="ai-sc-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-all">
-                2. Viết CRUD, Boilerplate, Unit Test cơ bản
-              </button>
-              <button onclick="selectAiScenario(2)" class="ai-sc-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-all">
-                3. Lỗi Race Condition, Memory Leak, Deadlock
-              </button>
-              <button onclick="selectAiScenario(3)" class="ai-sc-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-all">
-                4. Thiết kế Auth, Mã hóa AES-256, Webhook thanh toán
-              </button>
-              <button onclick="selectAiScenario(4)" class="ai-sc-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-all">
-                5. Tối ưu Query SQL &amp; Cấu trúc dữ liệu lớn
-              </button>
-            </div>
-            <div class="lg:col-span-7 rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4" id="ai-scenario-detail">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: LIVE JSON / DATA OPTIMIZER -->
-        <div id="lab-panel-data-opt" class="lab-panel hidden space-y-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-            <div>
-              <h3 class="text-lg font-bold text-white">Tối Ưu Payload Dữ Liệu Thực Tế (Chạy Trực Tiếp)</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Dán JSON bất kỳ hoặc chọn mẫu để loại bỏ field rỗng/null, nén cấu trúc và đo mức tiết kiệm băng thông.</p>
+              <h3 class="text-lg font-bold text-white">JSON Payload Optimizer</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Tự động loại bỏ field <code class="text-slate-300">null</code>, chuỗi rỗng, mảng rỗng và nén minify.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="loadSampleJson('iot')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Mẫu IoT Telemetry</button>
-              <button onclick="loadSampleJson('erp')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">Mẫu ERP API</button>
+              <button onclick="loadSampleJson('iot')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Mẫu IoT</button>
+              <button onclick="loadSampleJson('erp')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">Mẫu ERP</button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="space-y-2">
               <div class="flex justify-between text-xs font-mono text-slate-400">
-                <span>Dữ liệu gốc (Raw JSON)</span>
+                <span>Raw JSON</span>
                 <span id="raw-bytes-label">0 bytes</span>
               </div>
-              <textarea id="raw-json-input" rows="9" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500" placeholder="Dán JSON vào đây..."></textarea>
+              <textarea id="raw-json-input" rows="8" oninput="runDataOptimize()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500" placeholder="Dán JSON vào đây..."></textarea>
             </div>
             <div class="space-y-2">
               <div class="flex justify-between text-xs font-mono text-slate-400">
-                <span>Dữ liệu sau tối ưu (Cleaned &amp; Minified)</span>
+                <span>Minified &amp; Cleaned</span>
                 <span id="opt-bytes-label" class="text-emerald-400 font-bold">0 bytes</span>
               </div>
-              <textarea id="opt-json-output" rows="9" readonly class="w-full rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs font-mono text-emerald-300 focus:outline-none"></textarea>
+              <textarea id="opt-json-output" rows="8" readonly class="w-full rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs font-mono text-emerald-300 focus:outline-none"></textarea>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
             <div class="flex items-center gap-3">
-              <button onclick="runDataOptimize()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-emerald-600/20">
+              <button onclick="runDataOptimize()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all">
                 Tối Ưu Ngay
               </button>
               <span id="opt-savings-badge" class="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1.5 rounded-lg hidden"></span>
@@ -998,34 +960,23 @@
           </div>
         </div>
 
-        <!-- TAB 3: DEBUGGING WHEN AI GETS STUCK -->
-        <div id="lab-panel-debug-ai" class="lab-panel hidden space-y-6">
-          <div class="border-b border-slate-800 pb-4">
-            <h3 class="text-lg font-bold text-white">Case Study: Sửa Lỗi Tận Gốc Khi AI Bó Tay</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Những lỗi thực tế khiến AI gợi ý vòng lặp hoặc sai bản chất — và cách tôi khoanh vùng, đọc log/profiler để xử lý dứt điểm.</p>
+        <!-- TAB 2: LIVE SQL INDEX & BOTTLENECK ANALYZER -->
+        <div id="lab-panel-sql-analyzer" class="lab-panel hidden space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">SQL Query &amp; Index Analyzer</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Nhập câu truy vấn SQL để phân tích anti-pattern và đề xuất Composite Index tự động.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="loadSampleSql('orders')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">Mẫu Orders</button>
+              <button onclick="loadSampleSql('logs')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Mẫu IoT Logs</button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/60">Flutter / Riverpod</span>
-              <h4 class="text-sm font-bold text-white">Memory Leak &amp; Stale State khi chuyển màn hình nhanh</h4>
-              <p class="text-xs text-rose-300/90"><strong>AI thường sai:</strong> Gợi ý thêm <code>mounted</code> check hoặc bọc <code>Future.delayed</code> làm che giấu lỗi.</p>
-              <p class="text-xs text-emerald-300/90"><strong>Cách tôi sửa:</strong> Dùng DevTools Memory Profiler phát hiện StreamSubscription chưa cancel; chuyển sang <code>autoDispose</code> + <code>ref.onDispose()</code>.</p>
-            </div>
+          <textarea id="sql-input" rows="4" oninput="analyzeSqlQuery()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-500" placeholder="SELECT ... FROM ... WHERE ... ORDER BY ..."></textarea>
 
-            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/60">MySQL / Backend</span>
-              <h4 class="text-sm font-bold text-white">Query chậm 4.2s dù đã có Index đơn</h4>
-              <p class="text-xs text-rose-300/90"><strong>AI thường sai:</strong> Chỉ gợi ý tăng RAM hoặc thêm cache Redis mà không xem Execution Plan.</p>
-              <p class="text-xs text-emerald-300/90"><strong>Cách tôi sửa:</strong> Chạy <code>EXPLAIN ANALYZE</code>, phát hiện filesort trên <code>WHERE + ORDER BY</code>; tạo Composite Index đúng thứ tự cột, giảm xuống 38ms.</p>
-            </div>
-
-            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800/60">ESP32 / IoT MQTT</span>
-              <h4 class="text-sm font-bold text-white">Thiết bị rớt mạng liên tục gây bão Reconnect</h4>
-              <p class="text-xs text-rose-300/90"><strong>AI thường sai:</strong> Viết vòng lặp <code>while(!client.connected())</code> làm treo Watchdog Timer (WDT).</p>
-              <p class="text-xs text-emerald-300/90"><strong>Cách tôi sửa:</strong> Dùng non-blocking Exponential Backoff + Jitter, tách task FreeRTOS riêng cho MQTT và cảm biến.</p>
-            </div>
+          <div id="sql-analysis-output" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated live by JS -->
           </div>
         </div>
 
@@ -3441,12 +3392,12 @@
     // =========================================================================
     function switchLabTab(tabName) {
       const legacyMap = {
-        frontend: 'ai-matrix', api: 'ai-matrix', devops: 'ai-matrix',
-        database: 'data-opt', gas: 'data-opt', iot: 'data-opt',
-        ecommerce: 'debug-ai', crypto: 'debug-ai', audio: 'debug-ai'
+        database: 'sql-analyzer', gas: 'data-opt', iot: 'data-opt',
+        frontend: 'data-opt', api: 'data-opt', devops: 'sql-analyzer',
+        ecommerce: 'sql-analyzer', crypto: 'data-opt', audio: 'data-opt'
       };
       const target = legacyMap[tabName] || tabName;
-      const tabs = ['ai-matrix', 'data-opt', 'debug-ai'];
+      const tabs = ['data-opt', 'sql-analyzer'];
       tabs.forEach(t => {
         const btn = document.getElementById('tab-' + t);
         const panel = document.getElementById('lab-panel-' + t);
@@ -3458,75 +3409,6 @@
       const activePanel = document.getElementById('lab-panel-' + target);
       if (activeBtn) activeBtn.classList.add('active');
       if (activePanel) activePanel.classList.remove('hidden');
-    }
-
-    const aiScenarios = [
-      {
-        verdict: 'Nên dùng AI tăng tốc + Đọc Docs gốc',
-        badgeClass: 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60',
-        title: 'Nghiên cứu công nghệ / SDK mới trong 1-2 ngày',
-        aiRole: 'Dùng AI tóm tắt kiến trúc, so sánh trade-offs và tạo prototype tối giản để nắm khái niệm nhanh.',
-        humanRole: 'Kiểm chứng trực tiếp bằng tài liệu chính thức (official docs) & source code vì AI hay nhớ nhầm API của phiên bản cũ.'
-      },
-      {
-        verdict: 'Nên dùng AI tối đa (Human Review)',
-        badgeClass: 'bg-sky-950/70 text-sky-300 border-sky-700/60',
-        title: 'Viết CRUD, Boilerplate, Unit Test cơ bản',
-        aiRole: 'Sinh nhanh DTO, model, form validation và test cases lặp lại — tiết kiệm 60-70% thời gian gõ code.',
-        humanRole: 'Review edge-cases, đặt tên chuẩn domain và đảm bảo không sinh code thừa hoặc trùng lặp.'
-      },
-      {
-        verdict: 'KHÔNG phụ thuộc AI — Tự Debug tận gốc',
-        badgeClass: 'bg-rose-950/70 text-rose-300 border-rose-700/60',
-        title: 'Lỗi Race Condition, Memory Leak, Deadlock',
-        aiRole: 'AI thường đoán mò, thêm try/catch hoặc delay để che lỗi, dễ tạo vòng lặp sửa lỗi vô tận.',
-        humanRole: 'Đọc stack trace, dùng Profiler (DevTools, EXPLAIN, Wireshark) để tìm đúng nguyên nhân gốc và xử lý dứt điểm.'
-      },
-      {
-        verdict: 'KHÔNG giao hoàn toàn cho AI',
-        badgeClass: 'bg-rose-950/70 text-rose-300 border-rose-700/60',
-        title: 'Thiết kế Auth, Mã hóa AES-256, Webhook thanh toán',
-        aiRole: 'Chỉ dùng để kiểm tra cú pháp hoặc tạo test payload mẫu.',
-        humanRole: 'Tự thiết kế luồng xác thực chữ ký (HMAC/RSA), idempotency key, phân quyền RBAC và kiểm soát bảo mật tuyệt đối.'
-      },
-      {
-        verdict: 'AI gợi ý, Kỹ sư đo đạc & quyết định',
-        badgeClass: 'bg-amber-950/70 text-amber-300 border-amber-700/60',
-        title: 'Tối ưu Query SQL & Cấu trúc dữ liệu lớn',
-        aiRole: 'Gợi ý hướng viết lại query hoặc chuẩn hóa schema ban đầu.',
-        humanRole: 'Chạy EXPLAIN ANALYZE trên dữ liệu thật, chọn Composite Index đúng thứ tự cột và cắt giảm payload dư thừa.'
-      }
-    ];
-
-    function selectAiScenario(idx) {
-      const s = aiScenarios[idx];
-      if (!s) return;
-      document.querySelectorAll('.ai-sc-btn').forEach((btn, i) => {
-        if (i === idx) {
-          btn.className = 'ai-sc-btn text-left p-3.5 rounded-xl border border-indigo-500/50 bg-indigo-950/30 text-white text-xs sm:text-sm font-medium transition-all';
-        } else {
-          btn.className = 'ai-sc-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-all';
-        }
-      });
-      const detail = document.getElementById('ai-scenario-detail');
-      if (detail) {
-        detail.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-mono px-2.5 py-1 rounded-lg border ${s.badgeClass}">${s.verdict}</span>
-          </div>
-          <h4 class="text-base font-bold text-white">${s.title}</h4>
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800/80">
-              <strong class="text-indigo-300 block mb-1">Vai trò của AI:</strong>
-              <span class="text-slate-300">${s.aiRole}</span>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800/80">
-              <strong class="text-emerald-300 block mb-1">Kỹ sư trực tiếp xử lý:</strong>
-              <span class="text-slate-300">${s.humanRole}</span>
-            </div>
-          </div>
-        `;
-      }
     }
 
     const samplePayloads = {
@@ -3606,9 +3488,63 @@
       }
     }
 
+    const sampleSqls = {
+      orders: "SELECT * FROM orders WHERE customer_id = 1042 AND status = 'PAID' ORDER BY created_at DESC LIMIT 50;",
+      logs: "SELECT device_id, temp, created_at FROM iot_logs WHERE site_id = 4 AND created_at >= '2026-01-01' ORDER BY created_at DESC;"
+    };
+
+    function loadSampleSql(key) {
+      const el = document.getElementById('sql-input');
+      if (!el || !sampleSqls[key]) return;
+      el.value = sampleSqls[key];
+      analyzeSqlQuery();
+    }
+
+    function analyzeSqlQuery() {
+      const el = document.getElementById('sql-input');
+      const out = document.getElementById('sql-analysis-output');
+      if (!el || !out) return;
+      const sql = el.value.trim();
+      if (!sql) { out.innerHTML = ''; return; }
+
+      const issues = [];
+      if (/SELECT\s+\*/i.test(sql)) {
+        issues.push('Tránh dùng <code>SELECT *</code> — chỉ lấy đúng cột cần thiết để giảm I/O và cho phép Covering Index.');
+      }
+      if (!/LIMIT\s+\d+/i.test(sql)) {
+        issues.push('Thiếu <code>LIMIT</code> — có thể trả về toàn bộ bảng nếu dữ liệu lớn.');
+      }
+      if (/LIKE\s+'%/i.test(sql)) {
+        issues.push('<code>LIKE '%...'</code> (leading wildcard) làm vô hiệu hóa B-Tree Index.');
+      }
+
+      const tableMatch = sql.match(/FROM\s+([a-zA-Z0-9_]+)/i);
+      const table = tableMatch ? tableMatch[1] : 'your_table';
+      const whereCols = [...sql.matchAll(/(?:WHERE|AND)\s+([a-zA-Z0-9_]+)\s*(=|>=|<=|>|<|IN)/gi)].map(m => m[1]);
+      const orderMatch = sql.match(/ORDER\s+BY\s+([a-zA-Z0-9_]+)/i);
+      const idxCols = [...new Set([...whereCols, ...(orderMatch ? [orderMatch[1]] : [])])];
+
+      const suggestedIdx = idxCols.length
+        ? `CREATE INDEX idx_${table}_opt ON ${table} (${idxCols.join(', ')});`
+        : '-- Không phát hiện cột WHERE / ORDER BY để tạo index';
+
+      out.innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+          <div class="text-xs font-mono text-amber-400 font-bold">Phát hiện tối ưu (${issues.length})</div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+            ${issues.length ? issues.map(i => `<li>${i}</li>`).join('') : '<li class="text-emerald-400">Không phát hiện anti-pattern cơ bản.</li>'}
+          </ul>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+          <div class="text-xs font-mono text-emerald-400 font-bold">Đề xuất Composite Index</div>
+          <pre class="text-xs font-mono text-sky-300 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${suggestedIdx}</pre>
+        </div>
+      `;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      selectAiScenario(0);
       loadSampleJson('iot');
+      loadSampleSql('orders');
     });
 
     // =========================================================================
