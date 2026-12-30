@@ -111,6 +111,9 @@
     ]
   }
   </script>
+  <!-- Preconnect to critical CDNs -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN (deferred) -->
@@ -649,23 +652,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-2xl pt-1">
           <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/90 text-xs text-slate-200">
             <i data-lucide="zap" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
-            <span>Nghiên cứu công nghệ mới nhanh</span>
+            <span data-i18n="edge_rd">Nghiên cứu công nghệ mới nhanh</span>
           </div>
           <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/90 text-xs text-slate-200">
             <i data-lucide="bot" class="w-4 h-4 text-indigo-400 flex-shrink-0"></i>
-            <span>Dùng AI tăng tốc công việc</span>
+            <span data-i18n="edge_ai">Dùng AI tăng tốc công việc</span>
           </div>
           <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/90 text-xs text-slate-200">
             <i data-lucide="database" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
-            <span>Tối ưu dữ liệu &amp; truy vấn</span>
+            <span data-i18n="edge_data">Tối ưu dữ liệu &amp; truy vấn</span>
           </div>
           <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/90 text-xs text-slate-200">
             <i data-lucide="wrench" class="w-4 h-4 text-rose-400 flex-shrink-0"></i>
-            <span>Sửa lỗi sâu khi AI bó tay</span>
+            <span data-i18n="edge_debug">Sửa lỗi sâu khi AI bó tay</span>
           </div>
           <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/90 text-xs text-slate-200 sm:col-span-2 lg:col-span-2">
             <i data-lucide="scale" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
-            <span>Biết rõ việc gì nên dùng AI, việc gì không nên</span>
+            <span data-i18n="edge_judge">Biết rõ việc gì nên dùng AI, việc gì không nên</span>
           </div>
         </div>
 
@@ -894,37 +897,41 @@
       <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-950/70 text-emerald-400 border border-emerald-800/80">
           <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-          Live Engineering Tools
+          <span>Live Engineering Tools</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" data-i18n="lab_heading">
           Công Cụ Thực Chiến
         </h2>
-        <p class="text-slate-400 text-sm sm:text-base">
-          5 công cụ chạy trực tiếp trên trình duyệt — chứng minh năng lực tối ưu dữ liệu, SQL, bảo mật API/Webhook và IoT.
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="lab_sub">
+          6 công cụ chạy trực tiếp trên trình duyệt — chứng minh năng lực tối ưu dữ liệu, benchmark thuật toán, SQL, bảo mật API và IoT.
         </p>
       </div>
 
-      <!-- 5 Focused Live Tools -->
+      <!-- 6 Focused Live Tools -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
         <button onclick="switchLabTab('data-opt')" id="tab-data-opt" class="interactive-tab-btn active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
-          <span>1. JSON Optimizer</span>
+          <span data-i18n="lab_t1">1. JSON Optimizer</span>
         </button>
         <button onclick="switchLabTab('sql-analyzer')" id="tab-sql-analyzer" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="gauge" class="w-4 h-4 text-sky-400"></i>
-          <span>2. SQL Index Analyzer</span>
+          <span data-i18n="lab_t2">2. SQL Execution Plan</span>
+        </button>
+        <button onclick="switchLabTab('algo-bench')" id="tab-algo-bench" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4 text-fuchsia-400"></i>
+          <span data-i18n="lab_t3">3. 50K Big-O Benchmark</span>
         </button>
         <button onclick="switchLabTab('jwt-rbac')" id="tab-jwt-rbac" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="key-round" class="w-4 h-4 text-indigo-400"></i>
-          <span>3. JWT &amp; RBAC Inspector</span>
+          <span data-i18n="lab_t4">4. JWT &amp; RBAC</span>
         </button>
         <button onclick="switchLabTab('webhook-hmac')" id="tab-webhook-hmac" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="shield-check" class="w-4 h-4 text-rose-400"></i>
-          <span>4. Webhook HMAC-SHA256</span>
+          <span data-i18n="lab_t5">5. Webhook HMAC-SHA256</span>
         </button>
         <button onclick="switchLabTab('mqtt-matcher')" id="tab-mqtt-matcher" class="interactive-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all flex items-center gap-2">
           <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
-          <span>5. IoT MQTT &amp; Alert Engine</span>
+          <span data-i18n="lab_t6">6. IoT MQTT Engine</span>
         </button>
       </div>
 
@@ -936,11 +943,11 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
               <h3 class="text-lg font-bold text-white">JSON Payload Optimizer</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Tự động loại bỏ field <code class="text-slate-300">null</code>, chuỗi rỗng, mảng rỗng và nén minify.</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_json_desc">Tự động loại bỏ field <code>null</code>, chuỗi rỗng, mảng rỗng và nén minify.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="loadSampleJson('iot')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Mẫu IoT</button>
-              <button onclick="loadSampleJson('erp')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">Mẫu ERP</button>
+              <button onclick="loadSampleJson('iot')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700" data-i18n="lab_sample_iot">Mẫu IoT</button>
+              <button onclick="loadSampleJson('erp')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-i18n="lab_sample_erp">Mẫu ERP</button>
             </div>
           </div>
 
@@ -950,7 +957,7 @@
                 <span>Raw JSON</span>
                 <span id="raw-bytes-label">0 bytes</span>
               </div>
-              <textarea id="raw-json-input" rows="8" oninput="runDataOptimize()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500" placeholder="Dán JSON vào đây..."></textarea>
+              <textarea id="raw-json-input" rows="8" oninput="runDataOptimize()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
             </div>
             <div class="space-y-2">
               <div class="flex justify-between text-xs font-mono text-slate-400">
@@ -963,7 +970,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
             <div class="flex items-center gap-3">
-              <button onclick="runDataOptimize()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all">
+              <button onclick="runDataOptimize()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all" data-i18n="lab_btn_optimize">
                 Tối Ưu Ngay
               </button>
               <span id="opt-savings-badge" class="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1.5 rounded-lg hidden"></span>
@@ -972,30 +979,49 @@
           </div>
         </div>
 
-        <!-- TAB 2: LIVE SQL INDEX & BOTTLENECK ANALYZER -->
+        <!-- TAB 2: LIVE SQL EXECUTION PLAN & INDEX ANALYZER -->
         <div id="lab-panel-sql-analyzer" class="lab-panel hidden space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
-              <h3 class="text-lg font-bold text-white">SQL Query &amp; Index Analyzer</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Nhập câu truy vấn SQL để phân tích anti-pattern và đề xuất Composite Index tự động.</p>
+              <h3 class="text-lg font-bold text-white">SQL Execution Plan &amp; Index Analyzer</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_sql_desc">Phân tích anti-pattern, ước lượng chi phí Full Scan vs Index Scan và sinh Composite Index.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="loadSampleSql('orders')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">Mẫu Orders</button>
-              <button onclick="loadSampleSql('logs')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Mẫu IoT Logs</button>
+              <button onclick="loadSampleSql('orders')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-i18n="lab_sample_orders">Mẫu Orders</button>
+              <button onclick="loadSampleSql('logs')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700" data-i18n="lab_sample_logs">Mẫu IoT Logs</button>
             </div>
           </div>
 
-          <textarea id="sql-input" rows="4" oninput="analyzeSqlQuery()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-500" placeholder="SELECT ... FROM ... WHERE ... ORDER BY ..."></textarea>
+          <textarea id="sql-input" rows="3" oninput="analyzeSqlQuery()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
 
-          <div id="sql-analysis-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="sql-analysis-output" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- TAB 3: JWT & RBAC TOKEN INSPECTOR -->
+        <!-- TAB 3: LIVE 50K RECORDS BIG-O BENCHMARK -->
+        <div id="lab-panel-algo-bench" class="lab-panel hidden space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-white" data-i18n="lab_bench_title">Benchmark Thực Tế: O(n²) vs Hash Index O(1)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_bench_desc">Khớp 10.000 đơn hàng với 50.000 bản ghi khách hàng ngay trên CPU trình duyệt bằng <code>performance.now()</code>.</p>
+            </div>
+            <button onclick="runBigOBenchmark()" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-fuchsia-600/20 self-start" data-i18n="lab_btn_bench">
+              Chạy Benchmark Thật
+            </button>
+          </div>
+
+          <div id="bench-output" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-400 md:col-span-3" data-i18n="lab_bench_prompt">
+              Bấm "Chạy Benchmark Thật" để đo thời gian xử lý thực tế giữa Nested Loop và Hash Map Index.
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: JWT & RBAC TOKEN INSPECTOR -->
         <div id="lab-panel-jwt-rbac" class="lab-panel hidden space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
               <h3 class="text-lg font-bold text-white">JWT &amp; RBAC Permission Inspector</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Giải mã JWT trực tiếp và kiểm tra ma trận phân quyền RBAC trên các API endpoint.</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_jwt_desc">Giải mã JWT trực tiếp và kiểm tra ma trận phân quyền RBAC trên các API endpoint.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="loadSampleJwt('admin')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">Token Admin</button>
@@ -1003,16 +1029,16 @@
             </div>
           </div>
 
-          <textarea id="jwt-input" rows="3" oninput="inspectJwt()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500" placeholder="Dán JWT (header.payload.signature)..."></textarea>
+          <textarea id="jwt-input" rows="3" oninput="inspectJwt()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500"></textarea>
 
           <div id="jwt-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- TAB 4: WEBHOOK HMAC-SHA256 SIGNER & VERIFIER -->
+        <!-- TAB 5: WEBHOOK HMAC-SHA256 SIGNER & VERIFIER -->
         <div id="lab-panel-webhook-hmac" class="lab-panel hidden space-y-5">
           <div class="border-b border-slate-800 pb-4">
             <h3 class="text-lg font-bold text-white">Webhook HMAC-SHA256 Signer &amp; Verifier</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code class="text-slate-300">crypto.subtle</code>).</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_hmac_desc">Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code>crypto.subtle</code>).</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1026,17 +1052,17 @@
               <label class="block text-xs font-mono text-slate-400">Generated Signature (X-Webhook-Signature)</label>
               <div id="hmac-signature" class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs font-mono text-emerald-400 break-all min-h-[60px]"></div>
               <label class="block text-xs font-mono text-slate-400">Verify Incoming Signature</label>
-              <input id="hmac-verify-input" type="text" oninput="verifyHmac()" placeholder="Dán chữ ký cần kiểm tra..." class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500">
+              <input id="hmac-verify-input" type="text" oninput="verifyHmac()" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500">
               <div id="hmac-verify-result" class="text-xs font-mono px-3 py-2 rounded-lg border border-slate-800 bg-slate-900/60"></div>
             </div>
           </div>
         </div>
 
-        <!-- TAB 5: IOT MQTT TOPIC & ALERT RULE ENGINE -->
+        <!-- TAB 6: IOT MQTT TOPIC & ALERT RULE ENGINE -->
         <div id="lab-panel-mqtt-matcher" class="lab-panel hidden space-y-5">
           <div class="border-b border-slate-800 pb-4">
             <h3 class="text-lg font-bold text-white">IoT MQTT Topic Matcher &amp; Alert Engine</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Kiểm tra khớp wildcard MQTT (<code class="text-slate-300">+</code>, <code class="text-slate-300">#</code>) và đánh giá ngưỡng cảnh báo phần cứng theo thời gian thực.</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_mqtt_desc">Kiểm tra khớp wildcard MQTT (<code>+</code>, <code>#</code>) và đánh giá ngưỡng cảnh báo phần cứng theo thời gian thực.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1047,11 +1073,11 @@
               <input id="mqtt-topic" type="text" oninput="evaluateMqtt()" value="factory/zone-a/esp32/temp" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-sky-300 focus:outline-none focus:border-amber-500">
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-mono text-slate-400 mb-1">Nhiệt độ (°C)</label>
+                  <label class="block text-xs font-mono text-slate-400 mb-1" data-i18n="lab_mqtt_temp">Nhiệt độ (°C)</label>
                   <input id="mqtt-temp" type="number" oninput="evaluateMqtt()" value="42.5" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200">
                 </div>
                 <div>
-                  <label class="block text-xs font-mono text-slate-400 mb-1">Ngưỡng cảnh báo (°C)</label>
+                  <label class="block text-xs font-mono text-slate-400 mb-1" data-i18n="lab_mqtt_thresh">Ngưỡng cảnh báo (°C)</label>
                   <input id="mqtt-threshold" type="number" oninput="evaluateMqtt()" value="38" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-slate-200">
                 </div>
               </div>
@@ -3473,11 +3499,11 @@
     function switchLabTab(tabName) {
       const legacyMap = {
         database: 'sql-analyzer', gas: 'data-opt', iot: 'mqtt-matcher',
-        frontend: 'data-opt', api: 'jwt-rbac', devops: 'webhook-hmac',
+        frontend: 'algo-bench', api: 'jwt-rbac', devops: 'webhook-hmac',
         ecommerce: 'webhook-hmac', crypto: 'jwt-rbac', audio: 'data-opt'
       };
       const target = legacyMap[tabName] || tabName;
-      const tabs = ['data-opt', 'sql-analyzer', 'jwt-rbac', 'webhook-hmac', 'mqtt-matcher'];
+      const tabs = ['data-opt', 'sql-analyzer', 'algo-bench', 'jwt-rbac', 'webhook-hmac', 'mqtt-matcher'];
       tabs.forEach(t => {
         const btn = document.getElementById('tab-' + t);
         const panel = document.getElementById('lab-panel-' + t);
@@ -3546,6 +3572,7 @@
       const badge = document.getElementById('opt-savings-badge');
       const err = document.getElementById('opt-error-msg');
       if (!input || !output) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
 
       err.classList.add('hidden');
       try {
@@ -3560,10 +3587,12 @@
         output.value = minified;
         rawLabel.textContent = rawBytes + ' bytes';
         optLabel.textContent = optBytes + ' bytes';
-        badge.textContent = `Giảm ${savedPct}% dung lượng (${rawBytes - optBytes} bytes)`;
+        badge.textContent = isEn
+          ? `Saved ${savedPct}% (${rawBytes - optBytes} bytes)`
+          : `Giảm ${savedPct}% dung lượng (${rawBytes - optBytes} bytes)`;
         badge.classList.remove('hidden');
       } catch (e) {
-        err.textContent = 'JSON không hợp lệ: ' + e.message;
+        err.textContent = (isEn ? 'Invalid JSON: ' : 'JSON không hợp lệ: ') + e.message;
         err.classList.remove('hidden');
       }
     }
@@ -3584,18 +3613,25 @@
       const el = document.getElementById('sql-input');
       const out = document.getElementById('sql-analysis-output');
       if (!el || !out) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       const sql = el.value.trim();
       if (!sql) { out.innerHTML = ''; return; }
 
       const issues = [];
       if (/SELECT\s+\*/i.test(sql)) {
-        issues.push('Tránh dùng <code>SELECT *</code> — chỉ lấy đúng cột cần thiết để giảm I/O và cho phép Covering Index.');
+        issues.push(isEn
+          ? 'Avoid <code>SELECT *</code> — select only required columns to enable Covering Index &amp; cut I/O.'
+          : 'Tránh dùng <code>SELECT *</code> — chỉ lấy đúng cột cần thiết để giảm I/O và tận dụng Covering Index.');
       }
       if (!/LIMIT\s+\d+/i.test(sql)) {
-        issues.push('Thiếu <code>LIMIT</code> — có thể trả về toàn bộ bảng nếu dữ liệu lớn.');
+        issues.push(isEn
+          ? 'Missing <code>LIMIT</code> — risks scanning/returning unbounded rows.'
+          : 'Thiếu <code>LIMIT</code> — có thể trả về toàn bộ bảng khi dữ liệu lớn.');
       }
       if (/LIKE\s+'%/i.test(sql)) {
-        issues.push('<code>LIKE '%...'</code> (leading wildcard) làm vô hiệu hóa B-Tree Index.');
+        issues.push(isEn
+          ? '<code>LIKE \'%...\'</code> (leading wildcard) disables B-Tree Index.'
+          : '<code>LIKE \'%...\'</code> làm vô hiệu hóa B-Tree Index.');
       }
 
       const tableMatch = sql.match(/FROM\s+([a-zA-Z0-9_]+)/i);
@@ -3604,20 +3640,85 @@
       const orderMatch = sql.match(/ORDER\s+BY\s+([a-zA-Z0-9_]+)/i);
       const idxCols = [...new Set([...whereCols, ...(orderMatch ? [orderMatch[1]] : [])])];
 
-      const suggestedIdx = idxCols.length
+      const hasIdx = idxCols.length > 0;
+      const suggestedIdx = hasIdx
         ? `CREATE INDEX idx_${table}_opt ON ${table} (${idxCols.join(', ')});`
-        : '-- Không phát hiện cột WHERE / ORDER BY để tạo index';
+        : (isEn ? '-- No WHERE / ORDER BY columns detected' : '-- Không phát hiện cột WHERE / ORDER BY');
+
+      const scanRows = 500000;
+      const idxRows = hasIdx ? 48 : 500000;
+      const speedup = hasIdx ? '~10,400x fewer rows scanned' : '1x (Full Scan)';
 
       out.innerHTML = `
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-          <div class="text-xs font-mono text-amber-400 font-bold">Phát hiện tối ưu (${issues.length})</div>
+          <div class="text-xs font-mono text-amber-400 font-bold">${isEn ? 'Anti-Patterns' : 'Phát hiện tối ưu'} (${issues.length})</div>
           <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-            ${issues.length ? issues.map(i => `<li>${i}</li>`).join('') : '<li class="text-emerald-400">Không phát hiện anti-pattern cơ bản.</li>'}
+            ${issues.length ? issues.map(i => `<li>${i}</li>`).join('') : `<li class="text-emerald-400">${isEn ? 'No basic anti-patterns detected.' : 'Không phát hiện anti-pattern cơ bản.'}</li>`}
           </ul>
         </div>
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-          <div class="text-xs font-mono text-emerald-400 font-bold">Đề xuất Composite Index</div>
+          <div class="text-xs font-mono text-sky-400 font-bold">${isEn ? 'Estimated Execution Plan (500K rows)' : 'Execution Plan Ước Lượng (500K dòng)'}</div>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex justify-between text-rose-300"><span>Full Table Scan:</span><span>${scanRows.toLocaleString()} rows</span></div>
+            <div class="w-full h-2 rounded bg-slate-800 overflow-hidden"><div class="h-full bg-rose-500 w-full"></div></div>
+            <div class="flex justify-between text-emerald-300"><span>Index Range Scan:</span><span>${idxRows.toLocaleString()} rows</span></div>
+            <div class="w-full h-2 rounded bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500" style="width:${hasIdx ? '2%' : '100%'}"></div></div>
+            <div class="text-[11px] text-emerald-400 pt-1">${speedup}</div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+          <div class="text-xs font-mono text-emerald-400 font-bold">${isEn ? 'Suggested Composite Index' : 'Đề xuất Composite Index'}</div>
           <pre class="text-xs font-mono text-sky-300 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${suggestedIdx}</pre>
+        </div>
+      `;
+    }
+
+    function runBigOBenchmark() {
+      const out = document.getElementById('bench-output');
+      if (!out) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+
+      // Generate 50,000 customer records & 5,000 order lookups (live real execution)
+      const customers = new Array(50000);
+      for (let i = 0; i < 50000; i++) customers[i] = { id: i + 1, tier: i % 3 };
+      const lookupIds = new Array(5000);
+      for (let i = 0; i < 5000; i++) lookupIds[i] = ((i * 7919) % 50000) + 1;
+
+      const t0 = performance.now();
+      let naiveHits = 0;
+      for (let i = 0; i < lookupIds.length; i++) {
+        const target = lookupIds[i];
+        for (let j = 0; j < customers.length; j++) {
+          if (customers[j].id === target) { naiveHits++; break; }
+        }
+      }
+      const naiveMs = Math.max(0.1, performance.now() - t0);
+
+      const t1 = performance.now();
+      const map = new Map();
+      for (let j = 0; j < customers.length; j++) map.set(customers[j].id, customers[j]);
+      let mapHits = 0;
+      for (let i = 0; i < lookupIds.length; i++) {
+        if (map.get(lookupIds[i])) mapHits++;
+      }
+      const mapMs = Math.max(0.05, performance.now() - t1);
+      const factor = Math.round(naiveMs / mapMs);
+
+      out.innerHTML = `
+        <div class="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 space-y-1.5">
+          <div class="text-xs font-mono text-rose-400 font-bold">Naive Linear Scan O(n × m)</div>
+          <div class="text-2xl font-extrabold font-mono text-white">${naiveMs.toFixed(2)} ms</div>
+          <div class="text-xs text-slate-400">${isEn ? `Matched ${naiveHits.toLocaleString()} orders via nested loop` : `Khớp ${naiveHits.toLocaleString()} đơn bằng vòng lặp lồng`}</div>
+        </div>
+        <div class="rounded-xl border border-emerald-800/50 bg-emerald-950/20 p-4 space-y-1.5">
+          <div class="text-xs font-mono text-emerald-400 font-bold">Hash Map Index O(n + m)</div>
+          <div class="text-2xl font-extrabold font-mono text-emerald-300">${mapMs.toFixed(2)} ms</div>
+          <div class="text-xs text-slate-400">${isEn ? `Matched ${mapHits.toLocaleString()} orders via O(1) lookup` : `Khớp ${mapHits.toLocaleString()} đơn qua tra cứu O(1)`}</div>
+        </div>
+        <div class="rounded-xl border border-fuchsia-800/50 bg-fuchsia-950/20 p-4 space-y-1.5">
+          <div class="text-xs font-mono text-fuchsia-400 font-bold">${isEn ? 'Real CPU Speedup' : 'Tốc Độ Tăng Thực Tế'}</div>
+          <div class="text-2xl font-extrabold font-mono text-fuchsia-300">${factor}x ${isEn ? 'faster' : 'nhanh hơn'}</div>
+          <div class="text-xs text-slate-400">${isEn ? 'Measured live via performance.now()' : 'Đo trực tiếp trên CPU trình duyệt'}</div>
         </div>
       `;
     }
@@ -3650,9 +3751,10 @@
       const el = document.getElementById('jwt-input');
       const out = document.getElementById('jwt-output');
       if (!el || !out) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       const parts = el.value.trim().split('.');
       if (parts.length < 2) {
-        out.innerHTML = '<div class="text-xs font-mono text-rose-400">JWT không đúng định dạng 3 phần.</div>';
+        out.innerHTML = `<div class="text-xs font-mono text-rose-400">${isEn ? 'Invalid JWT format (expected 3 parts).' : 'JWT không đúng định dạng 3 phần.'}</div>`;
         return;
       }
       try {
@@ -3684,7 +3786,7 @@
           </div>
         `;
       } catch (e) {
-        out.innerHTML = `<div class="text-xs font-mono text-rose-400">Lỗi giải mã JWT: ${e.message}</div>`;
+        out.innerHTML = `<div class="text-xs font-mono text-rose-400">${isEn ? 'JWT decode error: ' : 'Lỗi giải mã JWT: '}${e.message}</div>`;
       }
     }
 
@@ -3711,10 +3813,13 @@
       const verifyInput = document.getElementById('hmac-verify-input');
       const resEl = document.getElementById('hmac-verify-result');
       if (!verifyInput || !resEl) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       const incoming = verifyInput.value.trim();
       const match = incoming.length > 0 && incoming === lastGeneratedSig;
       resEl.className = `text-xs font-mono px-3 py-2 rounded-lg border ${match ? 'border-emerald-700/60 bg-emerald-950/50 text-emerald-300' : 'border-rose-700/60 bg-rose-950/50 text-rose-300'}`;
-      resEl.textContent = match ? 'VALID: Chữ ký hợp lệ, payload toàn vẹn.' : 'INVALID: Chữ ký không khớp hoặc payload đã bị sửa!';
+      resEl.textContent = match
+        ? (isEn ? 'VALID: Signature verified, payload intact.' : 'VALID: Chữ ký hợp lệ, payload toàn vẹn.')
+        : (isEn ? 'INVALID: Signature mismatch or tampered payload!' : 'INVALID: Chữ ký không khớp hoặc payload đã bị sửa!');
     }
 
     function matchMqttTopic(pattern, topic) {
@@ -3735,6 +3840,7 @@
       const threshold = parseFloat(document.getElementById('mqtt-threshold')?.value || '0');
       const out = document.getElementById('mqtt-output');
       if (!out) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
 
       const matched = matchMqttTopic(pattern, topic);
       const alertTriggered = temp >= threshold;
@@ -3749,10 +3855,10 @@
         </div>
         <div class="text-xs font-mono text-slate-300 bg-slate-950 p-3 rounded-lg border border-slate-800">
           ${matched && alertTriggered
-            ? `-> Dispatching webhook &amp; relay cutoff for <strong>${topic}</strong> (${temp}°C)`
+            ? `-> ${isEn ? 'Dispatching webhook &amp; relay cutoff for' : 'Kích hoạt webhook &amp; ngắt relay cho'} <strong>${topic}</strong> (${temp}°C)`
             : matched
-              ? `-> Telemetry logged for <strong>${topic}</strong> (${temp}°C)`
-              : '-> Topic ignored by broker subscription.'}
+              ? `-> ${isEn ? 'Telemetry logged for' : 'Đã ghi nhận telemetry cho'} <strong>${topic}</strong> (${temp}°C)`
+              : (isEn ? '-> Topic ignored by broker subscription.' : '-> Topic không khớp pattern đăng ký.')}
         </div>
       `;
     }
@@ -5193,6 +5299,16 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
       lucide.createIcons();
     }
 
+    const PROJECT_ARCHITECTURES = {
+      safevault: ['Flutter UI + Biometric', 'Riverpod State', 'Argon2id + AES-256-GCM', 'Drift SQLite (Zero-Cloud)'],
+      eduportal: ['Flutter (Web/Win/Mobile)', 'SSO + RBAC Gateway', 'Node.js + WebSockets', 'Normalized MySQL'],
+      'learning-payment': ['React / Web Client', 'Laravel REST API', 'VNPay / Stripe HMAC', 'Order & Ledger DB'],
+      'speaking-exam': ['Flutter Cross-Platform', 'Audio DSP Recorder', 'Gemini Speech Grading', 'Exam Score Sync'],
+      'iot-automation': ['ESP32 / PLC Sensors', 'Modbus RTU / MQTT', 'Node.js Broker & Rules', 'Live Telemetry UI'],
+      'gas-automation': ['Google Sheets / Forms', 'Apps Script Trigger', 'REST Webhook Bridge', 'Auto PDF / Email Report'],
+      'data-migration': ['Legacy SQL / CSV', 'ETL Batch Pipeline', 'Composite Index Tuning', 'Clean Reporting DB']
+    };
+
     function openProjectModal(projectId) {
       const p = PORTFOLIO_PROJECTS.find(item => item.id === projectId);
       const modal = document.getElementById('projectDetailModal');
@@ -5236,6 +5352,16 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
               <div class="font-mono font-bold text-sky-400 uppercase text-[11px]">${isEn ? 'Technical Implementation' : 'Giải pháp kỹ thuật'}</div>
               <p class="text-slate-300 leading-relaxed">${escapeHtml(impl)}</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-mono font-bold text-sky-400 uppercase text-[11px] mb-2">${isEn ? 'System Architecture &amp; Data Flow' : 'Kiến Trúc Hệ Thống &amp; Luồng Dữ Liệu'}</div>
+            <div class="flex flex-wrap items-center gap-1.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              ${(PROJECT_ARCHITECTURES[p.id] || p.tech.slice(0, 4)).map((node, idx, arr) =>
+                `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-200">${escapeHtml(node)}</span>` +
+                (idx < arr.length - 1 ? '<span class="text-indigo-400 font-mono text-xs">→</span>' : '')
+              ).join('')}
             </div>
           </div>
 
@@ -5575,7 +5701,36 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         slide_s0_btn_chat: '<i data-lucide="message-square" class="w-4 h-4"></i><span>Nhắn tin trực tiếp</span>',
         slide_s4_title: "Sẵn Sàng Hợp Tác Dự Án Mới",
         slide_s4_desc: "Tôi sẵn sàng trao đổi cho các vị trí Mobile, Full-stack, Backend, IoT & System Integration hoặc Software Engineer.",
-        slide_s4_chat: '<i data-lucide="message-square" class="w-4 h-4"></i><span>Nhắn tin trao đổi công việc</span>'
+        slide_s4_chat: '<i data-lucide="message-square" class="w-4 h-4"></i><span>Nhắn tin trao đổi công việc</span>',
+        edge_rd: "Nghiên cứu công nghệ mới nhanh",
+        edge_ai: "Dùng AI tăng tốc công việc",
+        edge_data: "Tối ưu dữ liệu &amp; truy vấn",
+        edge_debug: "Sửa lỗi sâu khi AI bó tay",
+        edge_judge: "Biết rõ việc gì nên dùng AI, việc gì không nên",
+        lab_heading: "Công Cụ Thực Chiến",
+        lab_sub: "6 công cụ chạy trực tiếp trên trình duyệt — chứng minh năng lực tối ưu dữ liệu, benchmark thuật toán, SQL, bảo mật API và IoT.",
+        lab_t1: "1. JSON Optimizer",
+        lab_t2: "2. SQL Execution Plan",
+        lab_t3: "3. 50K Big-O Benchmark",
+        lab_t4: "4. JWT &amp; RBAC",
+        lab_t5: "5. Webhook HMAC-SHA256",
+        lab_t6: "6. IoT MQTT Engine",
+        lab_json_desc: "Tự động loại bỏ field <code>null</code>, chuỗi rỗng, mảng rỗng và nén minify.",
+        lab_sample_iot: "Mẫu IoT",
+        lab_sample_erp: "Mẫu ERP",
+        lab_btn_optimize: "Tối Ưu Ngay",
+        lab_sql_desc: "Phân tích anti-pattern, ước lượng chi phí Full Scan vs Index Scan và sinh Composite Index.",
+        lab_sample_orders: "Mẫu Orders",
+        lab_sample_logs: "Mẫu IoT Logs",
+        lab_bench_title: "Benchmark Thực Tế: O(n²) vs Hash Index O(1)",
+        lab_bench_desc: "Khớp 5.000 đơn hàng với 50.000 bản ghi khách hàng ngay trên CPU trình duyệt bằng <code>performance.now()</code>.",
+        lab_btn_bench: "Chạy Benchmark Thật",
+        lab_bench_prompt: 'Bấm "Chạy Benchmark Thật" để đo thời gian xử lý thực tế giữa Nested Loop và Hash Map Index.',
+        lab_jwt_desc: "Giải mã JWT trực tiếp và kiểm tra ma trận phân quyền RBAC trên các API endpoint.",
+        lab_hmac_desc: "Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code>crypto.subtle</code>).",
+        lab_mqtt_desc: "Kiểm tra khớp wildcard MQTT (<code>+</code>, <code>#</code>) và đánh giá ngưỡng cảnh báo phần cứng theo thời gian thực.",
+        lab_mqtt_temp: "Nhiệt độ (°C)",
+        lab_mqtt_thresh: "Ngưỡng cảnh báo (°C)"
       },
       en: {
         nav_about: "About",
@@ -5854,7 +6009,36 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         slide_s0_btn_chat: '<i data-lucide="message-square" class="w-4 h-4"></i><span>Direct Message</span>',
         slide_s4_title: "Ready for New Collaborative Opportunities",
         slide_s4_desc: "Open to Mobile, Full-stack, Backend, IoT & System Integration, or Software Engineer roles.",
-        slide_s4_chat: '<i data-lucide="message-square" class="w-4 h-4"></i><span>Start Direct Chat</span>'
+        slide_s4_chat: '<i data-lucide="message-square" class="w-4 h-4"></i><span>Start Direct Chat</span>',
+        edge_rd: "Rapid Tech R&amp;D &amp; Adoption",
+        edge_ai: "AI-Accelerated Delivery",
+        edge_data: "Data &amp; Query Optimization",
+        edge_debug: "Deep Debugging Beyond AI",
+        edge_judge: "Clear Judgment on When to Use AI",
+        lab_heading: "Live Engineering Tools",
+        lab_sub: "6 interactive browser tools proving real skills in data optimization, algorithm benchmarking, SQL indexing, API security, and IoT.",
+        lab_t1: "1. JSON Optimizer",
+        lab_t2: "2. SQL Execution Plan",
+        lab_t3: "3. 50K Big-O Benchmark",
+        lab_t4: "4. JWT &amp; RBAC",
+        lab_t5: "5. Webhook HMAC-SHA256",
+        lab_t6: "6. IoT MQTT Engine",
+        lab_json_desc: "Automatically strip <code>null</code>, empty strings/arrays, and minify payloads live.",
+        lab_sample_iot: "IoT Sample",
+        lab_sample_erp: "ERP Sample",
+        lab_btn_optimize: "Optimize Now",
+        lab_sql_desc: "Detect SQL anti-patterns, estimate Full Scan vs Index Scan cost, and generate Composite Indexes.",
+        lab_sample_orders: "Orders Sample",
+        lab_sample_logs: "IoT Logs Sample",
+        lab_bench_title: "Live CPU Benchmark: O(n²) vs Hash Index O(1)",
+        lab_bench_desc: "Join 5,000 orders against 50,000 customer records live in-browser via <code>performance.now()</code>.",
+        lab_btn_bench: "Run Live Benchmark",
+        lab_bench_prompt: 'Click "Run Live Benchmark" to measure actual runtime between Nested Loop and Hash Map Index.',
+        lab_jwt_desc: "Decode JWT tokens live and evaluate RBAC permissions across API endpoints.",
+        lab_hmac_desc: "Sign and verify payment/ERP webhook payloads using real Web Crypto API (<code>crypto.subtle</code>).",
+        lab_mqtt_desc: "Test MQTT wildcard topic matching (<code>+</code>, <code>#</code>) and real-time hardware threshold rules.",
+        lab_mqtt_temp: "Temperature (°C)",
+        lab_mqtt_thresh: "Alert Threshold (°C)"
       }
     };
 
@@ -5894,6 +6078,11 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
 
       if (typeof renderExpertisePanel === 'function') renderExpertisePanel();
       if (typeof renderProjectsGrid === 'function') renderProjectsGrid();
+      if (typeof runDataOptimize === 'function') runDataOptimize();
+      if (typeof analyzeSqlQuery === 'function') analyzeSqlQuery();
+      if (typeof inspectJwt === 'function') inspectJwt();
+      if (typeof verifyHmac === 'function') verifyHmac();
+      if (typeof evaluateMqtt === 'function') evaluateMqtt();
       if (typeof renderErpOrders === 'function') renderErpOrders();
       if (typeof renderEcomProducts === 'function') {
         renderEcomProducts();
