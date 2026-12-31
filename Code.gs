@@ -357,7 +357,7 @@ function generateLocalFallbackAnswer(query) {
     return "🎓 Định tốt nghiệp **Kỹ sư Kỹ thuật Phần mềm** tại **Đại học Kỹ thuật - Công nghệ Cần Thơ (CTUT, 2019–2024, loại Khá)** và đạt **TOEIC 745/990 (IIG Vietnam)**.";
   }
   if (q.includes("liên hệ") || q.includes("sđt") || q.includes("email") || q.includes("ở đâu")) {
-    return "📞 Bạn có thể liên hệ trực tiếp với Định qua:\n- 📱 SĐT / Zalo: **0854 243 828**\n- ✉ Email: **nguyenthiendinh.dev@gmail.com**\n- 💻 GitHub: **github.com/nguyenthiendinh0973-max**\n- 📍 Ninh Kiều, TP. Cần Thơ.";
+    return "📞 Bạn có thể liên hệ trực tiếp với Định qua:\n- 📱 SĐT / Zalo: **0854 243 828**\n- ✉ Email: **nguyenthiendinh.dev@gmail.com**\n- 📍 Ninh Kiều, TP. Cần Thơ.";
   }
   return "Xin chào! Mình là **Trợ lý AI của Nguyễn Thiên Định** (Software Engineer — Application Development & System Integration). Bạn có thể hỏi mình về Kỹ năng, Kinh nghiệm, SafeVault, hoặc thông tin liên hệ của Định nhé!";
 }

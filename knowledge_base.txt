@@ -10,7 +10,6 @@ Số điện thoại / Zalo: 0854 243 828
 Email: nguyenthiendinh.dev@gmail.com
 Địa chỉ: Ninh Kiều, TP. Cần Thơ (Sẵn sàng On-site / Remote / Hybrid)
 Portfolio: https://nguyenthiendinh0973-max.github.io/portfolio/
-GitHub: https://github.com/nguyenthiendinh0973-max
 CV mặc định (EN): cv/CV_NguyenThienDinh_Software_Engineer.pdf
 CV tiếng Việt (VI): cv/CV_NguyenThienDinh_Software_Engineer_VI.pdf
 
