@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dinh-portfolio-v1';
+const CACHE_NAME = 'dinh-portfolio-v2';
 const OFFLINE_ASSETS = [
   './',
   './index.html',

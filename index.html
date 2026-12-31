@@ -2346,22 +2346,20 @@
       </div>
     </div>
 
-    <!-- API Key Quick Config Drawer (ẩn/hiện khi bấm icon chìa khóa) -->
+    <!-- API Key Quick Config Drawer (Tùy chọn BYOK cục bộ trên trình duyệt của bạn) -->
     <div id="apiKeyDrawer" class="hidden p-3 bg-slate-950 border-b border-slate-800 text-xs space-y-2">
       <div class="flex items-center justify-between text-slate-300 text-[11px]">
         <span class="font-semibold text-indigo-300 flex items-center gap-1">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i> Cài đặt Khóa Kết Nối
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i> Tùy chọn API Key cá nhân (BYOK)
         </span>
-        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-sky-400 hover:underline text-[10px]">Lấy Key miễn phí ↗</a>
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline text-[10px]">Lấy Key miễn phí ↗</a>
       </div>
-      <div class="space-y-1.5">
-        <input type="password" id="apiKeyAdminPassword" placeholder="Nhập mật khẩu quản trị để đổi Key..." class="w-full bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500">
-        <div class="flex gap-1.5">
-          <input type="password" id="directApiKeyInput" placeholder="Dán Gemini API Key mới vào đây..." class="flex-1 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500">
-          <button onclick="saveDirectApiKey()" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] font-medium transition-colors">Lưu</button>
-        </div>
+      <div class="flex gap-1.5">
+        <input type="password" id="directApiKeyInput" aria-label="Gemini API Key cá nhân" placeholder="Dán Gemini API Key của bạn (chỉ lưu localStorage)..." class="flex-1 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500">
+        <button type="button" onclick="saveDirectApiKey()" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] font-medium transition-colors">Lưu</button>
+        <button type="button" onclick="clearDirectApiKey()" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[11px] font-medium transition-colors">Xóa</button>
       </div>
-      <p id="apiKeyStatus" class="text-[10px] text-slate-500">Yêu cầu mật khẩu quản trị để cập nhật API Key.</p>
+      <p id="apiKeyStatus" class="text-[10px] text-slate-500">Key chỉ lưu cục bộ trong trình duyệt của bạn, không gửi về server portfolio.</p>
     </div>
 
     <!-- Messages Container -->
@@ -3046,65 +3044,50 @@
     let chatHistory = [];
     let isWaitingResponse = false;
 
-    const API_KEY_ADMIN_HASH = "6cc865f6b1126a8e0db850e4a8af6ad49adaf8ca4ca518efb83e765e2c0c0210";
-
     function toggleApiKeyInput() {
       const drawer = document.getElementById('apiKeyDrawer');
       if (drawer) {
         drawer.classList.toggle('hidden');
         if (!drawer.classList.contains('hidden')) {
-          const pwdInput = document.getElementById('apiKeyAdminPassword');
           const keyInput = document.getElementById('directApiKeyInput');
-          if (keyInput) keyInput.value = '';
-          if (pwdInput) {
-            pwdInput.value = '';
-            pwdInput.focus();
+          if (keyInput) {
+            keyInput.value = '';
+            keyInput.focus();
           }
         }
       }
     }
 
-    async function sha256Hex(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    function clearDirectApiKey() {
+      const input = document.getElementById('directApiKeyInput');
+      if (input) input.value = '';
+      DIRECT_GEMINI_KEY = '';
+      localStorage.removeItem('DINH_GEMINI_API_KEY');
+      saveDirectApiKey();
     }
 
-    async function saveDirectApiKey() {
-      const pwdInput = document.getElementById('apiKeyAdminPassword');
+    function saveDirectApiKey() {
       const input = document.getElementById('directApiKeyInput');
       const statusEl = document.getElementById('apiKeyStatus');
-      const pwd = (pwdInput?.value || '');
-
-      if (!pwd) {
-        if (statusEl) statusEl.innerHTML = '<span class="text-rose-400 font-semibold">✗ Vui lòng nhập mật khẩu quản trị.</span>';
-        if (pwdInput) pwdInput.focus();
-        return;
-      }
-
-      const pwdHash = await sha256Hex(pwd);
-      if (pwdHash !== API_KEY_ADMIN_HASH) {
-        if (statusEl) statusEl.innerHTML = '<span class="text-rose-400 font-semibold">✗ Mật khẩu không đúng! Không thể thay đổi API Key.</span>';
-        if (pwdInput) pwdInput.focus();
-        return;
-      }
-
       const val = (input?.value || '').trim();
       DIRECT_GEMINI_KEY = val;
-      localStorage.setItem('DINH_GEMINI_API_KEY', val);
-      if (pwdInput) pwdInput.value = '';
+      if (val) {
+        localStorage.setItem('DINH_GEMINI_API_KEY', val);
+      } else {
+        localStorage.removeItem('DINH_GEMINI_API_KEY');
+      }
 
       const badge = document.getElementById('chatModeBadge');
       if (val) {
-        if (statusEl) statusEl.innerHTML = '<span class="text-emerald-400 font-semibold">✓ Đã kích hoạt kết nối trực tiếp thành công!</span>';
+        if (statusEl) statusEl.innerHTML = '<span class="text-emerald-400 font-semibold">✓ Đã lưu API Key cá nhân vào trình duyệt của bạn!</span>';
         if (badge) {
-          badge.textContent = 'Gemini 2.5 Flash Live';
+          badge.textContent = 'Gemini BYOK Live';
           badge.className = 'text-[10px] font-mono font-medium px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
         }
       } else {
-        if (statusEl) statusEl.innerHTML = '<span class="text-slate-400">Đã xóa API Key. Đang dùng bộ suy luận Offline Pro.</span>';
+        if (statusEl) statusEl.innerHTML = '<span class="text-slate-400">Đã xóa API Key cục bộ. Đang dùng Trợ lý Offline / Backend.</span>';
         if (badge) {
-          badge.textContent = 'Trí tuệ Offline Pro';
+          badge.textContent = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'Online' : 'Trực tuyến';
           badge.className = 'text-[10px] font-mono font-medium px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
         }
       }
@@ -3257,7 +3240,8 @@ Phong cách: Lịch sự, rõ ràng, súc tích, không phóng đại chức dan
               headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify({
                 message: message,
-                history: chatHistory
+                history: chatHistory,
+                visitorId: localStorage.getItem('DINH_VISITOR_ID') || ''
               })
             });
             const data = await response.json();

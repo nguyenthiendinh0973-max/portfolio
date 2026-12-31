@@ -81,6 +81,10 @@ def check_html_and_i18n():
 
     assert "LIVE EXECUTION" in html and "SIMULATION" in html, "Missing Lab execution badges"
     assert "recruiterViewModal" in html, "Missing Recruiter View modal"
+    assert "API_KEY_ADMIN_HASH" not in html, "Client-side hardcoded password hash should not exist"
+
+    gs = read_text("Code.gs")
+    assert "checkRateLimit" in gs and "recordUniqueVisitor" in gs, "Missing Code.gs rate limit / visitor counter"
 
 
 def check_manifest_and_sw():

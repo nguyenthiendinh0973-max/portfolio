@@ -88,7 +88,19 @@ function recordUniqueVisitor(visitorId) {
   }
 }
 
-// Xử lý yêu cầu POST (nhận tin nhắn liên hệ hoặc câu hỏi từ frontend)
+/**
+ * Giới hạn tần suất request chống lạm dụng API bằng CacheService (server-side).
+ */
+function checkRateLimit(bucketKey, maxRequests, windowSeconds) {
+  const cache = CacheService.getScriptCache();
+  const raw = cache.get(bucketKey);
+  const count = raw ? parseInt(raw, 10) : 0;
+  if (count >= maxRequests) {
+    return false;
+  }
+  cache.put(bucketKey, String(count + 1), windowSeconds);
+  return true;
+}
 function doPost(e) {
   try {
     let requestData;
@@ -98,8 +110,29 @@ function doPost(e) {
       requestData = e.parameter;
     }
 
+// Xử lý yêu cầu POST (nhận tin nhắn liên hệ, đếm visitor hoặc câu hỏi từ frontend)
+function doPost(e) {
+  try {
+    let requestData;
+    if (e.postData && e.postData.contents) {
+      requestData = JSON.parse(e.postData.contents);
+    } else {
+      requestData = e.parameter || {};
+    }
+
+    const clientTag = String(requestData.visitorId || "anon").replace(/[^a-zA-Z0-9_\-]/g, "").slice(0, 40) || "anon";
+
     // 0. Xử lý đếm số người truy cập duy nhất (Unique Visitors)
     if (requestData.action === "visit") {
+      if (!checkRateLimit("rl_visit_" + clientTag, 30, 60)) {
+        const props = PropertiesService.getScriptProperties();
+        return createCorsResponse({
+          success: true,
+          uniqueVisitors: parseInt(props.getProperty("UNIQUE_VISITORS") || "0", 10),
+          counted: false,
+          rateLimited: true
+        });
+      }
       const stats = recordUniqueVisitor(requestData.visitorId);
       return createCorsResponse({
         success: true,
@@ -110,10 +143,16 @@ function doPost(e) {
 
     // 1. Xử lý khi nhận Form Liên hệ từ Portfolio
     if (requestData.action === "contact" || requestData.type === "contact") {
-      const name = requestData.name || "Khách liên hệ";
-      const contactInfo = requestData.email || requestData.email_or_phone || "";
-      const subject = requestData.subject || "Liên hệ từ Portfolio";
-      const message = requestData.message || "";
+      if (!checkRateLimit("rl_contact_" + clientTag, 5, 600)) {
+        return createCorsResponse({
+          success: false,
+          message: "Bạn gửi quá nhanh, vui lòng thử lại sau vài phút."
+        });
+      }
+      const name = String(requestData.name || "Khách liên hệ").slice(0, 120);
+      const contactInfo = String(requestData.email || requestData.email_or_phone || "").slice(0, 120);
+      const subject = String(requestData.subject || "Liên hệ từ Portfolio").slice(0, 150);
+      const message = String(requestData.message || "").slice(0, 2000);
 
       try {
         MailApp.sendEmail({
@@ -137,13 +176,20 @@ function doPost(e) {
       });
     }
 
-    const userMessage = requestData.message || requestData.query || "";
-    const conversationHistory = requestData.history || [];
+    const userMessage = String(requestData.message || requestData.query || "").slice(0, 1000);
+    const conversationHistory = Array.isArray(requestData.history) ? requestData.history.slice(-6) : [];
 
     if (!userMessage.trim()) {
       return createCorsResponse({
         success: false,
         reply: "Vui lòng nhập câu hỏi để trợ lý của Định hỗ trợ giải đáp nhé!"
+      });
+    }
+
+    if (!checkRateLimit("rl_chat_" + clientTag, 15, 60) || !checkRateLimit("rl_chat_global", 120, 60)) {
+      return createCorsResponse({
+        success: true,
+        reply: generateLocalFallbackAnswer(userMessage) + "\n\n*(Đang giới hạn tần suất gọi AI trực tiếp, trợ lý gửi bạn tóm tắt nhanh từ hồ sơ).* "
       });
     }
 
@@ -236,26 +282,21 @@ function getKnowledgeBaseContent() {
  */
 function callGeminiAPI(prompt, systemInstruction, history) {
   if (!GEMINI_API_KEY || GEMINI_API_KEY === "THAY_BANG_GEMINI_API_KEY_CUA_BAN") {
-    // Trả lời cục bộ thông minh nếu chưa điền API Key
     return generateLocalFallbackAnswer(prompt);
   }
 
   const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=" + GEMINI_API_KEY;
-
-  // Chuẩn bị danh sách contents gồm lịch sử hội thoại
   const contents = [];
 
-  // Ghép các lượt chat trước (nếu có)
   if (Array.isArray(history) && history.length > 0) {
     history.slice(-6).forEach(msg => {
       contents.push({
         role: msg.role === "user" ? "user" : "model",
-        parts: [{ text: msg.text }]
+        parts: [{ text: String(msg.text || "").slice(0, 1000) }]
       });
     });
   }
 
-  // Thêm câu hỏi hiện tại
   contents.push({
     role: "user",
     parts: [{ text: prompt }]
@@ -279,36 +320,46 @@ function callGeminiAPI(prompt, systemInstruction, history) {
     muteHttpExceptions: true
   };
 
-  const response = UrlFetchApp.fetch(endpoint, options);
-  const json = JSON.parse(response.getContentText());
-
-  if (json.candidates && json.candidates.length > 0 && json.candidates[0].content) {
-    return json.candidates[0].content.parts.map(p => p.text).join("\n");
-  } else if (json.error) {
-    throw new Error("Gemini API Error: " + json.error.message);
-  } else {
-    return "Không nhận được phản hồi từ mô hình AI.";
+  try {
+    const response = UrlFetchApp.fetch(endpoint, options);
+    const code = response.getResponseCode();
+    if (code === 401 || code === 403 || code === 429 || code >= 500) {
+      Logger.log("Gemini HTTP fallback status: " + code);
+      return generateLocalFallbackAnswer(prompt);
+    }
+    const json = JSON.parse(response.getContentText());
+    if (json.candidates && json.candidates.length > 0 && json.candidates[0].content) {
+      return json.candidates[0].content.parts.map(p => p.text).join("\n");
+    }
+    Logger.log("Gemini error fallback: " + (json.error ? json.error.message : "unknown"));
+    return generateLocalFallbackAnswer(prompt);
+  } catch (e) {
+    Logger.log("Gemini fetch exception: " + e.toString());
+    return generateLocalFallbackAnswer(prompt);
   }
 }
 
 /**
- * Phản hồi giả lập thông minh theo từ khóa khi người dùng chưa cấu hình API Key
+ * Phản hồi cục bộ đồng bộ với hồ sơ khi thiếu API Key hoặc hết quota
  */
 function generateLocalFallbackAnswer(query) {
-  const q = query.toLowerCase();
+  const q = String(query || "").toLowerCase();
+  if (q.includes("safevault") || q.includes("flutter") || q.includes("mobile")) {
+    return "📱 **SafeVault & Cross-platform Mobile (Flutter/Dart)**:\n- SafeVault dùng **Argon2id** dẫn xuất KEK bọc **256-bit DEK** (không lưu thô), mã hóa từng bản ghi **AES-256-GCM** trên Drift/SQLite, **120-bit Recovery Key** và sao lưu/khôi phục mã hóa cục bộ Zero-Cloud.\n- Kinh nghiệm thực tế: Flutter Web/Windows/Mobile cho EduPortal và App Thi Tiếng Anh.";
+  }
   if (q.includes("kỹ năng") || q.includes("skill") || q.includes("công nghệ")) {
-    return "Nguyễn Thiên Định thành thạo đa dạng kỹ năng: \n- **Frontend**: ReactJS, Vue.js, Tailwind CSS, JavaScript ES6+\n- **Backend**: Node.js, PHP (Laravel), C# (.NET Core), RESTful API, JWT\n- **Database**: SQL Server, MySQL (Tối ưu query, Stored Proc, Data Migration)\n- **Tự động hóa & IoT**: Google Apps Script, MQTT, WebSockets\n- **Ngoại ngữ**: Tiếng Anh TOEIC 745.";
+    return "🛠 **4 Năng lực cốt lõi của Nguyễn Thiên Định**:\n1. **Cross-platform Apps**: Flutter & Dart (Riverpod, GoRouter, Drift/SQLite), ReactJS, C# .NET (WinForms/WPF).\n2. **Backend & Database**: Node.js/Express, PHP/Laravel, JWT/SSO/RBAC, MySQL & SQL Server (+25% tốc độ truy vấn).\n3. **System Integration & Automation**: VNPay/Stripe HMAC Webhooks, ESP32/PLC qua MQTT/WebSockets/Modbus, Google Apps Script.\n4. **Deployment & Infrastructure**: Linux VPS, Nginx SSL, Codemagic CI/CD, Windows Installer, Docker cơ bản.\n• Tiếng Anh: **TOEIC 745/990 (IIG Vietnam)**.";
   }
   if (q.includes("kinh nghiệm") || q.includes("dự án") || q.includes("làm việc")) {
-    return "Định có gần 2 năm kinh nghiệm thực chiến:\n1. **Lập Trình Viên Full-Stack & Hệ Thống** (03/2024 - Hiện tại): Xây dựng dashboard nội bộ, tối ưu query tăng 25% tốc độ, tự động hóa với Google Apps Script.\n2. **Kỹ Sư Lập Trình Hệ Thống & Tự Động Hóa (Freelance)** (Từ khi nghỉ cty cũ đến Hiện nay): Tích hợp thiết bị vào hệ thống tự động, lập trình Web dashboard, ứng dụng Desktop PC (C# .NET), ứng dụng Di Động (Mobile App), giao thức MQTT/WebSockets/Modbus.\n3. **IT & Hệ Thống** (09/2022 - 05/2023): Quản trị SQL Server, mạng LAN/WAN và web.";
+    return "💼 **Kinh nghiệm làm việc của Định**:\n1. **Genius Openwide Global (01/2025 – 04/2026 • Full-time)**: EduPortal Enterprise Workspace (Flutter + Node.js + SSO/RBAC), Học Liệu & Thanh Toán (VNPay/Stripe + ESP32/MQTT), Hệ thống Thi Tiếng Anh (Audio DSP + SpeechAce AI, giảm 80% thời gian tổng hợp).\n2. **Freelance Software & System Integration (06/2023 – Hiện nay)**: ESP32/PLC MQTT/Modbus, C# .NET Desktop, Web Dashboard & SQL Tuning (+25%).\n3. **Thực tập sinh (06/2024 – 10/2024)** tại TT GDNN Lái xe Chiến Thắng.";
   }
-  if (q.includes("học vấn") || q.includes("trường") || q.includes("bằng")) {
-    return "Định tốt nghiệp **Kỹ Sư Kỹ Thuật Phần Mềm** tại Trường Đại Học Kỹ Thuật - Công Nghệ Cần Thơ (loại Khá, Đồ án tốt nghiệp đạt 9.0 điểm) cùng chứng chỉ tiếng Anh **TOEIC 745**.";
+  if (q.includes("học vấn") || q.includes("trường") || q.includes("bằng") || q.includes("toeic")) {
+    return "🎓 Định tốt nghiệp **Kỹ sư Kỹ thuật Phần mềm** tại **Đại học Kỹ thuật - Công nghệ Cần Thơ (CTUT, 2019–2024, loại Khá)** và đạt **TOEIC 745/990 (IIG Vietnam)**.";
   }
   if (q.includes("liên hệ") || q.includes("sđt") || q.includes("email") || q.includes("ở đâu")) {
-    return "Bạn có thể liên hệ với Định qua:\n- 📱 SĐT: **0854 243 828**\n- ✉ Email: **nguyenthiendinh.dev@gmail.com**\n- 📍 Khu vực: Ninh Kiều, TP. Cần Thơ.";
+    return "📞 Bạn có thể liên hệ trực tiếp với Định qua:\n- 📱 SĐT / Zalo: **0854 243 828**\n- ✉ Email: **nguyenthiendinh.dev@gmail.com**\n- 💻 GitHub: **github.com/nguyenthiendinh0973-max**\n- 📍 Ninh Kiều, TP. Cần Thơ.";
   }
-  return "Xin chào! Mình là **Trợ lý AI của Nguyễn Thiên Định**. Bạn có thể hỏi mình về Kỹ năng chuyên môn, Kinh nghiệm làm việc, Kiến trúc các dự án (SafeVault, EduPortal, IoT) hay thông tin liên hệ của Định nhé!";
+  return "Xin chào! Mình là **Trợ lý AI của Nguyễn Thiên Định** (Software Engineer — Application Development & System Integration). Bạn có thể hỏi mình về Kỹ năng, Kinh nghiệm, SafeVault, hoặc thông tin liên hệ của Định nhé!";
 }
 
 /**
