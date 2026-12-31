@@ -2321,10 +2321,10 @@
         </div>
         <div>
           <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
-            Nguyễn Thiên Định
+            <span data-i18n="chat_title">Trợ lý của Định</span>
             <span id="chatModeBadge" class="text-[10px] font-mono font-medium px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="chat_online">Trực tuyến</span>
           </h4>
-          <p class="text-[11px] text-slate-400" data-i18n="chat_sub">Trao đổi dự án, kỹ thuật & giải pháp phần mềm</p>
+          <p class="text-[11px] text-slate-400" data-i18n="chat_sub">Trợ lý hồ sơ • Giải đáp về kỹ năng, dự án &amp; liên hệ của Định</p>
         </div>
       </div>
       <div class="flex items-center gap-1">
@@ -2363,8 +2363,8 @@
           AI
         </div>
         <div class="bg-slate-800 border border-slate-700/80 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 max-w-[85%] space-y-2">
-          <p data-i18n="chat_welcome_1">Chào bạn! Mình là <strong>Nguyễn Thiên Định</strong>.</p>
-          <p data-i18n="chat_welcome_2">Rất vui được kết nối với bạn. Bạn có thể tìm hiểu thêm về các dự án tự do, kỹ thuật phần cứng/tự động hóa, web, app PC, mobile hay kinh nghiệm làm việc của mình qua các câu hỏi dưới đây nhé:</p>
+          <p data-i18n="chat_welcome_1">Xin chào! Mình là <strong>Trợ lý AI của Nguyễn Thiên Định</strong>.</p>
+          <p data-i18n="chat_welcome_2">Mình có thể hỗ trợ bạn tìm hiểu nhanh về năng lực, kinh nghiệm làm việc, kiến trúc các dự án (SafeVault, EduPortal, IoT) và thông tin liên hệ của Định:</p>
         </div>
       </div>
 
@@ -2398,7 +2398,7 @@
         </button>
       </form>
       <div class="mt-2 flex items-center justify-between text-[10px] text-slate-500 px-1">
-        <span id="chatEngineLabel" data-i18n="chat_footer">Kênh phản hồi trực tiếp • Nguyễn Thiên Định</span>
+        <span id="chatEngineLabel" data-i18n="chat_footer">Trợ lý AI Portfolio • Nguyễn Thiên Định</span>
         <button onclick="clearChatHistory()" class="hover:text-slate-400" data-i18n="chat_clear">Xóa lịch sử</button>
       </div>
     </div>
@@ -3137,11 +3137,14 @@
     function clearChatHistory() {
       chatHistory = [];
       const container = document.getElementById('chatMessages');
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       container.innerHTML = `
         <div class="flex items-start gap-2.5">
-          <div class="w-6 h-6 rounded-lg bg-indigo-600 flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white mt-0.5">Đ</div>
+          <div class="w-6 h-6 rounded-lg bg-indigo-600 flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white mt-0.5">AI</div>
           <div class="bg-slate-800 border border-slate-700/80 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 max-w-[85%]">
-            Lịch sử trò chuyện đã được làm mới. Bạn có câu hỏi nào khác về dự án tự do, kỹ thuật phần cứng, app mobile/desktop hay ERP của Định không?
+            ${isEn
+              ? "Chat history cleared. Feel free to ask me anything about Dinh's projects, technical stack, architecture, or contact details!"
+              : "Lịch sử trò chuyện đã được làm mới. Bạn cần mình hỗ trợ tra cứu thêm thông tin nào về kỹ năng, dự án hay liên hệ của Định không?"}
           </div>
         </div>
       `;
@@ -3166,11 +3169,11 @@
         parts: [{ text: promptText }]
       });
 
-      const systemInstruction = `Bạn chính là Nguyễn Thiên Định (Software Engineer — Application Development & System Integration).
-Hãy trả lời trực tiếp với tư cách là Định, xưng "mình" hoặc "Định" (gọi người hỏi là "bạn" hoặc "quý anh/chị").
-TUYỆT ĐỐI KHÔNG xưng là "AI", "trợ lý ảo", "mô hình ngôn ngữ" hay nhắc đến từ "AI".
+      const systemInstruction = `Bạn là Trợ lý AI chính thức trên Portfolio của Nguyễn Thiên Định (Software Engineer — Application Development & System Integration).
+Hãy trả lời minh bạch với tư cách là Trợ lý của Định (xưng "mình" hoặc "trợ lý của Định", gọi anh ấy là "anh Định" hoặc "Định", gọi người hỏi là "bạn" hoặc "anh/chị").
+KHÔNG đóng giả làm chính Nguyễn Thiên Định. Nếu câu hỏi vượt ngoài dữ liệu hồ sơ hoặc cần trao đổi trực tiếp về công việc/phỏng vấn, hãy mời người dùng liên hệ trực tiếp với Định.
 
-Thông tin thực tế đã xác minh của bạn:
+Thông tin thực tế đã xác minh của Nguyễn Thiên Định:
 - Định danh: Software Engineer — Application Development & System Integration (Phát triển Ứng dụng Đa nền tảng & Tích hợp Hệ thống).
 - Thông điệp cốt lõi: Xây dựng ứng dụng đa nền tảng, phát triển hệ thống Backend và tích hợp các giải pháp phần cứng, dữ liệu và hạ tầng.
 - 4 Năng lực cốt lõi: (1) Cross-platform Application Development, (2) Backend & Database Engineering, (3) System Integration & Automation, (4) Deployment & Infrastructure.
@@ -3184,7 +3187,7 @@ Thông tin thực tế đã xác minh của bạn:
 - Thực tập sinh (06/2024–10/2024) tại TT GDNN Đào tạo & Sát hạch Lái xe Chiến Thắng: Module quản lý học viên/lịch thi/báo cáo, tối ưu MySQL, QA/QC, Git PR.
 - Dự án Mobile nổi bật: SafeVault (Flutter, Dart, Riverpod, GoRouter, Drift/SQLite): Master Password qua Argon2id sinh KEK bọc 256-bit DEK (không lưu thô), 120-bit Recovery Key độc lập hỗ trợ mất/đổi thiết bị kèm backup mã hóa cục bộ Zero-Cloud, AES-256-GCM từng bản ghi, sinh trắc học Keystore/Keychain, tự xóa clipboard, chống chụp màn hình; đã kiểm thử từ chối sai mật khẩu/MAC fail và khôi phục trên máy sạch.
 - Liên hệ: SĐT/Zalo: 0854 243 828, Email: nguyenthiendinh.dev@gmail.com, GitHub: https://github.com/nguyenthiendinh0973-max, Ninh Kiều, Cần Thơ.
-Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại chức danh Senior/Expert, trả lời rõ độ sâu kỹ thuật và trung thực về phạm vi đã làm.`;
+Phong cách: Lịch sự, rõ ràng, súc tích, không phóng đại chức danh Senior/Expert, giải thích trung thực độ sâu kỹ thuật của Định.`;
 
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -3334,10 +3337,10 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
                "• Triển khai công cụ **Data Migration** SQL Server ↔ MySQL và tự động hóa đồng bộ Google Sheets ↔ SQL qua Google Apps Script.";
       }
 
-      return "Chào bạn! Mình là Nguyễn Thiên Định (Software Engineer | Mobile · Full-stack · IoT & System Integration). Bạn có thể hỏi về:\n" +
-             "1. **Mobile Development & SafeVault**: Flutter, Dart, Riverpod, Drift, Argon2id, AES-256-GCM.\n" +
-             "2. **Full-stack & Backend**: Node.js, Laravel, C# .NET, ReactJS, MySQL/SQL Server, VNPay/Stripe.\n" +
-             "3. **IoT & System Integration**: ESP32, PLC, MQTT, WebSockets, Modbus.\n" +
+      return "Xin chào! Mình là **Trợ lý AI của Nguyễn Thiên Định** (Software Engineer — Application Development & System Integration). Bạn có thể hỏi mình về hồ sơ của Định:\n" +
+             "1. **Cross-platform & SafeVault**: Flutter, Dart, Riverpod, Drift, Argon2id, AES-256-GCM.\n" +
+             "2. **Backend & Database**: Node.js, Laravel, C# .NET, ReactJS, MySQL/SQL Server (+25% tuning), VNPay/Stripe.\n" +
+             "3. **System Integration & IoT**: ESP32, PLC, MQTT, WebSockets, Modbus, Google Apps Script.\n" +
              "4. **Kinh nghiệm & Liên hệ**: Full-time (01/2025–04/2026), Freelance (06/2023–Hiện nay), Thực tập (06/2024–10/2024).";
     }
 
@@ -3376,7 +3379,7 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
       typingDiv.id = id;
       typingDiv.className = "flex items-start gap-2.5";
       typingDiv.innerHTML = `
-        <div class="w-6 h-6 rounded-lg bg-indigo-600 flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white mt-0.5">Đ</div>
+        <div class="w-6 h-6 rounded-lg bg-indigo-600 flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white mt-0.5">AI</div>
         <div class="bg-slate-800 border border-slate-700/80 rounded-2xl rounded-tl-sm px-4 py-3 text-slate-400 flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>
           <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]"></span>
@@ -4854,16 +4857,17 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         slide_nav_4_h: "5. Liên Hệ & Hợp Tác",
         slide_nav_4_s: "0854 243 828 • Email",
         slide_sidebar_cta: "Nhắn tin với Định",
+        chat_title: "Trợ lý của Định",
         chat_online: "Trực tuyến",
-        chat_sub: "Trao đổi dự án, kỹ thuật & giải pháp phần mềm",
-        chat_ph: "Nhập câu hỏi về kỹ năng, kinh nghiệm...",
-        chat_footer: "Kênh phản hồi trực tiếp • Nguyễn Thiên Định",
+        chat_sub: "Trợ lý hồ sơ • Giải đáp kỹ năng, dự án & liên hệ của Định",
+        chat_ph: "Hỏi trợ lý về kỹ năng, dự án, liên hệ của Định...",
+        chat_footer: "Trợ lý AI Portfolio • Nguyễn Thiên Định",
         chat_clear: "Xóa lịch sử",
         chat_pill_1: "⚡ Kỹ năng chính?",
         chat_pill_2: "💼 Kinh nghiệm dự án?",
         chat_pill_3: "📞 Thông tin liên hệ?",
-        chat_welcome_1: "Chào bạn! Mình là <strong>Nguyễn Thiên Định</strong>.",
-        chat_welcome_2: "Rất vui được kết nối với bạn. Bạn có thể hỏi về ứng dụng Mobile (SafeVault, Flutter), hệ thống Full-stack/Backend, giải pháp IoT/phần cứng hoặc kinh nghiệm làm việc của mình nhé:",
+        chat_welcome_1: "Xin chào! Mình là <strong>Trợ lý AI của Nguyễn Thiên Định</strong>.",
+        chat_welcome_2: "Mình có thể hỗ trợ bạn tìm hiểu nhanh về năng lực, kinh nghiệm làm việc, kiến trúc các dự án (SafeVault, EduPortal, IoT) và thông tin liên hệ của Định:",
         slide_s0_badge: '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i> CTUT 2019–2024 • TOEIC 745',
         slide_s0_title: 'Software Engineer <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">Nguyễn Thiên Định</span>',
         slide_s0_desc: 'Xây dựng sản phẩm phần mềm thực tế: <strong class="text-white">Mobile Development (Flutter/Dart)</strong>, <strong class="text-white">Backend &amp; Full-stack (Node.js, Laravel, C# .NET, ReactJS)</strong> và <strong class="text-white">IoT &amp; System Integration (ESP32, PLC, MQTT, Modbus)</strong>.',
@@ -5174,16 +5178,17 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         slide_nav_4_h: "5. Contact & Connect",
         slide_nav_4_s: "0854 243 828 • Email",
         slide_sidebar_cta: "Chat with Dinh",
+        chat_title: "Dinh's Assistant",
         chat_online: "Online",
-        chat_sub: "Consulting on projects, engineering & software solutions",
-        chat_ph: "Ask about skills, projects, experience...",
-        chat_footer: "Direct response channel • Nguyen Thien Dinh",
+        chat_sub: "Portfolio Assistant • Skills, projects & contact info",
+        chat_ph: "Ask about Dinh's skills, projects, experience...",
+        chat_footer: "AI Portfolio Assistant • Nguyen Thien Dinh",
         chat_clear: "Clear history",
         chat_pill_1: "⚡ Core Skills?",
         chat_pill_2: "💼 Project Experience?",
         chat_pill_3: "📞 Contact Info?",
-        chat_welcome_1: "Hello! I am <strong>Nguyen Thien Dinh</strong>.",
-        chat_welcome_2: "Glad to connect with you. Feel free to ask about my Mobile apps (SafeVault, Flutter), Full-stack/Backend systems, IoT hardware integrations, or work experience:",
+        chat_welcome_1: "Hello! I am <strong>Nguyen Thien Dinh's AI Assistant</strong>.",
+        chat_welcome_2: "I can help you quickly explore Dinh's technical stack, work experience, project architectures (SafeVault, EduPortal, IoT), and contact details:",
         slide_s0_badge: '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i> CTUT 2019–2024 • TOEIC 745',
         slide_s0_title: 'Software Engineer <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">Nguyen Thien Dinh</span>',
         slide_s0_desc: 'Building practical software products: <strong class="text-white">Mobile Development (Flutter/Dart)</strong>, <strong class="text-white">Backend &amp; Full-stack (Node.js, Laravel, C# .NET, ReactJS)</strong>, and <strong class="text-white">IoT &amp; System Integration (ESP32, PLC, MQTT, Modbus)</strong>.',

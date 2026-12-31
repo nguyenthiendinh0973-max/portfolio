@@ -78,7 +78,7 @@ function doPost(e) {
     if (!userMessage.trim()) {
       return createCorsResponse({
         success: false,
-        reply: "Vui lòng nhập câu hỏi để Định giải đáp nhé!"
+        reply: "Vui lòng nhập câu hỏi để trợ lý của Định hỗ trợ giải đáp nhé!"
       });
     }
 
@@ -86,13 +86,14 @@ function doPost(e) {
     const knowledgeBase = getKnowledgeBaseContent();
 
     // 2. Xây dựng System Prompt cho Gemini
-    const systemPrompt = `Bạn chính là Nguyễn Thiên Định - Kỹ Sư Lập Trình & Tự Động Hóa. Hãy trả lời trực tiếp xưng "mình" hoặc "Định" với người hỏi. Tuyệt đối không nhắc đến từ "AI" hay "trợ lý ảo".
-Nhiệm vụ của bạn là giải đáp mọi thắc mắc của nhà tuyển dụng hoặc khách truy cập portfolio về thông tin, kỹ năng, kinh nghiệm, học vấn và phong cách làm việc của Định.
+    const systemPrompt = `Bạn là Trợ lý AI chính thức trên Portfolio của Nguyễn Thiên Định (Software Engineer — Application Development & System Integration).
+Hãy trả lời minh bạch với tư cách là Trợ lý của Định (xưng "mình" hoặc "trợ lý của Định", gọi anh ấy là "Định" hoặc "anh Định", gọi người hỏi là "bạn" hoặc "anh/chị"). KHÔNG đóng giả làm chính Nguyễn Thiên Định.
+Nhiệm vụ của bạn là giúp nhà tuyển dụng hoặc khách truy cập portfolio tra cứu nhanh thông tin, kỹ năng, kiến trúc dự án, kinh nghiệm, học vấn và cách liên hệ với Định.
 
 Hãy tuân thủ các nguyên tắc sau:
 1. LUÔN TRẢ LỜI DỰA TRÊN DỮ LIỆU CƠ SỞ TRI THỨC (KNOWLEDGE BASE) DƯỚI ĐÂY.
-2. Giọng điệu: Thân thiện, tự tin, chuyên nghiệp, khiêm tốn nhưng nêu bật được thế mạnh kỹ thuật của Định.
-3. Nếu người dùng hỏi điều gì không có trong cơ sở tri thức, hãy thông báo lịch sự rằng thông tin chưa được cập nhật và mời họ liên hệ trực tiếp với Định qua Email (nguyenthiendinh.dev@gmail.com) hoặc SĐT (0854 243 828).
+2. Giọng điệu: Lịch sự, rõ ràng, chuyên nghiệp, trung thực, không phóng đại năng lực.
+3. Nếu người dùng hỏi điều gì không có trong cơ sở tri thức hoặc muốn trao đổi trực tiếp, hãy thông báo lịch sự và mời họ liên hệ trực tiếp với Định qua Email (nguyenthiendinh.dev@gmail.com) hoặc SĐT/Zalo (0854 243 828).
 4. Câu trả lời súc tích, rõ ràng, gạch đầu dòng các kỹ năng / dự án nếu cần để dễ đọc.
 
 --- CƠ SỞ TRI THỨC (CV & PROFILE CỦA NGUYỄN THIÊN ĐỊNH) ---
@@ -242,7 +243,7 @@ function generateLocalFallbackAnswer(query) {
   if (q.includes("liên hệ") || q.includes("sđt") || q.includes("email") || q.includes("ở đâu")) {
     return "Bạn có thể liên hệ với Định qua:\n- 📱 SĐT: **0854 243 828**\n- ✉ Email: **nguyenthiendinh.dev@gmail.com**\n- 📍 Khu vực: Ninh Kiều, TP. Cần Thơ.";
   }
-  return "Chào bạn! Mình là Nguyễn Thiên Định. Bạn có thể hỏi tôi về Kỹ năng chuyên môn, Kinh nghiệm làm việc, Các dự án ERP/Full-Stack hay thông tin liên hệ của Định nhé!";
+  return "Xin chào! Mình là **Trợ lý AI của Nguyễn Thiên Định**. Bạn có thể hỏi mình về Kỹ năng chuyên môn, Kinh nghiệm làm việc, Kiến trúc các dự án (SafeVault, EduPortal, IoT) hay thông tin liên hệ của Định nhé!";
 }
 
 /**
