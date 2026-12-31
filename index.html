@@ -761,6 +761,10 @@
               <span class="text-slate-400 font-sans" data-i18n="card_cv_label">Hồ sơ mặc định (ATS):</span>
               <span class="font-bold text-indigo-300 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-700/60" data-i18n="card_cv_val">Unified Software Engineer</span>
             </div>
+            <div class="flex justify-between items-center py-1">
+              <span class="text-slate-400 font-sans" data-i18n="card_visitors_label">Người truy cập (Unique):</span>
+              <span id="cardUniqueVisitorCount" class="font-semibold text-sky-300" title="Đếm theo từng người truy cập duy nhất, không tính lặp lượt tải lại">—</span>
+            </div>
           </div>
 
           <!-- Four Core Competencies -->
@@ -1738,9 +1742,14 @@
   <!-- FOOTER -->
   <footer class="pt-10 pb-24 sm:pb-10 border-t border-slate-800/80 bg-[#05070e]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div class="flex items-center space-x-2.5">
+      <div class="flex items-center space-x-2.5 flex-wrap justify-center">
         <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-sky-500 flex items-center justify-center font-mono font-bold text-white text-xs">Đ</span>
         <span class="text-xs text-slate-400" data-i18n="footer_rights">© 2026 <strong>Nguyễn Thiên Định</strong>. All rights reserved.</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-sky-300" title="Số người truy cập duy nhất (không tính lặp lượt tải lại)">
+          <i data-lucide="users" class="w-3 h-3 text-sky-400"></i>
+          <span data-i18n="footer_visitors_lbl">Người truy cập:</span>
+          <strong id="footerUniqueVisitorCount" class="text-white">—</strong>
+        </span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
         <a href="#about" class="hover:text-indigo-400 transition-colors" data-i18n="footer_top">Về đầu trang</a>
@@ -4631,6 +4640,8 @@ Phong cách: Lịch sự, rõ ràng, súc tích, không phóng đại chức dan
         card_in_label: "Thực tập kỹ thuật:",
         card_cv_label: "Hồ sơ mặc định (ATS):",
         card_cv_val: "App Dev &amp; Integration",
+        card_visitors_label: "Người truy cập (Unique):",
+        footer_visitors_lbl: "Người truy cập:",
         card_core_stack: "4 Năng Lực Cốt Lõi",
         card_explore_roles: "Lọc năng lực theo vị trí tuyển dụng ↓",
         stat_projects: "Dự Án &amp; Sản Phẩm Thực Tế",
@@ -4952,6 +4963,8 @@ Phong cách: Lịch sự, rõ ràng, súc tích, không phóng đại chức dan
         card_in_label: "Previous Internship:",
         card_cv_label: "Default Resume (ATS):",
         card_cv_val: "App Dev &amp; Integration",
+        card_visitors_label: "Unique Visitors:",
+        footer_visitors_lbl: "Unique Visitors:",
         card_core_stack: "4 Core Competencies",
         card_explore_roles: "Explore Expertise by Job Role ↓",
         stat_projects: "Delivered Projects &amp; Products",
@@ -5359,6 +5372,49 @@ Phong cách: Lịch sự, rõ ràng, súc tích, không phóng đại chức dan
       setLanguage(currentLang);
     }
 
+    function renderUniqueVisitorCount(count) {
+      if (typeof count !== 'number' || Number.isNaN(count) || count < 0) return;
+      const formatted = count.toLocaleString();
+      const cardEl = document.getElementById('cardUniqueVisitorCount');
+      const footerEl = document.getElementById('footerUniqueVisitorCount');
+      if (cardEl) cardEl.textContent = formatted;
+      if (footerEl) footerEl.textContent = formatted;
+    }
+
+    async function trackUniqueVisitor() {
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.trim()) return;
+      if (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent || '')) return;
+
+      const cached = parseInt(localStorage.getItem('DINH_UNIQUE_VISITORS_CACHE') || '', 10);
+      if (!Number.isNaN(cached) && cached > 0) {
+        renderUniqueVisitorCount(cached);
+      }
+
+      let visitorId = localStorage.getItem('DINH_VISITOR_ID');
+      if (!visitorId) {
+        visitorId = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+          ? crypto.randomUUID()
+          : ('v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10));
+        localStorage.setItem('DINH_VISITOR_ID', visitorId);
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'visit', visitorId })
+        });
+        if (!res.ok) return;
+        const data = await res.json().catch(() => null);
+        if (data && typeof data.uniqueVisitors === 'number') {
+          localStorage.setItem('DINH_UNIQUE_VISITORS_CACHE', String(data.uniqueVisitors));
+          renderUniqueVisitorCount(data.uniqueVisitors);
+        }
+      } catch (_) {
+        // Giữ nguyên trạng thái cache hoặc '—' nếu offline / chưa redeploy Apps Script
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       applyInitialThemeAndLang();
       switchExpertiseRole('mobile');
@@ -5378,6 +5434,7 @@ Phong cách: Lịch sự, rõ ràng, súc tích, không phóng đại chức dan
       initStatCounters();
       initSkillBars();
       initBackToTop();
+      trackUniqueVisitor();
 
       if (DIRECT_GEMINI_KEY) {
         const badge = document.getElementById('chatModeBadge');

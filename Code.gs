@@ -24,13 +24,68 @@
 const GEMINI_API_KEY = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "";
 const DRIVE_FILE_ID = ""; // Điền ID file text trên Google Drive nếu muốn cập nhật thông tin động từ Drive
 
-// Xử lý yêu cầu GET (phục vụ kiểm tra kết nối)
+// Xử lý yêu cầu GET (phục vụ kiểm tra kết nối & đọc số người truy cập)
 function doGet(e) {
+  const props = PropertiesService.getScriptProperties();
+  const uniqueVisitors = parseInt(props.getProperty("UNIQUE_VISITORS") || "0", 10);
   return ContentService.createTextOutput(JSON.stringify({
     status: "online",
-    message: "Google Apps Script Chatbot API Nguyễn Thiên Định đang hoạt động!",
+    message: "Google Apps Script API Nguyễn Thiên Định đang hoạt động!",
+    uniqueVisitors: uniqueVisitors,
     timestamp: new Date().toISOString()
   })).setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Đếm số người truy cập duy nhất (Unique Visitors) theo visitorId, không đếm lặp lượt tải lại.
+ * Lưu danh sách hash 10 ký tự phân mảnh theo bucket (< 5KB/property) để không vượt giới hạn 9KB của ScriptProperties.
+ */
+function recordUniqueVisitor(visitorId) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    let uniqueCount = parseInt(props.getProperty("UNIQUE_VISITORS") || "0", 10);
+    const cleanId = String(visitorId || "").trim().slice(0, 64);
+    if (!cleanId) {
+      return { uniqueVisitors: uniqueCount, counted: false };
+    }
+
+    const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, cleanId);
+    const token = digest.slice(0, 5).map(function(b) {
+      return ("0" + ((b + 256) % 256).toString(16)).slice(-2);
+    }).join("");
+
+    const bucketCount = Math.max(1, parseInt(props.getProperty("VISITOR_BUCKET_COUNT") || "1", 10));
+    let seen = false;
+    let targetBucketIdx = bucketCount - 1;
+
+    for (let i = 0; i < bucketCount; i++) {
+      const bucketStr = props.getProperty("VISITOR_BUCKET_" + i) || "";
+      if (("," + bucketStr + ",").indexOf("," + token + ",") !== -1) {
+        seen = true;
+        break;
+      }
+      if (i === bucketCount - 1 && bucketStr.length >= 4400) {
+        targetBucketIdx = bucketCount;
+      }
+    }
+
+    if (!seen) {
+      const key = "VISITOR_BUCKET_" + targetBucketIdx;
+      const prev = props.getProperty(key) || "";
+      props.setProperty(key, prev ? (prev + "," + token) : token);
+      if (targetBucketIdx >= bucketCount) {
+        props.setProperty("VISITOR_BUCKET_COUNT", String(targetBucketIdx + 1));
+      }
+      uniqueCount += 1;
+      props.setProperty("UNIQUE_VISITORS", String(uniqueCount));
+    }
+
+    return { uniqueVisitors: uniqueCount, counted: !seen };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // Xử lý yêu cầu POST (nhận tin nhắn liên hệ hoặc câu hỏi từ frontend)
@@ -41,6 +96,16 @@ function doPost(e) {
       requestData = JSON.parse(e.postData.contents);
     } else {
       requestData = e.parameter;
+    }
+
+    // 0. Xử lý đếm số người truy cập duy nhất (Unique Visitors)
+    if (requestData.action === "visit") {
+      const stats = recordUniqueVisitor(requestData.visitorId);
+      return createCorsResponse({
+        success: true,
+        uniqueVisitors: stats.uniqueVisitors,
+        counted: stats.counted
+      });
     }
 
     // 1. Xử lý khi nhận Form Liên hệ từ Portfolio
