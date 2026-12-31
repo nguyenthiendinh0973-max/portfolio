@@ -2226,11 +2226,14 @@
         </span>
         <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-sky-400 hover:underline text-[10px]">Lấy Key miễn phí ↗</a>
       </div>
-      <div class="flex gap-1.5">
-        <input type="password" id="directApiKeyInput" placeholder="Dán Gemini API Key vào đây..." class="flex-1 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500">
-        <button onclick="saveDirectApiKey()" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] font-medium transition-colors">Lưu</button>
+      <div class="space-y-1.5">
+        <input type="password" id="apiKeyAdminPassword" placeholder="Nhập mật khẩu quản trị để đổi Key..." class="w-full bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500">
+        <div class="flex gap-1.5">
+          <input type="password" id="directApiKeyInput" placeholder="Dán Gemini API Key mới vào đây..." class="flex-1 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500">
+          <button onclick="saveDirectApiKey()" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] font-medium transition-colors">Lưu</button>
+        </div>
       </div>
-      <p id="apiKeyStatus" class="text-[10px] text-slate-500">Cấu hình khóa kết nối bảo mật trực tiếp.</p>
+      <p id="apiKeyStatus" class="text-[10px] text-slate-500">Yêu cầu mật khẩu quản trị để cập nhật API Key.</p>
     </div>
 
     <!-- Messages Container -->
@@ -2801,27 +2804,54 @@
     let chatHistory = [];
     let isWaitingResponse = false;
 
+    const API_KEY_ADMIN_HASH = "6cc865f6b1126a8e0db850e4a8af6ad49adaf8ca4ca518efb83e765e2c0c0210";
+
     function toggleApiKeyInput() {
       const drawer = document.getElementById('apiKeyDrawer');
       if (drawer) {
         drawer.classList.toggle('hidden');
         if (!drawer.classList.contains('hidden')) {
-          const input = document.getElementById('directApiKeyInput');
-          if (input) {
-            input.value = DIRECT_GEMINI_KEY;
-            input.focus();
+          const pwdInput = document.getElementById('apiKeyAdminPassword');
+          const keyInput = document.getElementById('directApiKeyInput');
+          if (keyInput) keyInput.value = '';
+          if (pwdInput) {
+            pwdInput.value = '';
+            pwdInput.focus();
           }
         }
       }
     }
 
-    function saveDirectApiKey() {
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function saveDirectApiKey() {
+      const pwdInput = document.getElementById('apiKeyAdminPassword');
       const input = document.getElementById('directApiKeyInput');
+      const statusEl = document.getElementById('apiKeyStatus');
+      const pwd = (pwdInput?.value || '');
+
+      if (!pwd) {
+        if (statusEl) statusEl.innerHTML = '<span class="text-rose-400 font-semibold">✗ Vui lòng nhập mật khẩu quản trị.</span>';
+        if (pwdInput) pwdInput.focus();
+        return;
+      }
+
+      const pwdHash = await sha256Hex(pwd);
+      if (pwdHash !== API_KEY_ADMIN_HASH) {
+        if (statusEl) statusEl.innerHTML = '<span class="text-rose-400 font-semibold">✗ Mật khẩu không đúng! Không thể thay đổi API Key.</span>';
+        if (pwdInput) pwdInput.focus();
+        return;
+      }
+
       const val = (input?.value || '').trim();
       DIRECT_GEMINI_KEY = val;
       localStorage.setItem('DINH_GEMINI_API_KEY', val);
+      if (pwdInput) pwdInput.value = '';
 
-      const statusEl = document.getElementById('apiKeyStatus');
       const badge = document.getElementById('chatModeBadge');
       if (val) {
         if (statusEl) statusEl.innerHTML = '<span class="text-emerald-400 font-semibold">✓ Đã kích hoạt kết nối trực tiếp thành công!</span>';
