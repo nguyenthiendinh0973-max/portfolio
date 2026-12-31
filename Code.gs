@@ -19,8 +19,9 @@
  * 6. Copy URL Web App nhận được và dán vào biến `APPS_SCRIPT_URL` trong file index.html!
  */
 
-// CẤU HÌNH API KEY VÀ FILE KNOWLEDGE BASE TRÊN GOOGLE DRIVE
-const GEMINI_API_KEY = "AQ.Ab8RN6JBt6p_HNbjuU7XhfpAfhD0VrhR3FApxLg0LWpaqDZg9Q"; 
+// CẤU HÌNH API KEY BẢO MẬT QUA SCRIPT PROPERTIES (KHÔNG HARDCODE KEY TRONG MÃ NGUỒN)
+// Vào Project Settings -> Script Properties -> Thêm key GEMINI_API_KEY
+const GEMINI_API_KEY = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "";
 const DRIVE_FILE_ID = ""; // Điền ID file text trên Google Drive nếu muốn cập nhật thông tin động từ Drive
 
 // Xử lý yêu cầu GET (phục vụ kiểm tra kết nối)

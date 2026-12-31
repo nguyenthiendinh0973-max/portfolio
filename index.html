@@ -11,6 +11,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#080c16">
   <link rel="canonical" href="https://nguyenthiendinh0973-max.github.io/portfolio/">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="alternate" hreflang="vi" href="https://nguyenthiendinh0973-max.github.io/portfolio/">
   <link rel="alternate" hreflang="en" href="https://nguyenthiendinh0973-max.github.io/portfolio/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080c16'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='32' fill='%23ffffff'%3E%C4%90%3C/text%3E%3C/svg%3E">
@@ -172,14 +173,46 @@
       box-shadow: none !important;
     }
 
-    dialog#projectDetailModal::backdrop {
-      background: rgba(2, 6, 23, 0.78);
+    dialog#projectDetailModal::backdrop,
+    dialog#recruiterViewModal::backdrop {
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(6px);
     }
-    html.light dialog#projectDetailModal {
+    html.light dialog#projectDetailModal,
+    html.light dialog#recruiterViewModal {
       background-color: #ffffff !important;
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
+    }
+    .lab-badge-live {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700; font-family: "JetBrains Mono", monospace;
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .lab-badge-sim {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700; font-family: "JetBrains Mono", monospace;
+      background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .lab-guide-box {
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    html.light .lab-guide-box {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    html.light .lab-badge-live {
+      background: #ecfdf5; color: #047857; border-color: #a7f3d0;
+    }
+    html.light .lab-badge-sim {
+      background: #fffbeb; color: #b45309; border-color: #fde68a;
     }
     
     @keyframes pulse-slow {
@@ -546,6 +579,12 @@
           <i data-lucide="moon" id="themeMoonIcon" class="w-4 h-4 text-slate-300"></i>
         </button>
 
+        <!-- Recruiter Quick View Shortcut -->
+        <button type="button" onclick="openRecruiterView()" id="navRecruiterBtn" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition-all" title="Tóm tắt 1 trang cho Nhà tuyển dụng">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btn_recruiter_view">Recruiter View</span>
+        </button>
+
         <!-- Slide Mode Shortcut -->
         <button onclick="toggleSlideDeckMode()" id="slideDeckToggleBtn" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/[0.08] transition-all" title="Bật chế độ trình chiếu Slide">
           <i data-lucide="presentation" class="w-4 h-4 text-indigo-400"></i>
@@ -574,6 +613,10 @@
       <a href="#skills" onclick="document.getElementById('mobileNavMenu').classList.add('hidden')" class="block px-3 py-2 rounded-lg hover:bg-white/[0.06] hover:text-white" data-i18n="nav_skills">Kỹ năng</a>
       <a href="#experience" onclick="document.getElementById('mobileNavMenu').classList.add('hidden')" class="block px-3 py-2 rounded-lg hover:bg-white/[0.06] hover:text-white" data-i18n="nav_experience">Kinh nghiệm</a>
       <a href="#contact" onclick="document.getElementById('mobileNavMenu').classList.add('hidden')" class="block px-3 py-2 rounded-lg hover:bg-white/[0.06] hover:text-white" data-i18n="nav_contact">Liên hệ</a>
+      <button type="button" onclick="openRecruiterView(); document.getElementById('mobileNavMenu').classList.add('hidden')" class="w-full text-left px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center gap-2 sm:hidden">
+        <i data-lucide="briefcase" class="w-4 h-4"></i>
+        <span data-i18n="btn_recruiter_view">Recruiter View</span>
+      </button>
       <button onclick="toggleSlideDeckMode(); document.getElementById('mobileNavMenu').classList.add('hidden')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] text-indigo-300 flex items-center gap-2 sm:hidden">
         <i data-lucide="presentation" class="w-4 h-4"></i>
         <span data-i18n="slide_mode">Slide Show</span>
@@ -642,6 +685,10 @@
             <i data-lucide="download" class="w-4 h-4"></i>
             <span data-i18n="btn_download_cv">Tải CV (PDF)</span>
           </a>
+          <button type="button" onclick="openRecruiterView()" id="heroRecruiterBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span data-i18n="btn_recruiter_view">Recruiter View</span>
+          </button>
           <a href="#projects" class="px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-white font-semibold text-xs sm:text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
             <i data-lucide="folder-git-2" class="w-4 h-4 text-sky-400"></i>
             <span data-i18n="btn_view_projects">Xem Dự Án</span>
@@ -851,6 +898,11 @@
     <div id="projectModalContent"></div>
   </dialog>
 
+  <!-- Recruiter Quick View (1-Page Executive Summary Dialog) -->
+  <dialog id="recruiterViewModal" class="m-auto w-[calc(100vw-1.5rem)] max-w-4xl max-h-[90vh] rounded-2xl bg-slate-900 border border-slate-700 text-slate-200 p-0 shadow-2xl overflow-y-auto">
+    <div id="recruiterViewContent"></div>
+  </dialog>
+
   <!-- ========================================================================= -->
   <!-- INTERACTIVE SKILLS LAB (KHU VỰC TRẢI NGHIỆM TƯƠNG TÁC TỪNG KỸ NĂNG) -->
   <!-- ========================================================================= -->
@@ -858,17 +910,21 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
+      <div class="text-center max-w-3xl mx-auto space-y-2.5 mb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-950/70 text-emerald-400 border border-emerald-800/80">
           <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-          <span>Live Engineering Tools</span>
+          <span>Interactive Engineering Labs</span>
         </div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" data-i18n="lab_heading">
           Công Cụ Thực Chiến
         </h2>
         <p class="text-slate-400 text-sm sm:text-base" data-i18n="lab_sub">
-          6 công cụ chạy trực tiếp trên trình duyệt — chứng minh năng lực tối ưu dữ liệu, benchmark thuật toán, SQL, bảo mật API và IoT.
+          6 công cụ chạy trực tiếp trên trình duyệt — phân biệt rõ tác vụ thực thi thật (LIVE EXECUTION) và mô phỏng (SIMULATION).
         </p>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-slate-300" data-i18n="lab_privacy_note">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>100% Client-Side • Không cần tài khoản • Không gửi dữ liệu lên server</span>
+        </div>
       </div>
 
       <!-- 6 Focused Live Tools -->
@@ -906,13 +962,21 @@
         <div id="lab-panel-data-opt" class="lab-panel space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
-              <h3 class="text-lg font-bold text-white">JSON Payload Optimizer</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-white">JSON Payload Optimizer</h3>
+                <span class="lab-badge-live">● LIVE EXECUTION</span>
+              </div>
               <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_json_desc">Tự động loại bỏ field <code>null</code>, chuỗi rỗng, mảng rỗng và nén minify.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="loadSampleJson('iot')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700" data-i18n="lab_sample_iot">Mẫu IoT</button>
-              <button onclick="loadSampleJson('erp')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-i18n="lab_sample_erp">Mẫu ERP</button>
+              <button type="button" onclick="loadSampleJson('iot')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700" data-i18n="lab_sample_iot">Mẫu IoT</button>
+              <button type="button" onclick="loadSampleJson('erp')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-i18n="lab_sample_erp">Mẫu ERP</button>
+              <button type="button" onclick="resetLab('data-opt')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700" data-i18n="lab_btn_reset">Reset</button>
             </div>
+          </div>
+
+          <div class="lab-guide-box" data-i18n="lab1_guide">
+            <strong>Hướng dẫn &amp; Nguyên lý:</strong> Dán JSON thô hoặc chọn mẫu → Thuật toán duyệt đệ quy (<code>O(n)</code> theo số key) cắt bỏ <code>null</code>, <code>""</code>, <code>[]</code> rồi đo byte thật bằng <code>Blob</code>. <strong>Ví dụ thực tế:</strong> Giảm băng thông gói tin ESP32/MQTT và payload API ERP.
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -934,7 +998,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
             <div class="flex items-center gap-3">
-              <button onclick="runDataOptimize()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all" data-i18n="lab_btn_optimize">
+              <button type="button" onclick="runDataOptimize()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all" data-i18n="lab_btn_optimize">
                 Tối Ưu Ngay
               </button>
               <span id="opt-savings-badge" class="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1.5 rounded-lg hidden"></span>
@@ -943,17 +1007,25 @@
           </div>
         </div>
 
-        <!-- TAB 2: LIVE SQL EXECUTION PLAN & INDEX ANALYZER -->
+        <!-- TAB 2: SQL EXECUTION PLAN & INDEX ANALYZER -->
         <div id="lab-panel-sql-analyzer" class="lab-panel hidden space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
-              <h3 class="text-lg font-bold text-white">SQL Execution Plan &amp; Index Analyzer</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-white">SQL Execution Plan &amp; Index Analyzer</h3>
+                <span class="lab-badge-sim">◐ SIMULATION</span>
+              </div>
               <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_sql_desc">Phân tích anti-pattern, ước lượng chi phí Full Scan vs Index Scan và sinh Composite Index.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="loadSampleSql('orders')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-i18n="lab_sample_orders">Mẫu Orders</button>
-              <button onclick="loadSampleSql('logs')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700" data-i18n="lab_sample_logs">Mẫu IoT Logs</button>
+              <button type="button" onclick="loadSampleSql('orders')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-i18n="lab_sample_orders">Mẫu Orders</button>
+              <button type="button" onclick="loadSampleSql('logs')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700" data-i18n="lab_sample_logs">Mẫu IoT Logs</button>
+              <button type="button" onclick="resetLab('sql-analyzer')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700" data-i18n="lab_btn_reset">Reset</button>
             </div>
+          </div>
+
+          <div class="lab-guide-box" data-i18n="lab2_guide">
+            <strong>Hướng dẫn &amp; Nguyên lý (Mô phỏng):</strong> Nhập truy vấn <code>SELECT</code> để kiểm tra anti-pattern (<code>SELECT *</code>, thiếu <code>LIMIT</code>, <code>LIKE '%...'</code>) và đề xuất Composite Index theo thứ tự <code>WHERE</code> → <code>ORDER BY</code> (mô hình ước lượng 500K dòng, không kết nối DB server). <strong>Ví dụ thực tế:</strong> Tối ưu truy vấn báo cáo MySQL/SQL Server (+25% tốc độ).
           </div>
 
           <textarea id="sql-input" rows="3" oninput="analyzeSqlQuery()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
@@ -965,12 +1037,22 @@
         <div id="lab-panel-algo-bench" class="lab-panel hidden space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
-              <h3 class="text-lg font-bold text-white" data-i18n="lab_bench_title">Benchmark Thực Tế: O(n²) vs Hash Index O(1)</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_bench_desc">Khớp 10.000 đơn hàng với 50.000 bản ghi khách hàng ngay trên CPU trình duyệt bằng <code>performance.now()</code>.</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-white" data-i18n="lab_bench_title">Benchmark Thực Tế: O(n²) vs Hash Index O(1)</h3>
+                <span class="lab-badge-live">● LIVE EXECUTION</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_bench_desc">Khớp 5.000 đơn hàng với 50.000 bản ghi khách hàng ngay trên CPU trình duyệt bằng <code>performance.now()</code>.</p>
             </div>
-            <button onclick="runBigOBenchmark()" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-fuchsia-600/20 self-start" data-i18n="lab_btn_bench">
-              Chạy Benchmark Thật
-            </button>
+            <div class="flex flex-wrap gap-2 self-start">
+              <button type="button" onclick="runBigOBenchmark()" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-fuchsia-600/20" data-i18n="lab_btn_bench">
+                Chạy Benchmark Thật
+              </button>
+              <button type="button" onclick="resetLab('algo-bench')" class="px-3 py-2.5 rounded-xl text-xs font-mono bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700" data-i18n="lab_btn_reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab-guide-box" data-i18n="lab3_guide">
+            <strong>Hướng dẫn &amp; Nguyên lý:</strong> Bấm "Chạy Benchmark Thật" để tạo 50.000 khách hàng trong RAM trình duyệt và đối chiếu 5.000 đơn hàng theo 2 cách: vòng lặp lồng <code>O(n×m)</code> và <code>Map</code> tra cứu <code>O(1)</code> đo bằng <code>performance.now()</code>. <strong>Ví dụ thực tế:</strong> Đối soát batch Migration SQL Server ↔ MySQL.
           </div>
 
           <div id="bench-output" class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -984,13 +1066,23 @@
         <div id="lab-panel-jwt-rbac" class="lab-panel hidden space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
-              <h3 class="text-lg font-bold text-white">JWT &amp; RBAC Permission Inspector</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_jwt_desc">Giải mã JWT trực tiếp và kiểm tra ma trận phân quyền RBAC trên các API endpoint.</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-white">JWT &amp; RBAC Permission Inspector</h3>
+                <span class="lab-badge-live">● LIVE DECODE</span>
+                <span class="lab-badge-sim">◐ RBAC SIMULATION</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_jwt_desc">Giải mã JWT trực tiếp, kiểm tra thời hạn (exp) và ma trận phân quyền RBAC mô phỏng.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="loadSampleJwt('admin')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">Token Admin</button>
-              <button onclick="loadSampleJwt('staff')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Token Staff</button>
+              <button type="button" onclick="loadSampleJwt('admin')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">Token Admin</button>
+              <button type="button" onclick="loadSampleJwt('staff')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Token Staff</button>
+              <button type="button" onclick="loadSampleJwt('expired')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700">Token Expired</button>
+              <button type="button" onclick="resetLab('jwt-rbac')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700" data-i18n="lab_btn_reset">Reset</button>
             </div>
+          </div>
+
+          <div class="lab-guide-box" data-i18n="lab4_guide">
+            <strong>Hướng dẫn &amp; Nguyên lý:</strong> Chọn mẫu Admin/Staff/Expired hoặc dán JWT bất kỳ (không cần secret) → Trình duyệt giải mã Base64URL thật phần Header &amp; Payload, kiểm tra hạn <code>exp</code> và mô phỏng middleware RBAC trên các endpoint. <strong>Ví dụ thực tế:</strong> Phân quyền SSO/RBAC trong EduPortal.
           </div>
 
           <textarea id="jwt-input" rows="3" oninput="inspectJwt()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500"></textarea>
@@ -1000,17 +1092,30 @@
 
         <!-- TAB 5: WEBHOOK HMAC-SHA256 SIGNER & VERIFIER -->
         <div id="lab-panel-webhook-hmac" class="lab-panel hidden space-y-5">
-          <div class="border-b border-slate-800 pb-4">
-            <h3 class="text-lg font-bold text-white">Webhook HMAC-SHA256 Signer &amp; Verifier</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_hmac_desc">Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code>crypto.subtle</code>).</p>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-white">Webhook HMAC-SHA256 Signer &amp; Verifier</h3>
+                <span class="lab-badge-live">● LIVE EXECUTION (Web Crypto API)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_hmac_desc">Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code>crypto.subtle</code>).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="simulateTamperedHmac()" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-rose-950/70 hover:bg-rose-900/70 text-rose-300 border border-rose-800/60" data-i18n="lab_btn_tamper">Thử sửa Payload</button>
+              <button type="button" onclick="resetLab('webhook-hmac')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700" data-i18n="lab_btn_reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab-guide-box" data-i18n="lab5_guide">
+            <strong>Hướng dẫn &amp; Nguyên lý:</strong> Sửa JSON Payload hoặc Secret Key → Trình duyệt dùng <code>crypto.subtle.sign('HMAC', SHA-256)</code> tạo chữ ký hex thật và đối chiếu với chữ ký nhận được. <strong>Ví dụ thực tế:</strong> Xác thực IPN Webhook VNPay / Stripe trước khi cập nhật đơn hàng và kích hoạt ESP32 in hóa đơn.
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="space-y-3">
               <label class="block text-xs font-mono text-slate-400">Webhook Payload (JSON)</label>
               <textarea id="hmac-payload" rows="5" oninput="computeHmac()" class="w-full rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500"></textarea>
-              <label class="block text-xs font-mono text-slate-400">Secret Key</label>
-              <input id="hmac-secret" type="text" oninput="computeHmac()" value="whsec_live_9f8a7b6c5d4e3f2a1b" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-rose-500">
+              <label class="block text-xs font-mono text-slate-400">Demo Secret Key (Client-side test only)</label>
+              <input id="hmac-secret" type="text" oninput="computeHmac()" value="demo_webhook_secret_key" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-rose-500">
             </div>
             <div class="space-y-3">
               <label class="block text-xs font-mono text-slate-400">Generated Signature (X-Webhook-Signature)</label>
@@ -1024,9 +1129,23 @@
 
         <!-- TAB 6: IOT MQTT TOPIC & ALERT RULE ENGINE -->
         <div id="lab-panel-mqtt-matcher" class="lab-panel hidden space-y-5">
-          <div class="border-b border-slate-800 pb-4">
-            <h3 class="text-lg font-bold text-white">IoT MQTT Topic Matcher &amp; Alert Engine</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_mqtt_desc">Kiểm tra khớp wildcard MQTT (<code>+</code>, <code>#</code>) và đánh giá ngưỡng cảnh báo phần cứng theo thời gian thực.</p>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-white">IoT MQTT Topic Matcher &amp; Alert Engine</h3>
+                <span class="lab-badge-sim">◐ SIMULATION</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="lab_mqtt_desc">Kiểm tra khớp wildcard MQTT (<code>+</code>, <code>#</code>) và mô phỏng ngưỡng cảnh báo phần cứng.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="loadSampleMqtt('alert')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700" data-i18n="lab_sample_mqtt_alert">Mẫu Quá Nhiệt</button>
+              <button type="button" onclick="loadSampleMqtt('normal')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700" data-i18n="lab_sample_mqtt_ok">Mẫu Bình Thường</button>
+              <button type="button" onclick="resetLab('mqtt-matcher')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700" data-i18n="lab_btn_reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab-guide-box" data-i18n="lab6_guide">
+            <strong>Hướng dẫn &amp; Nguyên lý (Mô phỏng):</strong> Thử sửa Topic Pattern (<code>+</code> khớp 1 cấp, <code>#</code> khớp nhiều cấp) và giá trị nhiệt độ → Bộ lọc kiểm tra khớp topic theo chuẩn MQTT và mô phỏng quy tắc kích hoạt cảnh báo relay. <strong>Ví dụ thực tế:</strong> Giám sát cảm biến ESP32/PLC nhà máy và in hóa đơn qua MQTT.
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2370,8 +2489,17 @@
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
 
       err.classList.add('hidden');
+      const rawText = input.value.trim();
+      if (!rawText) {
+        output.value = '';
+        rawLabel.textContent = '0 bytes';
+        optLabel.textContent = '0 bytes';
+        badge.classList.add('hidden');
+        err.textContent = isEn ? 'Please enter a JSON payload.' : 'Vui lòng nhập dữ liệu JSON.';
+        err.classList.remove('hidden');
+        return;
+      }
       try {
-        const rawText = input.value.trim();
         const parsed = JSON.parse(rawText);
         const cleaned = cleanJsonValue(parsed) || {};
         const minified = JSON.stringify(cleaned);
@@ -2387,6 +2515,8 @@
           : `Giảm ${savedPct}% dung lượng (${rawBytes - optBytes} bytes)`;
         badge.classList.remove('hidden');
       } catch (e) {
+        output.value = '';
+        badge.classList.add('hidden');
         err.textContent = (isEn ? 'Invalid JSON: ' : 'JSON không hợp lệ: ') + e.message;
         err.classList.remove('hidden');
       }
@@ -2410,7 +2540,14 @@
       if (!el || !out) return;
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       const sql = el.value.trim();
-      if (!sql) { out.innerHTML = ''; return; }
+      if (!sql) {
+        out.innerHTML = `<div class="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 text-xs font-mono text-rose-300 lg:col-span-3">${isEn ? 'Please enter an SQL SELECT query to analyze.' : 'Vui lòng nhập câu truy vấn SQL SELECT để phân tích.'}</div>`;
+        return;
+      }
+      if (!/^\s*SELECT\b/i.test(sql)) {
+        out.innerHTML = `<div class="rounded-xl border border-amber-800/50 bg-amber-950/20 p-4 text-xs font-mono text-amber-300 lg:col-span-3">${isEn ? 'Analyzer supports SELECT queries (simulation mode).' : 'Trình phân tích hỗ trợ câu lệnh SELECT (chế độ mô phỏng).'}</div>`;
+        return;
+      }
 
       const issues = [];
       if (/SELECT\s+\*/i.test(sql)) {
@@ -2442,7 +2579,7 @@
 
       const scanRows = 500000;
       const idxRows = hasIdx ? 48 : 500000;
-      const speedup = hasIdx ? '~10,400x fewer rows scanned' : '1x (Full Scan)';
+      const speedup = hasIdx ? '~10,400x fewer rows scanned (simulated)' : '1x (Full Scan)';
 
       out.innerHTML = `
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
@@ -2452,7 +2589,7 @@
           </ul>
         </div>
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-          <div class="text-xs font-mono text-sky-400 font-bold">${isEn ? 'Estimated Execution Plan (500K rows)' : 'Execution Plan Ước Lượng (500K dòng)'}</div>
+          <div class="text-xs font-mono text-sky-400 font-bold">${isEn ? 'Simulated Plan (500K rows)' : 'Execution Plan Mô Phỏng (500K dòng)'}</div>
           <div class="space-y-2 text-xs font-mono">
             <div class="flex justify-between text-rose-300"><span>Full Table Scan:</span><span>${scanRows.toLocaleString()} rows</span></div>
             <div class="w-full h-2 rounded bg-slate-800 overflow-hidden"><div class="h-full bg-rose-500 w-full"></div></div>
@@ -2463,7 +2600,7 @@
         </div>
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
           <div class="text-xs font-mono text-emerald-400 font-bold">${isEn ? 'Suggested Composite Index' : 'Đề xuất Composite Index'}</div>
-          <pre class="text-xs font-mono text-sky-300 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${suggestedIdx}</pre>
+          <pre class="text-xs font-mono text-sky-300 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${escapeHtml(suggestedIdx)}</pre>
         </div>
       `;
     }
@@ -2472,50 +2609,53 @@
       const out = document.getElementById('bench-output');
       if (!out) return;
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      try {
+        // Generate 50,000 customer records & 5,000 order lookups (live real execution)
+        const customers = new Array(50000);
+        for (let i = 0; i < 50000; i++) customers[i] = { id: i + 1, tier: i % 3 };
+        const lookupIds = new Array(5000);
+        for (let i = 0; i < 5000; i++) lookupIds[i] = ((i * 7919) % 50000) + 1;
 
-      // Generate 50,000 customer records & 5,000 order lookups (live real execution)
-      const customers = new Array(50000);
-      for (let i = 0; i < 50000; i++) customers[i] = { id: i + 1, tier: i % 3 };
-      const lookupIds = new Array(5000);
-      for (let i = 0; i < 5000; i++) lookupIds[i] = ((i * 7919) % 50000) + 1;
-
-      const t0 = performance.now();
-      let naiveHits = 0;
-      for (let i = 0; i < lookupIds.length; i++) {
-        const target = lookupIds[i];
-        for (let j = 0; j < customers.length; j++) {
-          if (customers[j].id === target) { naiveHits++; break; }
+        const t0 = performance.now();
+        let naiveHits = 0;
+        for (let i = 0; i < lookupIds.length; i++) {
+          const target = lookupIds[i];
+          for (let j = 0; j < customers.length; j++) {
+            if (customers[j].id === target) { naiveHits++; break; }
+          }
         }
-      }
-      const naiveMs = Math.max(0.1, performance.now() - t0);
+        const naiveMs = Math.max(0.1, performance.now() - t0);
 
-      const t1 = performance.now();
-      const map = new Map();
-      for (let j = 0; j < customers.length; j++) map.set(customers[j].id, customers[j]);
-      let mapHits = 0;
-      for (let i = 0; i < lookupIds.length; i++) {
-        if (map.get(lookupIds[i])) mapHits++;
-      }
-      const mapMs = Math.max(0.05, performance.now() - t1);
-      const factor = Math.round(naiveMs / mapMs);
+        const t1 = performance.now();
+        const map = new Map();
+        for (let j = 0; j < customers.length; j++) map.set(customers[j].id, customers[j]);
+        let mapHits = 0;
+        for (let i = 0; i < lookupIds.length; i++) {
+          if (map.get(lookupIds[i])) mapHits++;
+        }
+        const mapMs = Math.max(0.05, performance.now() - t1);
+        const factor = Math.round(naiveMs / mapMs);
 
-      out.innerHTML = `
-        <div class="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 space-y-1.5">
-          <div class="text-xs font-mono text-rose-400 font-bold">Naive Linear Scan O(n × m)</div>
-          <div class="text-2xl font-extrabold font-mono text-white">${naiveMs.toFixed(2)} ms</div>
-          <div class="text-xs text-slate-400">${isEn ? `Matched ${naiveHits.toLocaleString()} orders via nested loop` : `Khớp ${naiveHits.toLocaleString()} đơn bằng vòng lặp lồng`}</div>
-        </div>
-        <div class="rounded-xl border border-emerald-800/50 bg-emerald-950/20 p-4 space-y-1.5">
-          <div class="text-xs font-mono text-emerald-400 font-bold">Hash Map Index O(n + m)</div>
-          <div class="text-2xl font-extrabold font-mono text-emerald-300">${mapMs.toFixed(2)} ms</div>
-          <div class="text-xs text-slate-400">${isEn ? `Matched ${mapHits.toLocaleString()} orders via O(1) lookup` : `Khớp ${mapHits.toLocaleString()} đơn qua tra cứu O(1)`}</div>
-        </div>
-        <div class="rounded-xl border border-fuchsia-800/50 bg-fuchsia-950/20 p-4 space-y-1.5">
-          <div class="text-xs font-mono text-fuchsia-400 font-bold">${isEn ? 'Real CPU Speedup' : 'Tốc Độ Tăng Thực Tế'}</div>
-          <div class="text-2xl font-extrabold font-mono text-fuchsia-300">${factor}x ${isEn ? 'faster' : 'nhanh hơn'}</div>
-          <div class="text-xs text-slate-400">${isEn ? 'Measured live via performance.now()' : 'Đo trực tiếp trên CPU trình duyệt'}</div>
-        </div>
-      `;
+        out.innerHTML = `
+          <div class="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 space-y-1.5">
+            <div class="text-xs font-mono text-rose-400 font-bold">Naive Linear Scan O(n × m)</div>
+            <div class="text-2xl font-extrabold font-mono text-white">${naiveMs.toFixed(2)} ms</div>
+            <div class="text-xs text-slate-400">${isEn ? `Matched ${naiveHits.toLocaleString()} orders via nested loop` : `Khớp ${naiveHits.toLocaleString()} đơn bằng vòng lặp lồng`}</div>
+          </div>
+          <div class="rounded-xl border border-emerald-800/50 bg-emerald-950/20 p-4 space-y-1.5">
+            <div class="text-xs font-mono text-emerald-400 font-bold">Hash Map Index O(n + m)</div>
+            <div class="text-2xl font-extrabold font-mono text-emerald-300">${mapMs.toFixed(2)} ms</div>
+            <div class="text-xs text-slate-400">${isEn ? `Matched ${mapHits.toLocaleString()} orders via O(1) lookup` : `Khớp ${mapHits.toLocaleString()} đơn qua tra cứu O(1)`}</div>
+          </div>
+          <div class="rounded-xl border border-fuchsia-800/50 bg-fuchsia-950/20 p-4 space-y-1.5">
+            <div class="text-xs font-mono text-fuchsia-400 font-bold">${isEn ? 'Real CPU Speedup' : 'Tốc Độ Tăng Thực Tế'}</div>
+            <div class="text-2xl font-extrabold font-mono text-fuchsia-300">${factor}x ${isEn ? 'faster' : 'nhanh hơn'}</div>
+            <div class="text-xs text-slate-400">${isEn ? 'Measured live via performance.now()' : 'Đo trực tiếp trên CPU trình duyệt'}</div>
+          </div>
+        `;
+      } catch (e) {
+        out.innerHTML = `<div class="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 text-xs font-mono text-rose-300 md:col-span-3">${escapeHtml(e.message)}</div>`;
+      }
     }
 
     function b64UrlEncode(obj) {
@@ -2530,15 +2670,18 @@
     function loadSampleJwt(role) {
       const el = document.getElementById('jwt-input');
       if (!el) return;
+      const now = Math.floor(Date.now() / 1000);
+      const isExpired = role === 'expired';
+      const effectiveRole = isExpired ? 'admin' : role;
       const header = { alg: 'HS256', typ: 'JWT' };
       const payload = {
-        sub: role === 'admin' ? 'usr_001' : 'usr_204',
+        sub: effectiveRole === 'admin' ? 'usr_001' : 'usr_204',
         name: 'Nguyen Thien Dinh',
-        role: role,
-        iat: Math.floor(Date.now() / 1000),
-        exp: Math.floor(Date.now() / 1000) + 3600
+        role: effectiveRole,
+        iat: isExpired ? now - 7200 : now,
+        exp: isExpired ? now - 600 : now + 3600
       };
-      el.value = `${b64UrlEncode(header)}.${b64UrlEncode(payload)}.demo_sig_${role}`;
+      el.value = `${b64UrlEncode(header)}.${b64UrlEncode(payload)}.demo_sig_${effectiveRole}`;
       inspectJwt();
     }
 
@@ -2547,15 +2690,29 @@
       const out = document.getElementById('jwt-output');
       if (!el || !out) return;
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
-      const parts = el.value.trim().split('.');
-      if (parts.length < 2) {
-        out.innerHTML = `<div class="text-xs font-mono text-rose-400">${isEn ? 'Invalid JWT format (expected 3 parts).' : 'JWT không đúng định dạng 3 phần.'}</div>`;
+      const raw = el.value.trim();
+      if (!raw) {
+        out.innerHTML = `<div class="text-xs font-mono text-rose-400 md:col-span-2">${isEn ? 'Please paste a JWT token or load a sample.' : 'Vui lòng dán JWT token hoặc chọn mẫu.'}</div>`;
+        return;
+      }
+      const parts = raw.split('.');
+      if (parts.length !== 3 || !parts[0] || !parts[1]) {
+        out.innerHTML = `<div class="text-xs font-mono text-rose-400 md:col-span-2">${isEn ? 'Invalid JWT format (expected 3 dot-separated parts: header.payload.signature).' : 'JWT không đúng định dạng 3 phần (header.payload.signature).'}</div>`;
         return;
       }
       try {
         const header = b64UrlDecode(parts[0]);
         const payload = b64UrlDecode(parts[1]);
-        const role = payload.role || 'guest';
+        const hasSig = parts[2].trim().length > 0;
+        const nowSec = Math.floor(Date.now() / 1000);
+        const expired = typeof payload.exp === 'number' && payload.exp < nowSec;
+        const role = expired ? 'expired' : (payload.role || 'guest');
+        const expText = typeof payload.exp === 'number'
+          ? (expired
+              ? (isEn ? `EXPIRED (${nowSec - payload.exp}s ago)` : `ĐÃ HẾT HẠN (${nowSec - payload.exp}s trước)`)
+              : (isEn ? `VALID (${payload.exp - nowSec}s left)` : `CÒN HẠN (${payload.exp - nowSec}s)`))
+          : (isEn ? 'No exp claim' : 'Không có trường exp');
+
         const routes = [
           { method: 'GET', path: '/api/v1/orders', allow: ['admin', 'staff'] },
           { method: 'POST', path: '/api/v1/orders', allow: ['admin', 'staff'] },
@@ -2563,25 +2720,29 @@
           { method: 'PUT', path: '/api/v1/system/config', allow: ['admin'] }
         ];
         out.innerHTML = `
-          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <div class="text-xs font-mono text-indigo-400 font-bold">Decoded Payload</div>
-            <pre class="text-xs font-mono text-slate-200 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${JSON.stringify({ header, payload }, null, 2)}</pre>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono text-indigo-400 font-bold">Decoded Header &amp; Payload</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded ${expired ? 'bg-rose-950/70 text-rose-300 border border-rose-800/60' : 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60'}">${expText}</span>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400">Signature segment: <span class="${hasSig ? 'text-sky-300' : 'text-rose-400'}">${hasSig ? (isEn ? 'Present (server secret required for real HMAC verification)' : 'Có chữ ký (cần secret phía server để xác thực HMAC thật)') : (isEn ? 'Missing' : 'Thiếu chữ ký')}</span></div>
+            <pre class="text-xs font-mono text-slate-200 bg-slate-950 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">${escapeHtml(JSON.stringify({ header, payload }, null, 2))}</pre>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <div class="text-xs font-mono text-emerald-400 font-bold">RBAC Check (role: ${role})</div>
+            <div class="text-xs font-mono text-emerald-400 font-bold">${isEn ? 'Simulated RBAC Check' : 'Kiểm tra RBAC mô phỏng'} (role: ${escapeHtml(String(payload.role || 'guest'))}${expired ? ' • expired' : ''})</div>
             <div class="space-y-1.5">
               ${routes.map(r => {
-                const ok = r.allow.includes(role);
+                const ok = !expired && r.allow.includes(role);
                 return `<div class="flex items-center justify-between text-xs font-mono px-2.5 py-1.5 rounded bg-slate-950 border border-slate-800">
                   <span class="text-slate-300">${r.method} ${r.path}</span>
-                  <span class="${ok ? 'text-emerald-400' : 'text-rose-400'} font-bold">${ok ? '200 ALLOW' : '403 DENY'}</span>
+                  <span class="${ok ? 'text-emerald-400' : 'text-rose-400'} font-bold">${ok ? '200 ALLOW' : (expired ? '401 EXPIRED' : '403 DENY')}</span>
                 </div>`;
               }).join('')}
             </div>
           </div>
         `;
       } catch (e) {
-        out.innerHTML = `<div class="text-xs font-mono text-rose-400">${isEn ? 'JWT decode error: ' : 'Lỗi giải mã JWT: '}${e.message}</div>`;
+        out.innerHTML = `<div class="text-xs font-mono text-rose-400 md:col-span-2">${isEn ? 'JWT decode error: ' : 'Lỗi giải mã JWT: '}${escapeHtml(e.message)}</div>`;
       }
     }
 
@@ -2591,17 +2752,43 @@
       const secretEl = document.getElementById('hmac-secret');
       const sigEl = document.getElementById('hmac-signature');
       const verifyInput = document.getElementById('hmac-verify-input');
+      const resEl = document.getElementById('hmac-verify-result');
       if (!payloadEl || !secretEl || !sigEl) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
 
-      const enc = new TextEncoder();
-      const key = await crypto.subtle.importKey(
-        'raw', enc.encode(secretEl.value), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-      );
-      const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(payloadEl.value));
-      lastGeneratedSig = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      sigEl.textContent = lastGeneratedSig;
-      if (verifyInput && !verifyInput.value) verifyInput.value = lastGeneratedSig;
-      verifyHmac();
+      if (!secretEl.value) {
+        lastGeneratedSig = '';
+        sigEl.textContent = isEn ? 'Error: Secret Key cannot be empty.' : 'Lỗi: Secret Key không được để trống.';
+        if (resEl) {
+          resEl.className = 'text-xs font-mono px-3 py-2 rounded-lg border border-rose-700/60 bg-rose-950/50 text-rose-300';
+          resEl.textContent = isEn ? 'Enter a Secret Key to sign.' : 'Vui lòng nhập Secret Key để ký.';
+        }
+        return;
+      }
+
+      try {
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey(
+          'raw', enc.encode(secretEl.value), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+        );
+        const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(payloadEl.value));
+        lastGeneratedSig = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        sigEl.textContent = lastGeneratedSig;
+        if (verifyInput && !verifyInput.value) verifyInput.value = lastGeneratedSig;
+        verifyHmac();
+      } catch (e) {
+        lastGeneratedSig = '';
+        sigEl.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    function simulateTamperedHmac() {
+      const payloadEl = document.getElementById('hmac-payload');
+      if (!payloadEl) return;
+      const verifyInput = document.getElementById('hmac-verify-input');
+      if (verifyInput && lastGeneratedSig) verifyInput.value = lastGeneratedSig;
+      payloadEl.value = JSON.stringify({ event: 'payment.succeeded', order_id: 'ORD-2026-8891', amount: 1 }, null, 2);
+      computeHmac();
     }
 
     function verifyHmac() {
@@ -2610,11 +2797,24 @@
       if (!verifyInput || !resEl) return;
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       const incoming = verifyInput.value.trim();
-      const match = incoming.length > 0 && incoming === lastGeneratedSig;
+      const match = incoming.length > 0 && lastGeneratedSig.length > 0 && incoming === lastGeneratedSig;
       resEl.className = `text-xs font-mono px-3 py-2 rounded-lg border ${match ? 'border-emerald-700/60 bg-emerald-950/50 text-emerald-300' : 'border-rose-700/60 bg-rose-950/50 text-rose-300'}`;
       resEl.textContent = match
         ? (isEn ? 'VALID: Signature verified, payload intact.' : 'VALID: Chữ ký hợp lệ, payload toàn vẹn.')
         : (isEn ? 'INVALID: Signature mismatch or tampered payload!' : 'INVALID: Chữ ký không khớp hoặc payload đã bị sửa!');
+    }
+
+    function loadSampleMqtt(mode) {
+      const pEl = document.getElementById('mqtt-pattern');
+      const tEl = document.getElementById('mqtt-topic');
+      const tempEl = document.getElementById('mqtt-temp');
+      const threshEl = document.getElementById('mqtt-threshold');
+      if (!pEl || !tEl || !tempEl || !threshEl) return;
+      pEl.value = 'factory/+/esp32/#';
+      tEl.value = mode === 'alert' ? 'factory/zone-a/esp32/temp' : 'factory/zone-b/esp32/temp';
+      tempEl.value = mode === 'alert' ? '42.5' : '31.2';
+      threshEl.value = '38';
+      evaluateMqtt();
     }
 
     function matchMqttTopic(pattern, topic) {
@@ -2631,11 +2831,18 @@
     function evaluateMqtt() {
       const pattern = (document.getElementById('mqtt-pattern')?.value || '').trim();
       const topic = (document.getElementById('mqtt-topic')?.value || '').trim();
-      const temp = parseFloat(document.getElementById('mqtt-temp')?.value || '0');
-      const threshold = parseFloat(document.getElementById('mqtt-threshold')?.value || '0');
+      const tempRaw = document.getElementById('mqtt-temp')?.value ?? '';
+      const threshRaw = document.getElementById('mqtt-threshold')?.value ?? '';
+      const temp = parseFloat(tempRaw);
+      const threshold = parseFloat(threshRaw);
       const out = document.getElementById('mqtt-output');
       if (!out) return;
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+
+      if (!pattern || !topic || Number.isNaN(temp) || Number.isNaN(threshold)) {
+        out.innerHTML = `<div class="text-xs font-mono text-rose-300 bg-rose-950/30 border border-rose-800/50 p-3 rounded-lg">${isEn ? 'Please enter valid MQTT pattern, topic, and numeric temperature/threshold.' : 'Vui lòng nhập đầy đủ MQTT pattern, topic và giá trị nhiệt độ/ngưỡng hợp lệ.'}</div>`;
+        return;
+      }
 
       const matched = matchMqttTopic(pattern, topic);
       const alertTriggered = temp >= threshold;
@@ -2650,12 +2857,38 @@
         </div>
         <div class="text-xs font-mono text-slate-300 bg-slate-950 p-3 rounded-lg border border-slate-800">
           ${matched && alertTriggered
-            ? `-> ${isEn ? 'Dispatching webhook &amp; relay cutoff for' : 'Kích hoạt webhook &amp; ngắt relay cho'} <strong>${topic}</strong> (${temp}°C)`
+            ? `-> [SIMULATION] ${isEn ? 'Dispatching webhook &amp; relay cutoff for' : 'Kích hoạt webhook &amp; ngắt relay cho'} <strong>${escapeHtml(topic)}</strong> (${temp}°C)`
             : matched
-              ? `-> ${isEn ? 'Telemetry logged for' : 'Đã ghi nhận telemetry cho'} <strong>${topic}</strong> (${temp}°C)`
-              : (isEn ? '-> Topic ignored by broker subscription.' : '-> Topic không khớp pattern đăng ký.')}
+              ? `-> [SIMULATION] ${isEn ? 'Telemetry logged for' : 'Đã ghi nhận telemetry cho'} <strong>${escapeHtml(topic)}</strong> (${temp}°C)`
+              : (isEn ? '-> [SIMULATION] Topic ignored by broker subscription.' : '-> [SIMULATION] Topic không khớp pattern đăng ký.')}
         </div>
       `;
+    }
+
+    function resetLab(tabName) {
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      if (tabName === 'data-opt') {
+        loadSampleJson('iot');
+      } else if (tabName === 'sql-analyzer') {
+        loadSampleSql('orders');
+      } else if (tabName === 'algo-bench') {
+        const out = document.getElementById('bench-output');
+        if (out) {
+          out.innerHTML = `<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-400 md:col-span-3">${isEn ? 'Click "Run Live Benchmark" to measure actual runtime between Nested Loop and Hash Map Index.' : 'Bấm "Chạy Benchmark Thật" để đo thời gian xử lý thực tế giữa Nested Loop và Hash Map Index.'}</div>`;
+        }
+      } else if (tabName === 'jwt-rbac') {
+        loadSampleJwt('admin');
+      } else if (tabName === 'webhook-hmac') {
+        const hmacPayload = document.getElementById('hmac-payload');
+        const hmacSecret = document.getElementById('hmac-secret');
+        const hmacVerify = document.getElementById('hmac-verify-input');
+        if (hmacPayload) hmacPayload.value = JSON.stringify({ event: 'payment.succeeded', order_id: 'ORD-2026-8891', amount: 1500000 }, null, 2);
+        if (hmacSecret) hmacSecret.value = 'demo_webhook_secret_key';
+        if (hmacVerify) hmacVerify.value = '';
+        computeHmac();
+      } else if (tabName === 'mqtt-matcher') {
+        loadSampleMqtt('alert');
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -2799,7 +3032,7 @@
     // AI CHATBOT LOGIC & GEMINI INTEGRATION & OFFLINE PRO ENGINE
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWIoDF0WK1qksK5OyBI7GndrfUYum7I3mXdwtHhlxT2XAPr9kp2x3XGMJ2DxJnYbFh/exec"; 
-    let DIRECT_GEMINI_KEY = localStorage.getItem("DINH_GEMINI_API_KEY") || "AQ.Ab8RN6JBt6p_HNbjuU7XhfpAfhD0VrhR3FApxLg0LWpaqDZg9Q";
+    let DIRECT_GEMINI_KEY = localStorage.getItem("DINH_GEMINI_API_KEY") || "";
 
     let chatHistory = [];
     let isWaitingResponse = false;
@@ -3621,6 +3854,7 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         demoUrl: SAFEVAULT_APK_URL,
         demoLabelVi: 'Tải App (APK)',
         demoLabelEn: 'Download APK',
+        docsUrl: 'https://github.com/nguyenthiendinh0973-max/portfolio/blob/main/docs/SAFEVAULT_ARCHITECTURE.md',
         labTab: null
       },
       {
@@ -3714,9 +3948,6 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         descVi: 'Ứng dụng PC (Flutter Desktop) + Web Admin Dashboard thi nói, tích hợp Audio DSP + SpeechAce AI chấm phát âm, kho đề thi và xuất Excel — tiết kiệm 80% thời gian tổng hợp.',
         descEn: 'PC exam client + Web Admin dashboard for speaking tests integrating Audio DSP + SpeechAce AI pronunciation scoring, exam banks, and Excel export — saving 80% aggregation time.',
         tech: ['Flutter Desktop', 'Web Admin', 'Audio DSP', 'SpeechAce AI', 'MySQL', 'Excel Engine'],
-        labTab: 'audio',
-        demoLabelVi: 'Thử Audio DSP & AI Lab',
-        demoLabelEn: 'Try Audio DSP & AI Lab',
         highlightsVi: [
           'App thi PC kết hợp Web Admin quản lý ngân hàng đề thi & kết quả',
           'Xử lý âm thanh Audio DSP & tích hợp SpeechAce AI chấm điểm phát âm',
@@ -4150,6 +4381,10 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
       const impl = isEn ? p.implementationEn : p.implementationVi;
       const res = isEn ? p.resultEn : p.resultVi;
 
+      const docsButton = p.docsUrl
+        ? `<a href="${p.docsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-semibold text-xs transition-colors"><i data-lucide="file-text" class="w-4 h-4"></i><span>${isEn ? 'Architecture Docs' : 'Tài liệu Kiến trúc'}</span></a>`
+        : `<a href="https://github.com/nguyenthiendinh0973-max/portfolio/blob/main/docs/PORTFOLIO_AND_DEMOS.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-semibold text-xs transition-colors"><i data-lucide="file-text" class="w-4 h-4"></i><span>${isEn ? 'Engineering Docs' : 'Tài liệu Kỹ thuật'}</span></a>`;
+
       const demoButton = p.demoUrl
         ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors"><i data-lucide="download" class="w-4 h-4"></i><span>${escapeHtml(isEn ? p.demoLabelEn : p.demoLabelVi)}</span></a>`
         : (p.labTab
@@ -4206,7 +4441,8 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
             ${p.tech.map(t => `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">${escapeHtml(t)}</span>`).join('')}
           </div>
 
-          <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
+            ${docsButton}
             ${demoButton}
             <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">${isEn ? 'Close' : 'Đóng'}</button>
           </div>
@@ -4234,6 +4470,120 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
     document.getElementById('projectDetailModal')?.addEventListener('click', (e) => {
       const modal = document.getElementById('projectDetailModal');
       if (e.target === modal) closeProjectModal();
+    });
+
+    function openRecruiterView() {
+      const modal = document.getElementById('recruiterViewModal');
+      const content = document.getElementById('recruiterViewContent');
+      if (!modal || !content) return;
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      const cvFile = isEn ? 'cv/CV_NguyenThienDinh_Software_Engineer.pdf' : 'cv/CV_NguyenThienDinh_Software_Engineer_VI.pdf';
+      const cvName = isEn ? 'CV_NguyenThienDinh_Software_Engineer.pdf' : 'CV_NguyenThienDinh_Software_Engineer_VI.pdf';
+
+      content.innerHTML = `
+        <div class="p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-800">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                ● ${isEn ? 'Recruiter Quick View — 60-Second Summary' : 'Recruiter Quick View — Tóm Tắt 1 Trang'}
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2">NGUYỄN THIÊN ĐỊNH</h3>
+              <p class="text-xs sm:text-sm font-semibold text-indigo-400">Software Engineer — ${isEn ? 'Application Development & System Integration' : 'Phát triển Ứng dụng & Tích hợp Hệ thống'}</p>
+              <p class="text-xs text-slate-400 mt-1">${isEn ? 'Can Tho Univ. of Technology (2019–2024) • TOEIC 745/990 (IIG) • Full-time (01/2025–04/2026) • Freelance (06/2023–Present)' : 'ĐH Kỹ Thuật - CN Cần Thơ (2019–2024) • TOEIC 745/990 (IIG) • Full-time (01/2025–04/2026) • Freelance (06/2023–Hiện nay)'}</p>
+            </div>
+            <button type="button" onclick="closeRecruiterView()" aria-label="Close Recruiter View" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div class="font-mono font-bold text-sky-400">1. Cross-platform Application Development</div>
+              <p class="text-slate-300">Flutter &amp; Dart (Riverpod, GoRouter, Drift/SQLite, local_auth), ReactJS, C# .NET (WinForms/WPF).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div class="font-mono font-bold text-emerald-400">2. Backend &amp; Database Engineering</div>
+              <p class="text-slate-300">Node.js/Express, PHP/Laravel, REST API, JWT/SSO/RBAC, MySQL &amp; SQL Server (+25% query speed via Execution Plan &amp; Composite Index).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div class="font-mono font-bold text-amber-400">3. System Integration &amp; Automation</div>
+              <p class="text-slate-300">VNPay/Stripe HMAC Webhooks, ESP32/PLC via MQTT, WebSockets &amp; Modbus, Google Apps Script, Audio DSP + SpeechAce AI.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div class="font-mono font-bold text-indigo-400">4. Deployment &amp; Infrastructure</div>
+              <p class="text-slate-300">Linux VPS, Nginx SSL, Codemagic CI/CD, Windows Installer, Git PR, QA/QC debugging, Docker service basics.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+            <div class="text-xs font-mono font-bold text-white uppercase">${isEn ? 'Highlighted Projects &amp; Verifiable Demos' : 'Dự Án Tiêu Biểu &amp; Demo Kiểm Chứng'}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-amber-300">SafeVault (Personal Mobile App)</div>
+                  <div class="text-[11px] text-slate-400">Argon2id + 256-bit DEK + 120-bit Recovery + AES-256-GCM</div>
+                </div>
+                <a href="https://drive.google.com/uc?export=download&id=1uzp6S8bmiWwCOBTlz0uot1TRg6oWT4Dc" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[11px] shrink-0">APK ↗</a>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-indigo-300">6 Browser Engineering Labs</div>
+                  <div class="text-[11px] text-slate-400">JSON, SQL Plan, 50K Big-O, JWT/RBAC, HMAC-SHA256, MQTT</div>
+                </div>
+                <button type="button" onclick="closeRecruiterView(); jumpToLabTab('data-opt');" class="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono text-[11px] shrink-0">Open ↓</button>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-emerald-300">EduPortal &amp; Speaking Exam</div>
+                  <div class="text-[11px] text-slate-400">Flutter Web/Win/Mobile • SSO/RBAC • 80% exam prep saved</div>
+                </div>
+                <button type="button" onclick="closeRecruiterView(); openProjectModal('eduportal');" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono text-[11px] shrink-0">${isEn ? 'Specs' : 'Chi tiết'}</button>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sky-300">IoT Telemetry &amp; SQL Tuning</div>
+                  <div class="text-[11px] text-slate-400">ESP32/PLC MQTT/Modbus • +25% SQL query speedup</div>
+                </div>
+                <button type="button" onclick="closeRecruiterView(); openProjectModal('data-migration');" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono text-[11px] shrink-0">${isEn ? 'Specs' : 'Chi tiết'}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800 text-xs">
+            <div class="flex flex-wrap items-center gap-3 text-slate-300 font-mono">
+              <span>📞 0854 243 828</span>
+              <span>✉ nguyenthiendinh.dev@gmail.com</span>
+              <a href="https://github.com/nguyenthiendinh0973-max" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">GitHub ↗</a>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="${cvFile}" download="${cvName}" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">${isEn ? 'Download CV (PDF)' : 'Tải CV (PDF)'}</a>
+              <button type="button" onclick="closeRecruiterView()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">${isEn ? 'Close' : 'Đóng'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+    }
+
+    function closeRecruiterView() {
+      const modal = document.getElementById('recruiterViewModal');
+      if (!modal) return;
+      if (typeof modal.close === 'function') {
+        modal.close();
+      } else {
+        modal.removeAttribute('open');
+      }
+    }
+
+    document.getElementById('recruiterViewModal')?.addEventListener('click', (e) => {
+      const modal = document.getElementById('recruiterViewModal');
+      if (e.target === modal) closeRecruiterView();
     });
 
     function jumpToLabTab(tabName) {
@@ -4534,7 +4884,9 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         edge_debug: "Sửa lỗi sâu khi AI bó tay",
         edge_judge: "Biết rõ việc gì nên dùng AI, việc gì không nên",
         lab_heading: "Công Cụ Thực Chiến",
-        lab_sub: "6 công cụ chạy trực tiếp trên trình duyệt — chứng minh năng lực tối ưu dữ liệu, benchmark thuật toán, SQL, bảo mật API và IoT.",
+        lab_sub: "6 công cụ chạy trực tiếp trên trình duyệt — phân biệt rõ tác vụ thực thi thật (LIVE EXECUTION) và mô phỏng (SIMULATION).",
+        lab_privacy_note: '<i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i><span>100% Client-Side • Không cần tài khoản • Không gửi dữ liệu lên server</span>',
+        btn_recruiter_view: "Recruiter View",
         lab_t1: "1. JSON Optimizer",
         lab_t2: "2. SQL Execution Plan",
         lab_t3: "3. 50K Big-O Benchmark",
@@ -4545,6 +4897,16 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         lab_sample_iot: "Mẫu IoT",
         lab_sample_erp: "Mẫu ERP",
         lab_btn_optimize: "Tối Ưu Ngay",
+        lab_btn_reset: "Reset",
+        lab_btn_tamper: "Thử sửa Payload",
+        lab_sample_mqtt_alert: "Mẫu Quá Nhiệt",
+        lab_sample_mqtt_ok: "Mẫu Bình Thường",
+        lab1_guide: '<strong>Hướng dẫn &amp; Nguyên lý:</strong> Dán JSON thô hoặc chọn mẫu → Thuật toán duyệt đệ quy (<code>O(n)</code> theo số key) cắt bỏ <code>null</code>, <code>""</code>, <code>[]</code> rồi đo byte thật bằng <code>Blob</code>. <strong>Ví dụ thực tế:</strong> Giảm băng thông gói tin ESP32/MQTT và payload API ERP.',
+        lab2_guide: '<strong>Hướng dẫn &amp; Nguyên lý (Mô phỏng):</strong> Nhập truy vấn <code>SELECT</code> để kiểm tra anti-pattern (<code>SELECT *</code>, thiếu <code>LIMIT</code>, <code>LIKE \'%...\'</code>) và đề xuất Composite Index theo thứ tự <code>WHERE</code> → <code>ORDER BY</code> (mô hình ước lượng 500K dòng, không kết nối DB server). <strong>Ví dụ thực tế:</strong> Tối ưu truy vấn báo cáo MySQL/SQL Server (+25% tốc độ).',
+        lab3_guide: '<strong>Hướng dẫn &amp; Nguyên lý:</strong> Bấm "Chạy Benchmark Thật" để tạo 50.000 khách hàng trong RAM trình duyệt và đối chiếu 5.000 đơn hàng theo 2 cách: vòng lặp lồng <code>O(n×m)</code> và <code>Map</code> tra cứu <code>O(1)</code> đo bằng <code>performance.now()</code>. <strong>Ví dụ thực tế:</strong> Đối soát batch Migration SQL Server ↔ MySQL.',
+        lab4_guide: '<strong>Hướng dẫn &amp; Nguyên lý:</strong> Chọn mẫu Admin/Staff/Expired hoặc dán JWT bất kỳ (không cần secret) → Trình duyệt giải mã Base64URL thật phần Header &amp; Payload, kiểm tra hạn <code>exp</code> và mô phỏng middleware RBAC trên các endpoint. <strong>Ví dụ thực tế:</strong> Phân quyền SSO/RBAC trong EduPortal.',
+        lab5_guide: '<strong>Hướng dẫn &amp; Nguyên lý:</strong> Sửa JSON Payload hoặc Secret Key → Trình duyệt dùng <code>crypto.subtle.sign(\'HMAC\', SHA-256)</code> tạo chữ ký hex thật và đối chiếu với chữ ký nhận được. <strong>Ví dụ thực tế:</strong> Xác thực IPN Webhook VNPay / Stripe trước khi cập nhật đơn hàng và kích hoạt ESP32 in hóa đơn.',
+        lab6_guide: '<strong>Hướng dẫn &amp; Nguyên lý (Mô phỏng):</strong> Thử sửa Topic Pattern (<code>+</code> khớp 1 cấp, <code>#</code> khớp nhiều cấp) và giá trị nhiệt độ → Bộ lọc kiểm tra khớp topic theo chuẩn MQTT và mô phỏng quy tắc kích hoạt cảnh báo relay. <strong>Ví dụ thực tế:</strong> Giám sát cảm biến ESP32/PLC nhà máy và in hóa đơn qua MQTT.',
         lab_sql_desc: "Phân tích anti-pattern, ước lượng chi phí Full Scan vs Index Scan và sinh Composite Index.",
         lab_sample_orders: "Mẫu Orders",
         lab_sample_logs: "Mẫu IoT Logs",
@@ -4552,9 +4914,9 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         lab_bench_desc: "Khớp 5.000 đơn hàng với 50.000 bản ghi khách hàng ngay trên CPU trình duyệt bằng <code>performance.now()</code>.",
         lab_btn_bench: "Chạy Benchmark Thật",
         lab_bench_prompt: 'Bấm "Chạy Benchmark Thật" để đo thời gian xử lý thực tế giữa Nested Loop và Hash Map Index.',
-        lab_jwt_desc: "Giải mã JWT trực tiếp và kiểm tra ma trận phân quyền RBAC trên các API endpoint.",
+        lab_jwt_desc: "Giải mã JWT trực tiếp, kiểm tra thời hạn (exp) và ma trận phân quyền RBAC mô phỏng.",
         lab_hmac_desc: "Ký và xác thực chữ ký webhook thanh toán/ERP bằng Web Crypto API thật (<code>crypto.subtle</code>).",
-        lab_mqtt_desc: "Kiểm tra khớp wildcard MQTT (<code>+</code>, <code>#</code>) và đánh giá ngưỡng cảnh báo phần cứng theo thời gian thực.",
+        lab_mqtt_desc: "Kiểm tra khớp wildcard MQTT (<code>+</code>, <code>#</code>) và mô phỏng ngưỡng cảnh báo phần cứng.",
         lab_mqtt_temp: "Nhiệt độ (°C)",
         lab_mqtt_thresh: "Ngưỡng cảnh báo (°C)"
       },
@@ -4841,8 +5203,10 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         edge_data: "Data &amp; Query Optimization",
         edge_debug: "Deep Debugging Beyond AI",
         edge_judge: "Clear Judgment on When to Use AI",
-        lab_heading: "Live Engineering Tools",
-        lab_sub: "6 interactive browser tools proving real skills in data optimization, algorithm benchmarking, SQL indexing, API security, and IoT.",
+        lab_heading: "Interactive Engineering Labs",
+        lab_sub: "6 browser-native tools clearly distinguishing real client execution (LIVE EXECUTION) from model simulation (SIMULATION).",
+        lab_privacy_note: '<i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i><span>100% Client-Side • No account required • Zero server data upload</span>',
+        btn_recruiter_view: "Recruiter View",
         lab_t1: "1. JSON Optimizer",
         lab_t2: "2. SQL Execution Plan",
         lab_t3: "3. 50K Big-O Benchmark",
@@ -4853,16 +5217,26 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
         lab_sample_iot: "IoT Sample",
         lab_sample_erp: "ERP Sample",
         lab_btn_optimize: "Optimize Now",
-        lab_sql_desc: "Detect SQL anti-patterns, estimate Full Scan vs Index Scan cost, and generate Composite Indexes.",
+        lab_btn_reset: "Reset",
+        lab_btn_tamper: "Simulate Tamper",
+        lab_sample_mqtt_alert: "Overheat Sample",
+        lab_sample_mqtt_ok: "Normal Sample",
+        lab1_guide: '<strong>Usage &amp; Principle:</strong> Paste raw JSON or load a sample → Recursive <code>O(n)</code> traversal strips <code>null</code>, <code>""</code>, and <code>[]</code>, then measures real byte savings via <code>Blob</code>. <strong>Real-world use:</strong> Compressing ESP32/MQTT telemetry &amp; ERP API payloads.',
+        lab2_guide: '<strong>Usage &amp; Principle (Simulation):</strong> Enter a <code>SELECT</code> query to detect anti-patterns (<code>SELECT *</code>, missing <code>LIMIT</code>, <code>LIKE \'%...\'</code>) and generate Composite Index order (<code>WHERE</code> → <code>ORDER BY</code>) on a simulated 500K-row model. <strong>Real-world use:</strong> Tuning MySQL/SQL Server reporting queries (+25% speed).',
+        lab3_guide: '<strong>Usage &amp; Principle:</strong> Click "Run Live Benchmark" to allocate 50,000 customer records in browser RAM and join 5,000 orders using nested loop <code>O(n×m)</code> vs <code>Map</code> <code>O(1)</code> lookup timed via <code>performance.now()</code>. <strong>Real-world use:</strong> Batch SQL Server ↔ MySQL migration reconciliation.',
+        lab4_guide: '<strong>Usage &amp; Principle:</strong> Load Admin/Staff/Expired tokens or paste any JWT (no secret needed) → Real Base64URL decode of Header/Payload, <code>exp</code> timestamp check, and simulated RBAC route matrix. <strong>Real-world use:</strong> SSO/RBAC middleware in EduPortal.',
+        lab5_guide: '<strong>Usage &amp; Principle:</strong> Edit the JSON payload or Secret Key → Browser runs real Web Crypto <code>crypto.subtle.sign(\'HMAC\', SHA-256)</code> and verifies integrity against the incoming signature. <strong>Real-world use:</strong> Securing VNPay/Stripe IPN webhooks before triggering ESP32 receipt printing.',
+        lab6_guide: '<strong>Usage &amp; Principle (Simulation):</strong> Edit MQTT Pattern (<code>+</code> single-level, <code>#</code> multi-level) and temperature → Evaluates MQTT topic matching and simulates relay alert rules. <strong>Real-world use:</strong> Factory ESP32/PLC telemetry and automated MQTT printing.',
+        lab_sql_desc: "Detect SQL anti-patterns, simulate Full Scan vs Index Scan cost, and generate Composite Indexes.",
         lab_sample_orders: "Orders Sample",
         lab_sample_logs: "IoT Logs Sample",
         lab_bench_title: "Live CPU Benchmark: O(n²) vs Hash Index O(1)",
         lab_bench_desc: "Join 5,000 orders against 50,000 customer records live in-browser via <code>performance.now()</code>.",
         lab_btn_bench: "Run Live Benchmark",
         lab_bench_prompt: 'Click "Run Live Benchmark" to measure actual runtime between Nested Loop and Hash Map Index.',
-        lab_jwt_desc: "Decode JWT tokens live and evaluate RBAC permissions across API endpoints.",
+        lab_jwt_desc: "Decode JWT tokens live, check expiration (exp), and evaluate simulated RBAC endpoint rules.",
         lab_hmac_desc: "Sign and verify payment/ERP webhook payloads using real Web Crypto API (<code>crypto.subtle</code>).",
-        lab_mqtt_desc: "Test MQTT wildcard topic matching (<code>+</code>, <code>#</code>) and real-time hardware threshold rules.",
+        lab_mqtt_desc: "Test MQTT wildcard topic matching (<code>+</code>, <code>#</code>) and simulate hardware threshold rules.",
         lab_mqtt_temp: "Temperature (°C)",
         lab_mqtt_thresh: "Alert Threshold (°C)"
       }
@@ -5006,6 +5380,10 @@ Phong cách: Thân thiện, chân thành, khiêm tốn, không phóng đại ch�
           badge.textContent = 'Gemini 2.5 Flash Live';
           badge.className = 'text-[10px] font-mono font-medium px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
         }
+      }
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
       }
     });
   </script>
