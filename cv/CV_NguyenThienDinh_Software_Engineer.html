@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>CV - Nguyen Thien Dinh | Software Engineer</title>
+  <title>CV - Nguyen Thien Dinh | Software Engineer (Application Development &amp; System Integration)</title>
   <style>
     @page {
       size: A4 portrait;
-      margin: 12mm 14mm;
+      margin: 11.5mm 13.5mm;
     }
 
     * {
@@ -19,8 +19,8 @@
       font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
       color: #1e293b;
       background: #ffffff;
-      font-size: 9.6pt;
-      line-height: 1.42;
+      font-size: 9.2pt;
+      line-height: 1.4;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -31,33 +31,38 @@
       margin: 0 auto;
     }
 
-    /* Header - Single column, ATS friendly */
     header {
       border-bottom: 2px solid #0f172a;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
     }
 
     .name {
       font-size: 20pt;
       font-weight: 800;
       color: #0f172a;
-      letter-spacing: 0.3px;
-      line-height: 1.15;
+      letter-spacing: 0.35px;
+      line-height: 1.12;
     }
 
     .headline {
-      font-size: 10.5pt;
+      font-size: 10.6pt;
       font-weight: 700;
       color: #3730a3;
       margin-top: 3px;
+      margin-bottom: 2px;
+    }
+
+    .positioning-sub {
+      font-size: 8.9pt;
+      color: #475569;
       margin-bottom: 6px;
     }
 
     .contact-line {
-      font-size: 8.7pt;
+      font-size: 8.5pt;
       color: #334155;
-      line-height: 1.55;
+      line-height: 1.52;
     }
 
     .contact-line span.item {
@@ -74,47 +79,99 @@
       margin: 0 5px;
     }
 
-    /* Sections */
     section {
-      margin-bottom: 11px;
+      margin-bottom: 10.5px;
     }
 
-    h2 {
-      font-size: 10.2pt;
+    h2, .section-title {
+      font-size: 9.9pt;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.65px;
       color: #0f172a;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 2px;
-      margin-bottom: 6px;
+      border-bottom: 1.2px solid #cbd5e1;
+      padding-bottom: 2.5px;
+      margin-bottom: 6.5px;
       page-break-after: avoid;
       break-after: avoid;
     }
 
     .summary-text {
-      font-size: 9.3pt;
+      font-size: 9pt;
       color: #334155;
-      line-height: 1.45;
+      line-height: 1.44;
+      text-align: justify;
     }
 
-    /* Skills list - single column key-value rows */
-    .skill-row {
-      margin-bottom: 4px;
-      font-size: 9.1pt;
-      line-height: 1.4;
+    /* 2x2 Core Competencies Grid */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
     }
 
-    .skill-label {
+    .comp-card {
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #3730a3;
+      background: #f8fafc;
+      padding: 5.5px 8px;
+      border-radius: 3px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .comp-title {
+      font-size: 8.8pt;
       font-weight: 700;
       color: #0f172a;
+      margin-bottom: 1.5px;
     }
 
-    /* Experience items */
+    .comp-desc {
+      font-size: 8.2pt;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* Tiered Technical Skills */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .skills-table td {
+      padding: 2.5px 0;
+      vertical-align: top;
+      font-size: 8.8pt;
+      line-height: 1.38;
+    }
+
+    .skill-cat {
+      width: 175px;
+      font-weight: 700;
+      color: #0f172a;
+      padding-right: 10px;
+      white-space: nowrap;
+    }
+
+    .skill-items {
+      color: #334155;
+    }
+
+    .skill-tier-note {
+      font-weight: 600;
+      color: #3730a3;
+    }
+
+    /* Experience & Projects */
     .entry {
       margin-bottom: 9px;
       page-break-inside: avoid;
       break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
     }
 
     .entry-header {
@@ -125,70 +182,77 @@
     }
 
     .entry-title {
-      font-size: 9.8pt;
+      font-size: 9.6pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .entry-date {
-      font-size: 8.8pt;
-      font-weight: 600;
+      font-size: 8.5pt;
+      font-weight: 700;
       color: #3730a3;
       white-space: nowrap;
     }
 
     .entry-org {
-      font-size: 9pt;
+      font-size: 8.8pt;
       font-weight: 600;
       color: #475569;
       margin-bottom: 3px;
     }
 
     ul {
-      padding-left: 16px;
+      padding-left: 15px;
       margin-top: 2px;
     }
 
     li {
-      font-size: 9pt;
+      font-size: 8.85pt;
       color: #334155;
-      margin-bottom: 2.5px;
+      margin-bottom: 2.8px;
       line-height: 1.38;
     }
 
-    .tech-line {
-      font-size: 8.6pt;
-      color: #475569;
-      margin-top: 2px;
-    }
-
-    .tech-line strong {
+    li strong {
       color: #0f172a;
     }
 
     .proj-item {
-      margin-bottom: 6px;
+      margin-bottom: 8.5px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
+    .proj-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
     .proj-head {
-      font-size: 9.3pt;
+      font-size: 9.4pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .proj-cat {
-      font-size: 8.5pt;
+      font-size: 8.3pt;
       font-weight: 600;
       color: #3730a3;
+      white-space: nowrap;
     }
 
-    .proj-desc {
-      font-size: 8.9pt;
-      color: #334155;
-      line-height: 1.38;
+    .proj-tech {
+      font-size: 8.3pt;
+      color: #475569;
+      font-style: italic;
       margin-top: 1px;
+      margin-bottom: 2px;
     }
 
     .edu-row {
@@ -196,39 +260,88 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      font-size: 9.2pt;
-      margin-bottom: 3px;
+      font-size: 9pt;
+      margin-bottom: 2px;
     }
-  </style>
+
+    .edu-sub {
+      font-size: 8.6pt;
+      color: #475569;
+      margin-bottom: 5px;
+      line-height: 1.36;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+</style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="name">NGUYỄN THIÊN ĐỊNH</div>
-      <div class="headline">Software Engineer | Mobile Development | Full-stack | IoT &amp; System Integration</div>
+      <div class="headline">Software Engineer — Application Development &amp; System Integration</div>
+      <div class="positioning-sub">Building cross-platform applications, backend systems, and integrated hardware, data, and infrastructure solutions.</div>
       <div class="contact-line">
-        <span class="item">Ninh Kiều, Cần Thơ, Vietnam</span><span class="sep">|</span>
+        <span class="item">Ninh Kiều, Cần Thơ, Vietnam (On-site / Hybrid / Remote)</span><span class="sep">|</span>
         <span class="item">Phone / Zalo: 0854 243 828</span><span class="sep">|</span>
         <span class="item">Email: <a href="mailto:nguyenthiendinh.dev@gmail.com">nguyenthiendinh.dev@gmail.com</a></span><br>
         <span class="item">Portfolio: <a href="https://nguyenthiendinh0973-max.github.io/portfolio/">nguyenthiendinh0973-max.github.io/portfolio</a></span><span class="sep">|</span>
         <span class="item">GitHub: <a href="https://github.com/nguyenthiendinh0973-max">github.com/nguyenthiendinh0973-max</a></span><span class="sep">|</span>
-        <span class="item">English: TOEIC 745/990 (IIG Vietnam)</span>
+        <span class="item">English: TOEIC 745/990 (IIG)</span>
       </div>
     </header>
 
     <section>
       <h2>Professional Summary</h2>
       <p class="summary-text">
-        Software Engineering graduate (Can Tho University of Technology, 2019–2024) with full-time industry experience (01/2025–04/2026), software internship background (06/2024–10/2024), and ongoing freelance engineering work (06/2023–Present). I build practical software products, cross-platform applications, backend systems, and connected solutions that interact with real-world hardware—delivering end-to-end systems from requirements and architecture to deployment and maintenance.
+        Software Engineering graduate (Can Tho University of Technology, 2019–2024) with full-time industry experience (01/2025–04/2026), technical internship (06/2024–10/2024), and ongoing freelance engineering projects (06/2023–Present). Rather than focusing solely on isolated UI screens, I specialize in connecting multiple layers of a software system—from Flutter Mobile/Desktop and ReactJS/C# .NET clients to Node.js/Laravel REST APIs, relational SQL databases, payment webhooks, and real-time IoT hardware (ESP32, PLC, MQTT, Modbus) deployed on Linux VPS infrastructure.
       </p>
     </section>
 
     <section>
-      <h2>Technical Skills</h2>
-      <div class="skill-row"><span class="skill-label">Mobile Development:</span> Flutter, Dart, OOP, Riverpod, GoRouter, Drift / SQLite, Local Authentication, Android / Windows Desktop, RESTful API Integration</div>
-      <div class="skill-row"><span class="skill-label">Backend &amp; Full-stack:</span> Node.js / Express, PHP / Laravel, C# / .NET, ReactJS, MySQL, SQL Server, REST API, JWT / SSO / RBAC, Payment Webhooks (VNPay / Stripe)</div>
-      <div class="skill-row"><span class="skill-label">IoT &amp; System Integration:</span> ESP32, Arduino, PLC, MQTT, WebSockets, Modbus, Hardware and sensor integration, Real-time device communication</div>
-      <div class="skill-row"><span class="skill-label">Engineering &amp; DevOps:</span> Git / GitHub, QA/QC, Debugging, Codemagic CI/CD, Docker basics, Linux VPS, Nginx, Google Apps Script</div>
+      <h2>Core Competencies</h2>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-title">1. Cross-platform Application Development</div>
+          <div class="comp-desc">Flutter (Android, Windows Desktop, Web), ReactJS, C# .NET (WinForms/WPF) with modular state management and offline-first persistence.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-title">2. Backend &amp; Database Engineering</div>
+          <div class="comp-desc">Node.js/Express, PHP/Laravel, REST API design, JWT/SSO/RBAC authorization, MySQL &amp; SQL Server query tuning (+25% speed).</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-title">3. System Integration &amp; Automation</div>
+          <div class="comp-desc">VNPay/Stripe signature-verified webhooks, ESP32/PLC telemetry via MQTT, WebSockets &amp; Modbus, Google Apps Script &amp; SpeechAce AI.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-title">4. Deployment &amp; Infrastructure</div>
+          <div class="comp-desc">Linux VPS administration, Nginx SSL reverse proxy, Codemagic CI/CD, Windows Installer packaging, Git PR workflows, Docker service basics.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills (Prioritized by Depth)</h2>
+      <table class="skills-table">
+        <tr>
+          <td class="skill-cat">Primary App &amp; Backend:</td>
+          <td class="skill-items"><span class="skill-tier-note">Flutter &amp; Dart</span> (Riverpod, GoRouter, Drift/SQLite, local_auth), <span class="skill-tier-note">Node.js / Express</span>, <span class="skill-tier-note">MySQL &amp; SQL Server</span> (Stored Procedures, Composite Indexing), REST API, JWT / SSO / RBAC.</td>
+        </tr>
+        <tr>
+          <td class="skill-cat">Secondary Web &amp; Desktop:</td>
+          <td class="skill-items">ReactJS, PHP / Laravel, C# / .NET (WinForms / WPF) for enterprise dashboards and industrial desktop monitoring tools.</td>
+        </tr>
+        <tr>
+          <td class="skill-cat">Integration &amp; Hardware:</td>
+          <td class="skill-items">VNPay &amp; Stripe Webhooks (HMAC/signature verification), ESP32, Arduino, PLC, MQTT, WebSockets, Modbus, Google Apps Script, Audio DSP / SpeechAce AI.</td>
+        </tr>
+        <tr>
+          <td class="skill-cat">DevOps &amp; Quality:</td>
+          <td class="skill-items">Linux VPS, Nginx SSL, Git/GitHub (branching &amp; PRs), QA/QC debugging, Codemagic CI/CD, Windows Installer, Docker (basic service containerization).</td>
+        </tr>
+      </table>
     </section>
 
     <section>
@@ -236,27 +349,29 @@
 
       <div class="entry">
         <div class="entry-header">
-          <div class="entry-title">Software Engineer (Full-Stack, Cross-Platform &amp; IoT)</div>
+          <div class="entry-title">Software Engineer (Application Development &amp; System Integration)</div>
           <div class="entry-date">01/2025 – 04/2026</div>
         </div>
         <div class="entry-org">Genius Openwide Global Education Investment JSC • Full-time</div>
         <ul>
-          <li><strong>EduPortal Enterprise Workspace (01/2025 – 10/2025):</strong> Built cross-platform Flutter apps (Web, Windows App, and Mobile App) and Node.js Express + MySQL backend featuring SSO + RBAC authorization, real-time WebSocket Chat/Helpdesk, Windows Installer packaging, and production server deployment.</li>
-          <li><strong>Digital Learning &amp; Payment / Hardware Integration (11/2025 – 01/2026):</strong> Implemented multi-role backend APIs, VNPay and Stripe webhook verification, automated receipt printing via ESP32 &amp; MQTT, Linux VPS / Nginx SSL configuration, and Codemagic CI/CD pipelines.</li>
-          <li><strong>Cross-Platform English Speaking Exam System (01/2026 – 04/2026):</strong> Built Flutter Desktop exam app and Web Admin dashboard integrating Audio DSP, SpeechAce AI pronunciation scoring, exam banks, and Excel export—reducing result aggregation time by 80%.</li>
+          <li><strong>EduPortal Enterprise Workspace (01/2025 – 10/2025):</strong> Built unified Web, Windows Desktop, and Mobile clients in <strong>Flutter</strong> using <strong>Riverpod</strong> state isolation and <strong>GoRouter</strong> role guards, backed by layered <strong>Node.js/Express + MySQL</strong> APIs. Implemented centralized <strong>SSO &amp; granular RBAC</strong> middleware, real-time <strong>WebSocket</strong> Chat/Helpdesk channels, Windows Installer packaging, and production VPS deployment.</li>
+          <li><strong>Digital Learning &amp; Payment / Hardware Bridge (11/2025 – 01/2026):</strong> Developed multi-role backend services verifying <strong>VNPay &amp; Stripe</strong> webhook signatures with transactional order updates. Bridged confirmed payments to <strong>ESP32 thermal printers via MQTT</strong> (with reconnect/retry handling on link drops), configured <strong>Linux VPS / Nginx SSL</strong>, and automated mobile builds via <strong>Codemagic CI/CD</strong>.</li>
+          <li><strong>Cross-Platform English Speaking Exam System (01/2026 – 04/2026):</strong> Delivered a Flutter Desktop exam client and Web Admin dashboard integrating <strong>Audio DSP</strong> normalization, <strong>SpeechAce AI</strong> pronunciation scoring APIs, question banks, and automated batch <strong>Excel export</strong>—eliminating manual score compilation and reducing result aggregation time by <strong>80%</strong>.</li>
         </ul>
       </div>
+
+      <div class="page-break"></div>
 
       <div class="entry">
         <div class="entry-header">
           <div class="entry-title">Freelance Software &amp; System Integration Engineer</div>
           <div class="entry-date">06/2023 – Present</div>
         </div>
-        <div class="entry-org">Independent Engineering &amp; Technical Projects • Freelance / Contract</div>
+        <div class="entry-org">Independent Engineering &amp; Technical Contracts • Freelance</div>
         <ul>
-          <li>Integrated measurement sensors, ESP32/Arduino microcontrollers, and PLCs into automated systems via MQTT, WebSockets, and Modbus for real-time telemetry and remote hardware control.</li>
-          <li>Developed C# .NET (WinForms/WPF) desktop monitoring apps, Full-stack Web Dashboards (Node.js, PHP/Laravel, ReactJS), and cross-platform Flutter mobile applications.</li>
-          <li>Built SQL Server &amp; MySQL data migration/query tuning workflows (+25% query execution speed), Google Apps Script Sheets-to-Database sync tools, and managed Linux VPS / Nginx SSL infrastructure.</li>
+          <li><strong>Hardware &amp; Telemetry Integration:</strong> Connected measurement sensors, <strong>ESP32/Arduino</strong> MCUs, and industrial <strong>PLCs</strong> over <strong>MQTT, WebSockets, and Modbus</strong>; implemented reconnect backoff and local message buffering to prevent telemetry loss during transient network drops.</li>
+          <li><strong>Multi-Platform Client Delivery:</strong> Built <strong>C# .NET (WinForms/WPF)</strong> desktop control/charting apps, Web Dashboards (Node.js, PHP/Laravel, ReactJS), and Flutter mobile tools for remote monitoring.</li>
+          <li><strong>Database &amp; Automation Engineering:</strong> Built <strong>SQL Server ↔ MySQL</strong> migration workflows and refactored heavy reporting queries via <strong>execution plan analysis, Stored Procedures, and composite indexes</strong>—eliminating table scans and achieving <strong>+25% measured query speedup</strong>. Automated Google Sheets ↔ SQL sync via Google Apps Script and managed Linux VPS / Nginx SSL servers.</li>
         </ul>
       </div>
 
@@ -267,55 +382,49 @@
         </div>
         <div class="entry-org">Chien Thang Vocational Driver Training &amp; Testing Center • On-site</div>
         <ul>
-          <li>Developed core management modules for student records, exam scheduling, and verification report generation; refactored MySQL queries to improve response performance.</li>
-          <li>Executed QA/QC functional testing, bug reproduction, issue logging, bug fixing, and Git branching/Pull Request workflows.</li>
+          <li>Developed core modules for student profile management, exam scheduling, and verification report exports; refactored slow MySQL queries to improve dashboard responsiveness.</li>
+          <li>Executed structured QA/QC functional testing, issue reproduction, defect fixing, and Git branching / Pull Request code reviews.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Selected Projects</h2>
+      <h2>Selected Engineering Projects (Architecture &amp; Depth)</h2>
 
       <div class="proj-item">
-        <div class="proj-head">1. SafeVault — Offline-First Encrypted Password Manager <span class="proj-cat">[Mobile Development]</span></div>
-        <div class="proj-desc">Zero-cloud Flutter application with Argon2id key derivation, AES-256-GCM authenticated encryption on Drift (SQLite), 256-bit DEK wrapping, 120-bit Recovery Key, biometric unlock (local_auth + Keystore/Keychain), clipboard auto-clear, screen-capture protection, Security Dashboard (fl_chart), encrypted local backup/restore, and Dark/Light UI.</div>
-        <div class="tech-line"><strong>Tech:</strong> Flutter, Dart, Riverpod, GoRouter, Drift, SQLite, AES-256-GCM, Argon2id, Biometric Authentication</div>
+        <div class="proj-header">
+          <div class="proj-head">1. SafeVault — Offline-First Zero-Cloud Encrypted Password Manager</div>
+          <div class="proj-cat">Mobile &amp; Security Architecture</div>
+        </div>
+        <div class="proj-tech">Flutter, Dart, Riverpod, GoRouter (StatefulShellRoute), Drift/SQLite, AES-256-GCM, Argon2id, local_auth, fl_chart</div>
+        <ul>
+          <li><strong>Key Hierarchy &amp; Management:</strong> Master Password derives a KEK via <strong>Argon2id</strong> to wrap a random <strong>256-bit DEK</strong>; DEK is never stored in plaintext and unlocks in-memory via KEK or hardware-backed OS Keystore/Keychain biometrics (<code>local_auth</code>).</li>
+          <li><strong>Data Recovery &amp; Lost-Device Handling:</strong> A <strong>120-bit Recovery Key</strong> independently wraps a backup copy of the DEK for master password reset without data loss; zero-cloud <strong>encrypted local backup/restore</strong> enables safe migration if a device is lost or replaced.</li>
+          <li><strong>Local Protection &amp; Verification:</strong> Per-record <strong>AES-256-GCM</strong> (unique nonce + auth tag) in Drift/SQLite, clipboard auto-clear, screen-capture protection, Security Dashboard (<code>fl_chart</code>), and tested tamper rejection (GCM MAC failure), wrong-key recovery denial, and clean-install backup restore (Android APK ready).</li>
+        </ul>
       </div>
 
       <div class="proj-item">
-        <div class="proj-head">2. EduPortal Enterprise Workspace <span class="proj-cat">[Full-stack &amp; Cross-Platform]</span></div>
-        <div class="proj-desc">Cross-platform enterprise education and operations workspace (Web, Windows App, Mobile App) integrating SSO, RBAC, real-time WebSocket Chat/Helpdesk, Windows Installer packaging, and production server deployment.</div>
-        <div class="tech-line"><strong>Tech:</strong> Flutter (Web / Windows / Mobile), Node.js / Express, MySQL, WebSockets, SSO / RBAC</div>
+        <div class="proj-header">
+          <div class="proj-head">2. Factory IoT Telemetry &amp; GAS Automation Suite</div>
+          <div class="proj-cat">System Integration &amp; Automation</div>
+        </div>
+        <div class="proj-tech">ESP32, PLC, C# .NET (WinForms/WPF), MQTT, WebSockets, Modbus, Google Apps Script, MySQL / SQL Server</div>
+        <ul>
+          <li>Designed bidirectional device-to-cloud data pipelines linking PLC/ESP32 edge nodes with C# .NET desktop stations and web dashboards, handling disconnect recovery, threshold alerting, and real-time state sync.</li>
+          <li>Implemented <strong>Google Apps Script</strong> (<code>SpreadsheetApp</code>, <code>UrlFetchApp</code>) triggers synchronizing Google Sheets and SQL databases bi-directionally for automated order tracking and scheduled reporting.</li>
+        </ul>
       </div>
 
       <div class="proj-item">
-        <div class="proj-head">3. Learning Materials &amp; Payment / Hardware System <span class="proj-cat">[Backend &amp; IoT Integration]</span></div>
-        <div class="proj-desc">Multi-role backend with secure VNPay/Stripe payment webhooks, automated ESP32/MQTT receipt printing upon payment confirmation, VPS/Nginx SSL, Docker basics, and Codemagic CI/CD.</div>
-        <div class="tech-line"><strong>Tech:</strong> Node.js, Flutter, VNPay, Stripe Webhooks, ESP32, MQTT, Docker, Nginx</div>
-      </div>
-
-      <div class="proj-item">
-        <div class="proj-head">4. Cross-Platform English Speaking Exam System <span class="proj-cat">[Software Engineering]</span></div>
-        <div class="proj-desc">Desktop exam client and Web Admin dashboard with Audio DSP, SpeechAce AI pronunciation scoring, question bank management, and automated Excel reporting (80% aggregation time saved).</div>
-        <div class="tech-line"><strong>Tech:</strong> Flutter Desktop, Web Admin, Audio DSP, SpeechAce AI, MySQL, Excel Engine</div>
-      </div>
-
-      <div class="proj-item">
-        <div class="proj-head">5. Factory IoT &amp; Automation System <span class="proj-cat">[IoT &amp; System Integration]</span></div>
-        <div class="proj-desc">Real-time sensor, PLC, and microcontroller telemetry system with C# .NET desktop control software, WebSockets/MQTT messaging, and Modbus communication.</div>
-        <div class="tech-line"><strong>Tech:</strong> ESP32, Arduino, PLC, C# .NET (WinForms/WPF), MQTT, WebSockets, Modbus</div>
-      </div>
-
-      <div class="proj-item">
-        <div class="proj-head">6. GAS Automation Suite <span class="proj-cat">[System Integration &amp; Automation]</span></div>
-        <div class="proj-desc">Google Apps Script automation suite synchronizing Google Sheets and SQL databases bi-directionally, automating order tracking, report generation, and webhook notifications.</div>
-        <div class="tech-line"><strong>Tech:</strong> Google Apps Script, SpreadsheetApp, UrlFetchApp, REST API, MySQL</div>
-      </div>
-
-      <div class="proj-item">
-        <div class="proj-head">7. Data Migration &amp; Query Optimizer <span class="proj-cat">[Backend &amp; Database Engineering]</span></div>
-        <div class="proj-desc">Automated data migration tool bridging SQL Server and MySQL, combined with Stored Procedure refactoring and composite indexing—delivering +25% query execution speedup.</div>
-        <div class="tech-line"><strong>Tech:</strong> SQL Server, MySQL, Stored Procedures, Composite Indexing, Data Migration</div>
+        <div class="proj-header">
+          <div class="proj-head">3. Cross-Engine Data Migration &amp; SQL Query Optimizer</div>
+          <div class="proj-cat">Backend &amp; Database Engineering</div>
+        </div>
+        <div class="proj-tech">SQL Server, MySQL, Stored Procedures, Composite Indexing, Execution Plan Profiling</div>
+        <ul>
+          <li>Built schema mapping and batch validation utilities bridging SQL Server and MySQL, paired with Stored Procedure refactoring and covering composite indexes—replacing full table scans with index seeks for <strong>+25% faster query execution</strong>.</li>
+        </ul>
       </div>
     </section>
 
@@ -325,12 +434,12 @@
         <div><strong>Can Tho University of Technology (CTUT)</strong> — B.S. in Software Engineering (Good standing)</div>
         <div class="entry-date">2019 – 2024</div>
       </div>
-      <div class="proj-desc" style="margin-bottom: 6px;">Full-cycle software engineering foundation: requirements analysis, relational database design, OOP, network systems, and end-to-end delivery from implementation to production deployment.</div>
+      <div class="edu-sub">Software engineering foundation spanning requirements analysis, relational database design, OOP, networking, and end-to-end deployment.</div>
       <div class="edu-row">
         <div><strong>TOEIC 745 / 990</strong> — Issued by IIG Vietnam (ETS Official Representative)</div>
         <div class="entry-date">English Proficiency</div>
       </div>
-      <div class="proj-desc">Fluent technical documentation reading comprehension, API specification analysis, and effective written/verbal collaboration in English.</div>
+      <div class="edu-sub" style="margin-bottom: 0;">Proficient in reading English technical specifications, API documentation, and collaborating in international engineering workflows.</div>
     </section>
   </div>
 </body>

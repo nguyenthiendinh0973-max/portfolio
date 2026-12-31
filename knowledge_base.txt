@@ -1,54 +1,57 @@
 # HỒ SƠ ỨNG VIÊN & DỮ LIỆU KNOWLEDGE BASE — NGUYỄN THIÊN ĐỊNH
 # ------------------------------------------------------------------
-# Tài liệu tri thức thống nhất với Portfolio & CV mặc định (Unified Software Engineer).
+# Tài liệu tri thức thống nhất với Portfolio & CV mặc định (Application Development & System Integration).
 
 [THÔNG TIN CÁ NHÂN]
 Họ và tên: NGUYỄN THIÊN ĐỊNH
-Định danh chuyên môn: Software Engineer | Mobile Development | Full-stack | IoT & System Integration
-Thông điệp cốt lõi: Tôi xây dựng các sản phẩm phần mềm thực tiễn, ứng dụng đa nền tảng, hệ thống backend và giải pháp kết nối tương tác với phần cứng thực tế.
+Định danh chuyên môn: Software Engineer — Application Development & System Integration
+Thông điệp cốt lõi: Xây dựng ứng dụng đa nền tảng, phát triển hệ thống Backend và tích hợp các giải pháp phần cứng, dữ liệu và hạ tầng.
 Số điện thoại / Zalo: 0854 243 828
 Email: nguyenthiendinh.dev@gmail.com
 Địa chỉ: Ninh Kiều, TP. Cần Thơ (Sẵn sàng On-site / Remote / Hybrid)
 Portfolio: https://nguyenthiendinh0973-max.github.io/portfolio/
 GitHub: https://github.com/nguyenthiendinh0973-max
-CV mặc định (PDF): cv/CV_NguyenThienDinh_Software_Engineer.pdf
+CV mặc định (EN): cv/CV_NguyenThienDinh_Software_Engineer.pdf
+CV tiếng Việt (VI): cv/CV_NguyenThienDinh_Software_Engineer_VI.pdf
+
+[4 NĂNG LỰC CỐT LÕI (CORE COMPETENCIES)]
+1. Cross-platform Application Development: Flutter (Android, Windows Desktop, Web), ReactJS, C# .NET (WinForms/WPF) với Riverpod state isolation, GoRouter role guards và lưu trữ offline-first.
+2. Backend & Database Engineering: Node.js / Express, PHP / Laravel, thiết kế REST API phân tầng, xác thực JWT / SSO / RBAC và tối ưu truy vấn MySQL / SQL Server (+25% tốc độ qua Execution Plan, Stored Procedures, Composite Index).
+3. System Integration & Automation: VNPay / Stripe Webhook xác thực chữ ký HMAC, kết nối ESP32 / PLC qua MQTT, WebSockets & Modbus (có reconnect backoff & local buffering), Google Apps Script và Audio DSP + SpeechAce AI.
+4. Deployment & Infrastructure: Linux VPS, Nginx SSL reverse proxy, Codemagic CI/CD, Windows Installer, Git branching/PR, QA/QC debugging và Docker cơ bản (đóng gói service).
 
 [HỌC VẤN & CHỨNG CHỈ]
 - Trường: Đại Học Kỹ Thuật - Công Nghệ Cần Thơ (CTUT)
 - Chuyên ngành: Kỹ thuật Phần mềm (Software Engineering)
 - Thời gian: 2019 – 2024 (Tốt nghiệp xếp loại Khá)
-- Ngoại ngữ: Tiếng Anh TOEIC 745 / 990 (IIG Vietnam) — đọc hiểu tài liệu kỹ thuật và làm việc hiệu quả.
+- Ngoại ngữ: Tiếng Anh TOEIC 745 / 990 (IIG Vietnam) — đọc hiểu tài liệu kỹ thuật, đặc tả API và giao tiếp công việc hiệu quả.
 
-[KỸ NĂNG CHUYÊN MÔN ĐÃ KIỂM CHỨNG]
-1. Mobile Development:
-   - Flutter, Dart, OOP, Riverpod, GoRouter, Drift / SQLite, Local Authentication, Android / Windows Desktop, RESTful API Integration.
-2. Backend & Full-stack:
-   - Node.js / Express, PHP / Laravel, C# / .NET, ReactJS, MySQL, SQL Server (+25% tối ưu truy vấn), REST API, JWT / SSO / RBAC, Payment Webhooks (VNPay / Stripe).
-3. IoT & System Integration:
-   - ESP32, Arduino, PLC, MQTT, WebSockets, Modbus, Tích hợp phần cứng & cảm biến, Giao tiếp thiết bị thời gian thực.
-4. Engineering & DevOps:
-   - Git / GitHub, QA/QC, Debugging, Codemagic CI/CD, Docker basics, Linux VPS, Nginx, Google Apps Script.
+[KỸ NĂNG PHÂN TẦNG THEO ĐỘ SÂU]
+- Thế mạnh chính (Core): Flutter & Dart (Riverpod, GoRouter, Drift/SQLite, local_auth), Node.js / Express, MySQL & SQL Server (Stored Procedures, Composite Index), REST API, JWT / SSO / RBAC.
+- Mở rộng Web & Desktop: ReactJS, PHP / Laravel, C# / .NET (WinForms / WPF).
+- Tích hợp & Phần cứng: VNPay / Stripe Webhook, ESP32, Arduino, PLC, MQTT, WebSockets, Modbus, Google Apps Script, Audio DSP / SpeechAce AI.
+- Hạ tầng & Quy trình: Linux VPS, Nginx SSL, Git/GitHub (branching & PR), QA/QC debugging, Codemagic CI/CD, Windows Installer, Docker (đóng gói service cơ bản).
 
 [KINH NGHIỆM LÀM VIỆC THỰC TẾ]
-1. Software Engineer (Full-Stack, Cross-Platform & IoT) — CÔNG TY CP ĐẦU TƯ GIÁO DỤC GENIUS OPENWIDE GLOBAL (01/2025 – 04/2026 • Full-time)
-   - EduPortal Enterprise Workspace (01/2025 – 10/2025): Ứng dụng đa nền tảng Web, Windows App & Mobile App (Flutter) + Node.js Express + MySQL, xác thực SSO + RBAC, Chat/Helpdesk real-time qua WebSockets, đóng gói Windows Installer, triển khai server production.
-   - Học Liệu Số & Tích Hợp Thanh Toán / Phần Cứng (11/2025 – 01/2026): Backend đa vai trò, VNPay/Stripe Webhook, kết nối ESP32 qua MQTT tự động in hóa đơn, Linux VPS / Nginx SSL, Codemagic CI/CD.
-   - Hệ Thống Thi Tiếng Anh Đa Nền Tảng (01/2026 – 04/2026): App PC Flutter Desktop + Web Admin Dashboard, Audio DSP + SpeechAce AI chấm phát âm, xuất báo cáo Excel (tiết kiệm 80% thời gian tổng hợp).
+1. Software Engineer (Application Development & System Integration) — CÔNG TY CP ĐẦU TƯ GIÁO DỤC GENIUS OPENWIDE GLOBAL (01/2025 – 04/2026 • Full-time)
+   - EduPortal Enterprise Workspace (01/2025 – 10/2025): Flutter Web, Windows Desktop & Mobile (Riverpod state isolation, GoRouter role guards) + Backend phân tầng Node.js Express + MySQL, xác thực SSO + RBAC middleware, Chat/Helpdesk real-time qua WebSockets, đóng gói Windows Installer, triển khai VPS production.
+   - Học Liệu Số & Tích Hợp Thanh Toán / Phần Cứng (11/2025 – 01/2026): Backend đa vai trò, xác thực chữ ký VNPay/Stripe Webhook với giao dịch nguyên tử, kết nối ESP32 qua MQTT tự động in hóa đơn (có xử lý reconnect/retry), Linux VPS / Nginx SSL, Codemagic CI/CD.
+   - Hệ Thống Thi Tiếng Anh Đa Nền Tảng (01/2026 – 04/2026): App PC Flutter Desktop + Web Admin Dashboard, Audio DSP + SpeechAce AI chấm phát âm, xuất báo cáo Excel hàng loạt (giảm 80% thời gian tổng hợp so với thao tác thủ công).
 
-2. Kỹ Sư Phần Mềm & Tích Hợp Hệ Thống Tự Do — Freelance / Hợp đồng dự án (06/2023 – Hiện nay)
-   - Tích hợp cảm biến, vi điều khiển (ESP32/Arduino) và PLC qua MQTT, WebSockets, Modbus.
+2. Kỹ sư Phần mềm & Tích hợp Hệ thống Tự do — Freelance / Hợp đồng dự án (06/2023 – Hiện nay)
+   - Tích hợp cảm biến, vi điều khiển (ESP32/Arduino) và PLC qua MQTT, WebSockets, Modbus; triển khai reconnect backoff và bộ đệm cục bộ khi rớt mạng.
    - Phát triển ứng dụng Desktop PC (C# .NET WinForms/WPF), Web Dashboard (Node.js, PHP/Laravel, ReactJS) và Mobile App (Flutter).
-   - Triển khai Data Migration SQL Server ↔ MySQL & tối ưu truy vấn (+25% tốc độ), Google Apps Script đồng bộ Google Sheets ↔ SQL, quản trị Linux VPS / Nginx SSL.
+   - Triển khai Data Migration SQL Server ↔ MySQL & tối ưu truy vấn qua Execution Plan, Stored Procedures, Composite Index (+25% tốc độ đo được), Google Apps Script đồng bộ Google Sheets ↔ SQL, quản trị Linux VPS / Nginx SSL.
 
 3. Thực Tập Sinh Lập Trình — TRUNG TÂM GDNN ĐÀO TẠO & SÁT HẠCH LÁI XE CHIẾN THẮNG (06/2024 – 10/2024 • On-site)
    - Phát triển module quản lý học viên, lịch biểu sát hạch, báo cáo; tối ưu truy vấn MySQL.
    - Thực hiện QA/QC kiểm thử chức năng, tái hiện lỗi, bug fixing và quy trình Git branching / Pull Request.
 
 [DỰ ÁN TIÊU BIỂU]
-1. SafeVault (Mobile Development): Flutter, Dart, Riverpod, GoRouter, Drift, SQLite, AES-256-GCM, Argon2id, Biometric Authentication, 256-bit DEK, 120-bit Recovery Key, Security Dashboard (fl_chart), Dark/Light mode. APK: https://drive.google.com/uc?export=download&id=1uzp6S8bmiWwCOBTlz0uot1TRg6oWT4Dc
-2. EduPortal Enterprise Workspace (Full-stack & Cross-Platform)
-3. Hệ Thống Học Liệu & Thanh Toán (Backend & Payment / IoT Integration)
-4. Hệ Thống Thi Tiếng Anh Đa Nền Tảng (Software Engineering)
-5. Hệ Thống IoT & Tự Động Hóa Nhà Máy (IoT & System Integration)
-6. GAS Automation Suite (System Integration & Automation)
+1. SafeVault (Mobile & Security Architecture): Flutter, Dart, Riverpod, GoRouter, Drift/SQLite, AES-256-GCM từng bản ghi (nonce + MAC), Master Password dẫn xuất KEK qua Argon2id bọc 256-bit DEK (không lưu thô), 120-bit Recovery Key độc lập hỗ trợ mất/đổi thiết bị kèm sao lưu/khôi phục mã hóa cục bộ Zero-Cloud, sinh trắc học Keystore/Keychain, tự xóa clipboard, chống chụp màn hình; đã kiểm thử sai mật khẩu/Recovery Key, phát hiện lỗi MAC khi sửa dữ liệu và restore trên máy sạch. APK: https://drive.google.com/uc?export=download&id=1uzp6S8bmiWwCOBTlz0uot1TRg6oWT4Dc
+2. EduPortal Enterprise Workspace (Application Development & RBAC/SSO)
+3. Hệ Thống Học Liệu & Thanh Toán (Backend & Payment / ESP32-MQTT Integration)
+4. Hệ Thống Thi Tiếng Anh Đa Nền Tảng (Flutter Desktop & Audio DSP / SpeechAce AI)
+5. Hệ Thống IoT & Tự Động Hóa Nhà Máy (ESP32, PLC, C# .NET, MQTT, Modbus)
+6. GAS Automation Suite (System Integration & Google Apps Script)
 7. Data Migration & Query Optimizer (Backend & Database Engineering)
